@@ -1,25 +1,15 @@
-# Unidad 03 - Docker
+# Unidad 03 - CPU: microprocesadores
 
 ## Resumen de la unidad
 
-Esta unidad introduce Docker como tecnologia de contenedores. El objetivo principal es comprender con claridad que es Docker, que es una imagen, que es un contenedor y por que esta herramienta se usa tanto en desarrollo, pruebas y despliegue, teniendo en cuenta tanto Linux como Windows.
-
-## Que aprenderas
-
-- Explicar con tus palabras que es Docker.
-- Diferenciar imagen, contenedor y registro.
-- Comparar un contenedor con una maquina virtual.
-- Entender el flujo basico de trabajo con Docker.
-- Reconocer diferencias practicas entre Linux y Windows al usar Docker.
-- Entender para que sirve Docker Compose y como se estructura un fichero `compose.yaml`.
+Los contenidos de esta unidad están en preparación.
 
 ## Enlace principal
 
-- [SI U03.1. Docker](teoria/SI-U03.1.-Docker.md)
-- [SI U03.2. Docker Compose](teoria/SI-U03.2.-Docker-Compose.md)
+- Próximamente.
 
 ## Slides
 
 - [No disponible](../slides/no-disponible.md)
 
-**Fecha de actualización:** 09/04/2026
+**Fecha de actualización:** 30/11/2026

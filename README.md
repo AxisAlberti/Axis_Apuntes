@@ -29,9 +29,22 @@ Contenido orientado a hardware, arquitectura de computadores y montaje de equipo
 - **A7**: Intel vs AMD (Anexo)
 
 ### 💻 Sistemas Informaticos (section2)
-Contenido base sobre redes, terminal y fundamentos de sistemas.
-- **U01**: Redes
-- **U02**: Terminal
+Organizado en 14 unidades didácticas.
+- **U01**: Introducción a los sistemas microinformáticos
+- **U02**: Placa base, tarjetas gráficas y buses
+- **U03**: CPU: microprocesadores
+- **U04**: Memoria principal
+- **U05**: Dispositivos periféricos y memorias secundarias
+- **U06**: Prevención, montaje y mantenimiento hardware
+- **U07**: Sistemas operativos: introducción
+- **U08**: Máquinas virtuales
+- **U09**: Sistema operativo Windows
+- **U10**: Sistema operativo Linux
+- **U11**: Administración de Ubuntu: usuarios, grupos y permisos
+- **U12**: Redes de ordenadores
+- **U13**: Configuración de sistemas operativos en red
+- **U14**: Sistemas operativos servidores
+- **A1**: Docker (Anexo)
 
 ## 📁 Estructura del Repositorio
 
@@ -187,3 +200,5 @@ Para preguntas o sugerencias:
 - Revisar `AGENTS.md` para guias detalladas de colaboracion
 
 **Fecha de actualización:** 10/11/2026
+
+**Fecha de actualización:** 30/11/2026
