@@ -150,6 +150,7 @@ nav:
     - Presentacion: section2/slides/no-disponible.md
   - Unidad 09 - Sistema operativo Windows:
     - section2/u09/index.md
+    - SI U09.1. Sistema operativo Windows: section2/u09/teoria/SI-U09.1.-Sistema-operativo-Windows.md
     - Presentacion: section2/slides/no-disponible.md
   - Unidad 10 - Sistema operativo Linux:
     - section2/u10/index.md
