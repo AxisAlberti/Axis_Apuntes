@@ -597,7 +597,7 @@ docker run -d -p 8080:80 nginx   # Descarga la imagen de Nginx y la ejecuta
 docker ps                        # Lista los contenedores en ejecución
 ```
 
-Al abrir `http://localhost:8080` en el navegador aparece la página de Nginx servida desde el contenedor. Este tema se desarrolla con detalle en la unidad [SI U08.1. Docker](../../u08/teoria/SI-U08.1.-Docker.md).
+Al abrir `http://localhost:8080` en el navegador aparece la página de Nginx servida desde el contenedor. Este tema se desarrolla con detalle en el [Anexo 1 - Docker](../../A1/teoria/A1-1-Docker.md).
 
 ---
 

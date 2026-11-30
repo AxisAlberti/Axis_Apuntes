@@ -129,8 +129,6 @@ nav:
     - Presentacion: section2/slides/no-disponible.md
   - Unidad 08 - Máquinas virtuales:
     - section2/u08/index.md
-    - SI U08.1. Docker: section2/u08/teoria/SI-U08.1.-Docker.md
-    - SI U08.2. Docker Compose: section2/u08/teoria/SI-U08.2.-Docker-Compose.md
     - Presentacion: section2/slides/no-disponible.md
   - Unidad 09 - Sistema operativo Windows:
     - section2/u09/index.md
@@ -151,6 +149,11 @@ nav:
     - Presentacion: section2/slides/no-disponible.md
   - Unidad 14 - Sistemas operativos servidores:
     - section2/u14/index.md
+    - Presentacion: section2/slides/no-disponible.md
+  - Anexo 1 - Docker:
+    - section2/A1/index.md
+    - A1.1 Docker: section2/A1/teoria/A1-1-Docker.md
+    - A1.2 Docker Compose: section2/A1/teoria/A1-2-Docker-Compose.md
     - Presentacion: section2/slides/no-disponible.md
 - Blog: blog.md
 - Tags: tags.md

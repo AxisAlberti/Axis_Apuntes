@@ -1,14 +1,14 @@
 ---
-title: "UD 08 - 8.1 Docker"
+title: "A1 - 1.1 Docker"
 description: Introduccion a Docker y al concepto de contenedores
 summary: Que es Docker, como se relacionan imagenes y contenedores, y por que se utiliza en sistemas informaticos
 authors:
     - Jose Manuel Gonzalez Castillo
 date: 2026-04-07
 icon: "material/file-document-outline"
-permalink: /si/u08/8-1-docker
+permalink: /si/a1/1-1-docker
 categories:
-    - "SIS"
+    - "ANE"
 tags:
     - "docker"
     - "contenedores"
@@ -17,7 +17,7 @@ tags:
 
 <div class="u03-destacados" markdown="1">
 
-## 8.1. Docker
+## A1.1. Docker
 
 Docker es una tecnologia muy usada en administracion de sistemas, desarrollo de aplicaciones y despliegue de servicios. Su importancia no esta solo en los comandos, sino en la idea que hay detras: **empaquetar una aplicacion con todo lo necesario para ejecutarse siempre de forma parecida**.
 
@@ -592,7 +592,7 @@ docker compose up -d
 
 Como este tema merece una explicacion detallada, el desarrollo completo se ha separado en:
 
-- [SI U08.2. Docker Compose](SI-U08.2.-Docker-Compose.md)
+- [A1.2 Docker Compose](A1-2-Docker-Compose.md)
 
 ### 14. Ideas clave para no confundirse
 
@@ -626,9 +626,9 @@ Pero en ambos casos el concepto esencial no cambia: **Docker ayuda a ejecutar ap
 
 Para reforzar los contenidos de esta unidad, se proponen estas practicas:
 
-1. [Practica 1 - Docker con Apache y carpeta compartida](../practicas/SI-U08.-Practica001.md)
-2. [Practica 2 - Docker Compose con Apache y carpeta compartida](../practicas/SI-U08.-Practica002.md)
-3. [Practica 3 - Docker Compose con Apache, PHP y MariaDB](../practicas/SI-U08.-Practica003.md)
+1. [Practica 1 - Docker con Apache y carpeta compartida](../practicas/A1-Practica001.md)
+2. [Practica 2 - Docker Compose con Apache y carpeta compartida](../practicas/A1-Practica002.md)
+3. [Practica 3 - Docker Compose con Apache, PHP y MariaDB](../practicas/A1-Practica003.md)
 
 Estas practicas permiten avanzar de forma gradual:
 

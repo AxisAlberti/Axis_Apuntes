@@ -1,14 +1,14 @@
 ---
-title: "UD 08 - P3: Docker Compose con Apache, PHP y MariaDB"
+title: "A1 - P3: Docker Compose con Apache, PHP y MariaDB"
 description: "Practica guiada para desplegar un entorno web multicontenedor con Apache, PHP y MariaDB"
 summary: "Uso de Docker Compose para levantar una arquitectura web basica con persistencia y comunicacion entre servicios"
 authors:
     - Jose Manuel Gonzalez Castillo
 date: 2026-04-07
 icon: "material/file-document-edit"
-permalink: /si/u08/p3
+permalink: /si/a1/p3
 categories:
-    - "SIS"
+    - "ANE"
 tags:
     - "practica"
     - "docker"

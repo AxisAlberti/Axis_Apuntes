@@ -1,14 +1,14 @@
 ---
-title: "UD 08 - P1: Docker con Apache y carpeta compartida"
+title: "A1 - P1: Docker con Apache y carpeta compartida"
 description: "Practica guiada para publicar una web con Apache en Docker usando una carpeta local compartida"
 summary: "Despliegue de Apache en contenedor con contenido persistente desde el sistema anfitrion"
 authors:
     - Jose Manuel Gonzalez Castillo
 date: 2026-04-07
 icon: "material/file-document-edit"
-permalink: /si/u08/p1
+permalink: /si/a1/p1
 categories:
-    - "SIS"
+    - "ANE"
 tags:
     - "practica"
     - "docker"

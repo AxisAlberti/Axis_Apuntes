@@ -305,7 +305,7 @@ Section2 sigue el índice oficial de 14 unidades (`u01`..`u14`). Las unidades qu
 
 - `u01` Redes → `u12` (Redes de ordenadores)
 - `u02` Terminal → `u10` (Sistema operativo Linux)
-- `u03` Docker → `u08` (Máquinas virtuales)
+- `u03` Docker → `A1` (Anexo 1 - Docker; ficheros `A1-1-Docker.md`, `A1-2-Docker-Compose.md` y prácticas `A1-Practica00N.md`)
 - `u04` Sistemas operativos → `u07` (Sistemas operativos: introducción)
 
 Los ficheros siguen el número de la unidad nueva (por ejemplo, `SI-U12.1.-Redes.md`). Las unidades sin contenido tienen `index.md` y las carpetas `teoria/`, `practicas/`, `gift/` y `slides/` vacías (con `.gitkeep`).

@@ -1,14 +1,14 @@
 ---
-title: "UD 08 - 8.2 Docker Compose"
+title: "A1 - 1.2 Docker Compose"
 description: Docker Compose y estructura del fichero compose.yaml
 summary: Concepto de Docker Compose, claves principales de compose.yaml y configuracion de servicios, redes y volumenes
 authors:
     - Jose Manuel Gonzalez Castillo
 date: 2026-04-09
 icon: "material/file-document-outline"
-permalink: /si/u08/8-2-docker-compose
+permalink: /si/a1/1-2-docker-compose
 categories:
-    - "SIS"
+    - "ANE"
 tags:
     - "docker"
     - "docker compose"
@@ -18,7 +18,7 @@ tags:
 
 <div class="u03-destacados" markdown="1">
 
-## 8.2. Docker Compose
+## A1.2. Docker Compose
 
 Cuando una aplicacion necesita varios contenedores, trabajar solo con comandos `docker run` puede resultar poco comodo y dificil de mantener. Docker Compose resuelve este problema permitiendo definir el entorno completo en un solo archivo.
 
