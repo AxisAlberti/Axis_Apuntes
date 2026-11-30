@@ -107,21 +107,38 @@ nav:
   - Slides (Modulo): section2/slides/index.md
   - Unidad 01 - Introducción a los sistemas microinformáticos:
     - section2/u01/index.md
+    - SI U01.1. Introducción a los sistemas informáticos: section2/u01/teoria/SI-U01.1.-Introduccion-a-los-sistemas-informaticos.md
+    - SI U01.2. Componentes internos del PC: section2/u01/teoria/SI-U01.2.-Componentes-internos-del-PC.md
     - Presentacion: section2/slides/no-disponible.md
   - Unidad 02 - Placa base, tarjetas gráficas y buses:
     - section2/u02/index.md
+    - SI U02.1. Chipset: section2/u02/teoria/SI-U02.1.-Chipset.md
+    - SI U02.2. Buses de entrada/salida (E/S): section2/u02/teoria/SI-U02.2.-Buses-de-entrada-salida-E-S.md
+    - SI U02.3. Tarjetas gráficas: section2/u02/teoria/SI-U02.3.-Tarjetas-graficas.md
+    - SI U02.4. CMOS y UEFI: section2/u02/teoria/SI-U02.4.-CMOS-y-UEFI.md
     - Presentacion: section2/slides/no-disponible.md
   - "Unidad 03 - CPU: microprocesadores":
     - section2/u03/index.md
+    - SI U03.1. Microprocesadores: section2/u03/teoria/SI-U03.1.-Microprocesadores.md
+    - SI U03.2. Arquitecturas de procesadores: section2/u03/teoria/SI-U03.2.-Arquitecturas-de-procesadores.md
     - Presentacion: section2/slides/no-disponible.md
   - Unidad 04 - Memoria principal:
     - section2/u04/index.md
+    - SI U04.1. Memoria RAM: section2/u04/teoria/SI-U04.1.-Memoria-RAM.md
     - Presentacion: section2/slides/no-disponible.md
   - Unidad 05 - Dispositivos periféricos y memorias secundarias:
     - section2/u05/index.md
+    - SI U05.1. Almacenamiento: section2/u05/teoria/SI-U05.1.-Almacenamiento.md
+    - SI U05.2. Periféricos de entrada, audio e identificación: section2/u05/teoria/SI-U05.2.-Perifericos-de-entrada-audio-e-identificacion.md
+    - SI U05.3. Pantallas y monitores: section2/u05/teoria/SI-U05.3.-Pantallas-y-monitores.md
+    - SI U05.4. Impresoras: section2/u05/teoria/SI-U05.4.-Impresoras.md
     - Presentacion: section2/slides/no-disponible.md
   - Unidad 06 - Prevención, montaje y mantenimiento hardware:
     - section2/u06/index.md
+    - SI U06.1. Prevención de riesgos laborales: section2/u06/teoria/SI-U06.1.-Prevencion-de-riesgos-laborales.md
+    - SI U06.2. Mantenimiento de equipos informáticos: section2/u06/teoria/SI-U06.2.-Mantenimiento-de-equipos-informaticos.md
+    - SI U06.3. Utilidades para el mantenimiento: section2/u06/teoria/SI-U06.3.-Utilidades-para-el-mantenimiento.md
+    - SI U06.4. Limpieza y mantenimiento físico del PC: section2/u06/teoria/SI-U06.4.-Limpieza-y-mantenimiento-fisico-del-PC.md
     - Presentacion: section2/slides/no-disponible.md
   - "Unidad 07 - Sistemas operativos: introducción":
     - section2/u07/index.md
