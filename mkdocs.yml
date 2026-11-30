@@ -105,22 +105,52 @@ nav:
 - Sistemas Informaticos:
   - section2/index.md
   - Slides (Modulo): section2/slides/index.md
-  - Unidad 01 - Redes:
+  - Unidad 01 - Introducción a los sistemas microinformáticos:
     - section2/u01/index.md
-    - SI U01.1. Redes: section2/u01/teoria/SI-U01.1.-Redes.md
     - Presentacion: section2/slides/no-disponible.md
-  - Unidad 02 - Terminal:
+  - Unidad 02 - Placa base, tarjetas gráficas y buses:
     - section2/u02/index.md
-    - SI U02.1. Terminal: section2/u02/teoria/SI-U02.1.-Terminal.md
     - Presentacion: section2/slides/no-disponible.md
-  - Unidad 03 - Docker:
+  - "Unidad 03 - CPU: microprocesadores":
     - section2/u03/index.md
-    - SI U03.1. Docker: section2/u03/teoria/SI-U03.1.-Docker.md
-    - SI U03.2. Docker Compose: section2/u03/teoria/SI-U03.2.-Docker-Compose.md
     - Presentacion: section2/slides/no-disponible.md
-  - Unidad 04 - Sistemas operativos:
+  - Unidad 04 - Memoria principal:
     - section2/u04/index.md
-    - SI U04.1. Sistemas operativos: section2/u04/teoria/SI-U04.1.-Sistemas-operativos.md
+    - Presentacion: section2/slides/no-disponible.md
+  - Unidad 05 - Dispositivos periféricos y memorias secundarias:
+    - section2/u05/index.md
+    - Presentacion: section2/slides/no-disponible.md
+  - Unidad 06 - Prevención, montaje y mantenimiento hardware:
+    - section2/u06/index.md
+    - Presentacion: section2/slides/no-disponible.md
+  - "Unidad 07 - Sistemas operativos: introducción":
+    - section2/u07/index.md
+    - SI U07.1. Sistemas operativos: section2/u07/teoria/SI-U07.1.-Sistemas-operativos.md
+    - Presentacion: section2/slides/no-disponible.md
+  - Unidad 08 - Máquinas virtuales:
+    - section2/u08/index.md
+    - SI U08.1. Docker: section2/u08/teoria/SI-U08.1.-Docker.md
+    - SI U08.2. Docker Compose: section2/u08/teoria/SI-U08.2.-Docker-Compose.md
+    - Presentacion: section2/slides/no-disponible.md
+  - Unidad 09 - Sistema operativo Windows:
+    - section2/u09/index.md
+    - Presentacion: section2/slides/no-disponible.md
+  - Unidad 10 - Sistema operativo Linux:
+    - section2/u10/index.md
+    - SI U10.1. Terminal: section2/u10/teoria/SI-U10.1.-Terminal.md
+    - Presentacion: section2/slides/no-disponible.md
+  - "Unidad 11 - Administración de Ubuntu: usuarios, grupos y permisos":
+    - section2/u11/index.md
+    - Presentacion: section2/slides/no-disponible.md
+  - Unidad 12 - Redes de ordenadores:
+    - section2/u12/index.md
+    - SI U12.1. Redes: section2/u12/teoria/SI-U12.1.-Redes.md
+    - Presentacion: section2/slides/no-disponible.md
+  - Unidad 13 - Configuración de sistemas operativos en red:
+    - section2/u13/index.md
+    - Presentacion: section2/slides/no-disponible.md
+  - Unidad 14 - Sistemas operativos servidores:
+    - section2/u14/index.md
     - Presentacion: section2/slides/no-disponible.md
 - Blog: blog.md
 - Tags: tags.md

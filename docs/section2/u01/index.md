@@ -1,15 +1,15 @@
-# Unidad 01 - Redes
+# Unidad 01 - Introducción a los sistemas microinformáticos
 
 ## Resumen de la unidad
 
-En esta unidad se introducen los fundamentos de redes: como se comunican los equipos, que dispositivos intervienen y que conceptos son imprescindibles para entender una red local y su funcionamiento.
-
-## Que aprenderas
-
-- Entender la comunicacion en red a nivel basico
-- Identificar dispositivos y componentes principales
-- Manejar conceptos clave como direccionamiento y topologias
+Los contenidos de esta unidad están en preparación.
 
 ## Enlace principal
 
-- [SI U01.1. Redes](teoria/SI-U01.1.-Redes.md)
+- Próximamente.
+
+## Slides
+
+- [No disponible](../slides/no-disponible.md)
+
+**Fecha de actualización:** 30/11/2026

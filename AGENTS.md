@@ -179,7 +179,7 @@ docs/
 ├── section2/                    # Sistemas Informáticos
 │   ├── index.md
 │   ├── recursos/
-│   └── u01..u02/
+│   └── u01..u14/                # UD1–UD14 del índice oficial
 ├── section1/slides/             # Slides del módulo (si aplica)
 ├── section2/slides/             # Slides del módulo (si aplica)
 ├── assets/                      # Recursos globales (logo, favicon, imágenes)
@@ -299,7 +299,18 @@ Los ficheros de teoría siguen el formato:
 - `A4-1-Guia-para-elegir-procesador.md`
 - `A5-1-Nomenclatura-de-procesadores.md`
 
-### 3.3. Categorías
+### 3.3. Unidades de section2 (Sistemas Informáticos)
+
+Section2 sigue el índice oficial de 14 unidades (`u01`..`u14`). Las unidades que existían antes se renumeraron así (30/11/2026):
+
+- `u01` Redes → `u12` (Redes de ordenadores)
+- `u02` Terminal → `u10` (Sistema operativo Linux)
+- `u03` Docker → `u08` (Máquinas virtuales)
+- `u04` Sistemas operativos → `u07` (Sistemas operativos: introducción)
+
+Los ficheros siguen el número de la unidad nueva (por ejemplo, `SI-U12.1.-Redes.md`). Las unidades sin contenido tienen `index.md` y las carpetas `teoria/`, `practicas/`, `gift/` y `slides/` vacías (con `.gitkeep`).
+
+### 3.4. Categorías
 
 - Section1 usa categoría `MON`
 - Section2 usa categoría `SIS`
@@ -351,3 +362,5 @@ Las cuestiones tipo test y de ensayo en formato GIFT se generan siguiendo obliga
 **Fecha de actualización:** 04/05/2026
 
 **Fecha de actualización:** 23/10/2026
+
+**Fecha de actualización:** 30/11/2026
