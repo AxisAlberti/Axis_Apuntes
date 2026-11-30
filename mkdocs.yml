@@ -118,6 +118,10 @@ nav:
     - SI U03.1. Docker: section2/u03/teoria/SI-U03.1.-Docker.md
     - SI U03.2. Docker Compose: section2/u03/teoria/SI-U03.2.-Docker-Compose.md
     - Presentacion: section2/slides/no-disponible.md
+  - Unidad 04 - Sistemas operativos:
+    - section2/u04/index.md
+    - SI U04.1. Sistemas operativos: section2/u04/teoria/SI-U04.1.-Sistemas-operativos.md
+    - Presentacion: section2/slides/no-disponible.md
 - Blog: blog.md
 - Tags: tags.md
 - Acerca de: about.md
