@@ -2,11 +2,12 @@
 
 ## Resumen de la unidad
 
-Los contenidos de esta unidad están en preparación.
+Esta unidad reúne los temas de hardware del módulo de Montaje y Mantenimiento de Equipos relacionados con su contenido, adaptados a Sistemas Informáticos.
 
 ## Enlace principal
 
-- Próximamente.
+- [SI U03.1. Microprocesadores](teoria/SI-U03.1.-Microprocesadores.md)
+- [SI U03.2. Arquitecturas de procesadores](teoria/SI-U03.2.-Arquitecturas-de-procesadores.md)
 
 ## Slides
 
