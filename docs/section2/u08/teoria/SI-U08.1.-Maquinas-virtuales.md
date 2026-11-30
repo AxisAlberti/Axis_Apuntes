@@ -458,7 +458,7 @@ Pasos generales:
 
     Cuando el instalador diga que va a **borrar el disco**, se refiere al disco **virtual**, que es un fichero vacío recién creado. Los datos de tu ordenador no corren ningún peligro.
 
-El paso a paso completo de la instalación de Ubuntu Server y de Windows se trabaja en la [práctica 1](../practicas/SI-U08.-Practica001.md).
+El paso a paso completo de la instalación de Ubuntu Server y de Windows se trabaja en la práctica 9.1.
 
 ---
 
@@ -611,7 +611,7 @@ ping -c 4 192.168.56.11
     - En invitados Windows, el cortafuegos bloquea el `ping` (ICMP) por defecto en las redes públicas.
     - Si has **clonado** una VM, asegúrate de que no tienen la misma dirección MAC ni la misma IP estática.
 
-La práctica de red entre dos VM se desarrolla en la [práctica 2](../practicas/SI-U08.-Practica002.md).
+La práctica de red entre dos VM se desarrolla en la práctica 9.2.
 
 ---
 
@@ -911,11 +911,11 @@ flowchart LR
 
 ### 9. Prácticas
 
-Las prácticas de esta unidad ponen en juego todo lo anterior:
+#### 9.1. Instalar Ubuntu Server y Windows en VirtualBox
 
-1. [Práctica 1: Instalar Ubuntu Server y Windows en VirtualBox](../practicas/SI-U08.-Practica001.md). Creación de dos VM, instalación de los sistemas operativos desde ISO y de las Guest Additions.
-2. [Práctica 2: Red entre dos máquinas virtuales](../practicas/SI-U08.-Practica002.md). Configuración de una red solo anfitrión con IP estáticas, comprobación de la conectividad y acceso por SSH y HTTP.
-3. [Práctica 3: Snapshots y recuperación ante un fallo](../practicas/SI-U08.-Practica003.md). Uso de instantáneas para proteger un servidor LAMP, provocar un fallo y recuperarlo.
+#### 9.2. Red entre dos máquinas virtuales
+
+#### 9.3. Snapshots y recuperación ante un fallo
 
 ---
 
