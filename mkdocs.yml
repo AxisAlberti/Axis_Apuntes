@@ -146,6 +146,7 @@ nav:
     - Presentacion: section2/slides/no-disponible.md
   - Unidad 08 - Máquinas virtuales:
     - section2/u08/index.md
+    - SI U08.1. Máquinas virtuales: section2/u08/teoria/SI-U08.1.-Maquinas-virtuales.md
     - Presentacion: section2/slides/no-disponible.md
   - Unidad 09 - Sistema operativo Windows:
     - section2/u09/index.md
