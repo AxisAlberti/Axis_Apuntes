@@ -174,6 +174,10 @@ nav:
     - A1.1 Docker: section2/A1/teoria/A1-1-Docker.md
     - A1.2 Docker Compose: section2/A1/teoria/A1-2-Docker-Compose.md
     - Presentacion: section2/slides/no-disponible.md
+  - Anexo 2 - Cloud computing:
+    - section2/A2/index.md
+    - A2.1 Cloud computing: section2/A2/teoria/A2-1-Cloud-computing.md
+    - Presentacion: section2/slides/no-disponible.md
 - Blog: blog.md
 - Tags: tags.md
 - Acerca de: about.md
