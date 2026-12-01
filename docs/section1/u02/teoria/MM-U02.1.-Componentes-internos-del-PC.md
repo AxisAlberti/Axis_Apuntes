@@ -90,8 +90,8 @@ Además de los principales, existen marcas **OEM** (Original Equipment Manufactu
 - Soporte **PCIe 5.0 y DDR5** en gamas medias.
 - Placas **con Wi-Fi 7** integrado.
 - **VRM digitales** de 20 fases o más.
-- Integración de **conectores 12VHPWR (PCIe 5.0)**.
-- Mayor soporte para **BIOS actualizable vía red (Flashback / EZ Flash)**.
+- Fuentes **ATX 3.1** con conector **12V-2x6** (revisión del 12VHPWR) para gráficas de alto consumo.
+- Mayor soporte para **actualizar la BIOS desde un USB sin CPU ni RAM (BIOS Flashback)** o desde la propia UEFI (EZ Flash).
 
 ---
 
@@ -109,12 +109,12 @@ Además de los principales, existen marcas **OEM** (Original Equipment Manufactu
 
 | **Término** | **Definición** |
 |--------------|----------------|
-| **Cuello de botella** | Limitación de rendimiento causada porque un componente (CPU, GPU, RAM, SSD) es más rápido que el resto de la cadena y la transmisión de datos se ve frenada; hoy afecta sobre todo a buses y almacenamiento en gaming de alta gama. |
+| **Cuello de botella** | Limitación de rendimiento causada porque un componente (CPU, GPU, RAM, SSD) es más lento que el resto de la cadena y frena la transmisión de datos; hoy afecta sobre todo a buses y almacenamiento en gaming de alta gama. |
 | **Coma flotante** | Notación para representar números reales con mucha precisión, clave en procesadores y sobre todo en IA moderna y tarjetas gráficas, que ahora realizan billones de cálculos de coma flotante por segundo. |
-| **Factor de forma** | Estándar físico de placas base y chasis: ATX, MicroATX, MiniITX, y el nuevo BTF (Back To Front) en cableado oculto; las RAM CAMM2 empiezan a desplazar a SO-DIMM en portátiles. |
+| **Factor de forma** | Estándar físico de placas base y chasis: ATX, MicroATX, MiniITX, y el nuevo BTF (Back-To-the-Future, de ASUS) con conectores en el reverso y cableado oculto; las RAM CAMM2 empiezan a desplazar a SO-DIMM en portátiles. |
 | **Fan (ventilador)** | Elemento crítico de refrigeración. Actualmente la mayoría incluyen control digital (PWM), sensores de temperatura y efecto RGB sincronizable. |
 | **FSB (Front Side Bus)** | Bus frontal ya obsoleto, sustituido hoy por buses PCIe, DMI (Intel) o enlace PCIe (AMD). |
-| **Gigahercio (GHz)** | Unidad de frecuencia. Las CPUs actuales alcanzan más de 5.5 GHz y la RAM DDR5 para gaming puede funcionar a más de 8000 MHz. |
+| **Gigahercio (GHz)** | Unidad de frecuencia. Las CPUs actuales alcanzan más de 5.5 GHz y la RAM DDR5 para gaming puede funcionar a más de 8000 MT/s. |
 | **Memoria flash** | Base tecnológica de los SSDs NVMe, que superan en velocidad a los discos SATA convencionales. |
 | **Nanosegundo (ns)** | Tiempo mínimo de acceso en chips RAM y SSD. En memorias de gama alta se alcanzan valores de 7–12 ns. |
 | **Nanómetro (nm)** | Milmillonésima parte de un metro; hace referencia al proceso de fabricación de chips: las tecnologías de 3 nm y 4 nm dominan en CPUs y GPUs modernas. |
@@ -256,14 +256,14 @@ Usado en OEM y all-in-one, dificultad de actualización e intercambios.
 
 | Conector        | Uso                    | Detalles técnicos        | Ejemplo de uso          |
 |-----------------|------------------------|------------------------------|-------------------------|
-| **RJ-45**       | Red LAN; Multi-Gig     | Hasta 10 GbE (Cat7/8)        | Conexión de red doméstica o profesional, transmisión 4K/8K |
-| **Wi-Fi 6E/7**  | Inalámbrico            | Hasta 10 Gbps, baja latencia | Placas con antena integrada para gaming/pro y VR           |
+| **RJ-45**       | Red LAN; Multi-Gig     | Hasta 10 GbE (Cat6A hasta 100 m) | Conexión de red doméstica o profesional, transmisión 4K/8K |
+| **Wi-Fi 6E/7**  | Inalámbrico            | Teóricos: 9,6 Gbps (6E) y 46 Gbps (Wi-Fi 7) | Placas con antena integrada para gaming/pro y VR           |
 | **USB-A/C/USB4**| Periféricos/alimentación| Hasta 80 Gbps (USB4 Type-C), Thunderbolt 4| Soporte para monitores, discos, móviles, hubs, carga rápida|
-| **HDMI 2.1**    | Vídeo/audio digital    | Hasta 8K/120Hz, eARC         | Monitores 4K-8K, TVs, VR                                  |
+| **HDMI 2.1**    | Vídeo/audio digital    | 4K/120Hz y 8K/60Hz (8K/120Hz y 10K con DSC), eARC | Monitores 4K-8K, TVs, VR                                  |
 | **DisplayPort 2.1**| Vídeo profesional   | Hasta 16K/60Hz, 240Hz en 4K  | Edición, simulación, triple monitor                       |
 | **Audio analógico**| Audio multicanal    | Jack 3,5 mm, hasta 7.1 canales| Juegos, grabación, streaming                             |
 | **TOSLINK**     | Audio óptico           | Multicanal sin ruido         | Cine en casa, audio digital puro                          |
-| **Thunderbolt 4**| Datos/vídeo/energía   | 40 Gbps, hasta 240W de carga | Docking, monitores, red ultra rápida                      |
+| **Thunderbolt 4**| Datos/vídeo/energía   | 40 Gbps, hasta 100W de carga | Docking, monitores, red ultra rápida                      |
 
 ---
 
@@ -301,10 +301,10 @@ Los conectores internos conectan la placa base con todos los componentes crític
 - **Definición**: Ranura compacta multifunción (SSD NVMe/SATA, Wi-Fi, Bluetooth, expansión).
 - **Características**:
 
-  - Protocolos: **NVMe PCIe x4/x5/x8** o **SATA**.
+  - Protocolos: **NVMe sobre PCIe (x2 o x4)** o **SATA**.
   - Velocidad: Hasta **16 GB/s** (PCIe 5.0); PCIe 6.0 en sector servidor.
   - Longitudes: 2242, 2260, 2280, 22110 (nomenclatura: ancho-largo en mm).
-  - Claves: B (SATA/PCIe x2), M (PCIe x4/x8), E (Wi-Fi/Bluetooth).
+  - Claves: B (SATA/PCIe x2), M (SATA/PCIe x4), E (Wi-Fi/Bluetooth).
 - **Ventajas**: Sin cables, máxima velocidad, ideal para gamer y ultrabooks.
 - **Usos**: SSD ultrarrápidos, Wi-Fi 7, Bluetooth 5.3, aceleradoras compactas.
 
@@ -322,7 +322,7 @@ Los conectores internos conectan la placa base con todos los componentes crític
 - **Características**:
 
   - Ranuras: x1, x4, x8, x16, seleccionable según componente.
-  - Velocidades: PCIe 4.0/5.0 mainstream; PCIe 6.0 (128 GB/s, x16) ya en workstation y servidores.
+  - Velocidades: PCIe 4.0/5.0 mainstream; PCIe 6.0 (128 GB/s por sentido en x16) empieza a llegar a servidores y centros de datos.
   - Modularidad y máxima velocidad para tarjetas gráficas y periféricos de alto caudal.
 - **Usos actuales**: Gráficas RTX/RADEON, NVMe para IA, redes 10GbE+, tarjetas streaming.
 
@@ -354,10 +354,10 @@ Los conectores internos conectan la placa base con todos los componentes crític
 
 ---
 
-- **PCIe 6/8/12 pines (12VHPWR)**: Power para GPUs PCIe 5.0 y superiores (soportan hasta 600W).
+- **PCIe 6/8 pines y 12VHPWR / 12V-2x6 (16 pines, 12+4)**: Alimentación para GPUs; el conector de 16 pines soporta hasta 600W.
 - **SATA Power**: Discos, ventiladores especiales, accesorios modernos.
 - **Molex**: Ya solo para relés y algunos ventiladores más antiguos o retroiluminación LED clásica.
-- **Notas actuales**: Fuentes actuales (ATX 3.0 o SFX-L) son modulares: solo instalas los cables necesarios.
+- **Notas actuales**: Muchas fuentes actuales (ATX 3.x o SFX-L) son modulares: solo instalas los cables necesarios.
 
 ### 5.2.5 Headers para el panel frontal y periféricos
 
@@ -410,7 +410,7 @@ Los conectores internos conectan la placa base con todos los componentes crític
 - **LGA (Land Grid Array):**
   - *Pines en el socket, contactos planos en el procesador*.
   - **Ventajas:** Menor riesgo de dañar el procesador. Ideal para altas densidades de conexiones.
-  - **Uso:** Todos los procesadores Intel de sobremesa y servidores actuales (desde hace varias generaciones), y la mayoría de AMD de gama alta actuales.
+  - **Uso:** Todos los procesadores Intel de sobremesa y servidores actuales (desde hace varias generaciones), y los AMD actuales de sobremesa (AM5), Threadripper y EPYC.
   - **Ejemplo 2026:** Intel LGA 1700 (Alder Lake/Raptor Lake), LGA 1851 (Arrow Lake y Arrow Lake Refresh), AMD AM5 (Ryzen 7000–9000).
     
 ---
@@ -425,7 +425,7 @@ Los conectores internos conectan la placa base con todos los componentes crític
 - **PGA (Pin Grid Array):**
   - *Pines en el procesador, agujeros en el socket*.
   - **Ventajas:** Reparabilidad relativa de pines doblados. Históricamente muy usado por AMD.
-  - **Uso:** AMD AM4 en desktop y algunos modelos profesionales hasta 2022.
+  - **Uso:** AMD AM4 en desktop (los últimos modelos se lanzaron en 2024).
   - **Ejemplo:** AMD AM4 (Ryzen 1000–5000).
 
 ---
@@ -466,9 +466,9 @@ Los conectores internos conectan la placa base con todos los componentes crític
 |                    | LGA 1851   | LGA  | Core Ultra 200S/Plus (Arrow Lake) | 2024-26  | DDR5, PCIe 5.0, Wi-Fi según placa     |
 |                    | LGA 1954   | LGA  | Core Ultra 400 (Nova Lake)        | 2027 (prev.) | Sucesor de LGA 1851, placas serie 900 |
 |                    | LGA 4189   | LGA  | Xeon Scalable Ice/Cooper Lake     | 2020     | Servidores, DDR4           |
-| **AMD Desktop**    | AM4        | PGA  | Ryzen 1000–5000, Athlon           | 2017-22  | DDR4, PCIe 3.0/4.0              |
+| **AMD Desktop**    | AM4        | PGA  | Ryzen 1000–5000, Athlon           | 2017-24  | DDR4, PCIe 3.0/4.0              |
 |                    | AM5        | LGA  | Ryzen 7000–9000 series            | 2022-26  | DDR5, PCIe 5.0, futuro AMD  |
-| **AMD Workstation**| sTRX4      | LGA  | Threadripper 3000/5000            | 2019-24  | Quad/Octa RAM Channel, PCIe 4.0/5.0 |
+| **AMD Workstation**| sTRX4      | LGA  | Threadripper 3000                 | 2019-20  | Quad RAM Channel, PCIe 4.0      |
 |                    | SP3        | LGA  | EPYC (servidores/data center)     | 2017-22  | Octa-channel ECC                |
 |                    | sWRX8      | LGA  | Threadripper Pro 3000WX/5000WX    | 2020-24  | Workstation extremo             |
 |                    | sTR5       | LGA  | Threadripper 7000/9000 y Pro      | 2023-26  | TRX50/WRX90, DDR5, PCIe 5.0     |
@@ -490,8 +490,8 @@ La **memoria RAM** (Random Access Memory) se instala en ranuras específicas de 
 
 ## 8.1 Tipos de ranuras y módulos
 
-- **DDR4:** Predominante hasta 2022, aún presente en equipos de gama media-baja. Capacidades comunes: 8, 16 y 32GB por módulo. Frecuencias hasta 4000 MHz.
-- **DDR5:** Estándar actual, aporta frecuencias superiores (>8000 MHz), mayor eficiencia energética y capacidades mayores (módulos de 16, 32 y 48GB, hasta 256GB en workstation).
+- **DDR4:** Predominante hasta 2022, aún presente en equipos de gama media-baja. Capacidades comunes: 8, 16 y 32GB por módulo. Hasta 3200 MT/s según JEDEC (más con perfiles XMP).
+- **DDR5:** Estándar actual, aporta velocidades superiores (JEDEC hasta 8800 MT/s; más con perfiles XMP/EXPO), mayor eficiencia energética y capacidades mayores (módulos de 16, 32, 48 y 64GB, hasta 256GB en workstation).
 - **CAMM2:** Nueva tecnología sobre todo en portátiles y estaciones compactas, maximiza la densidad y la eficiencia en espacio reducido; supera a SO-DIMM en capacidad y velocidad.
 - **SO-DIMM:** Compacta, usada en portátiles de gama media y ultra-compactos.
 
@@ -520,7 +520,7 @@ La **memoria RAM** (Random Access Memory) se instala en ranuras específicas de 
 
 ## 8.2 Número de ranuras
 
-- **MiniITX:** 2 slots (límite de hasta 64GB DDR5/DDR4).
+- **MiniITX:** 2 slots (hasta 64GB con DDR4 y hasta 128GB con módulos DDR5 de 64GB, según la placa).
 - **MicroATX/ATX:** 4 slots como estándar (hasta 128–256GB con DDR5).
 - **Workstation/Servidor:** 8–16 slots (hasta 1TB o más, ECC Registered).
 
@@ -539,7 +539,7 @@ La **arquitectura de canales** define cuántos caminos paralelos existen entre l
 | Octa Channel       | 8/16                     | 384 GB/s (DDR5-6000)             | Datacenter, HPC    |
 
 - **Dual Channel:** Dos módulos idénticos; usado en casi todo desktop/gaming actual.
-- **Quad Channel:** Cuatro módulos; workstation HEDT, edición/profesional.
+- **Quad Channel:** Cuatro módulos; workstation HEDT, edición/profesional. Requiere una CPU con cuatro controladores de canal: una placa de consumo con 4 ranuras sigue siendo Dual Channel (dos módulos por canal).
 - **Hexa/Octa Channel:** Workstation y servidores, maximiza el ancho de banda para tareas extremas (render, IA, simulación científica).
 
 ---
@@ -549,7 +549,8 @@ La **arquitectura de canales** define cuántos caminos paralelos existen entre l
 - Instala módulos en pares/grupos idénticos, siguiendo siempre la guía de colores del manual de la placa.
 - Usa módulos de capacidad/frecuencia iguales.
 - BIOS/UEFI detecta el número de canales activos y puede sugerir configuraciones óptimas.
-- Para actualización, es mejor mantener la simetría: si tienes 2x8GB, amplía a 4x8GB (Dual/Quad Channel), NO mezcles 8+16GB.
+- Para actualización, es mejor mantener la simetría: si tienes 2x8GB, amplía a 4x8GB (sigue en Dual Channel, con dos módulos por canal), NO mezcles 8+16GB.
+- Con cuatro módulos DDR5 (dos por canal), la velocidad máxima garantizada baja respecto a usar solo dos.
 
 ---
 
@@ -557,7 +558,7 @@ La **arquitectura de canales** define cuántos caminos paralelos existen entre l
 
 - **Placa ATX DDR5 con 4 ranuras:**
   - Instala 2x16GB DDR5-7200 (Dual Channel) para gaming de alto nivel.
-  - Para edición/creación: 4x16GB o 4x32GB (Quad Channel) si la placa soporta.
+  - Para edición/creación: 2x32GB o 2x48GB (Dual Channel); con 4 módulos se gana capacidad pero baja la velocidad máxima.
 
 ---
 
@@ -600,7 +601,7 @@ En las placas base actuales, especialmente desde las arquitecturas **Intel Core*
 | **QPI (Quick Path Interconnect)** | Intel (Xeon, i7 antiguos) | Sustituto del FSB | 25.6 GB/s |
 | **DMI 3.0 (x4) / 4.0 (x8)** | Intel moderno | CPU ↔ Chipset (PCH) | 3.9 GB/s (x4) – 15.8 GB/s (x8) |
 | **Infinity Fabric** | AMD Ryzen / EPYC | Interna de la CPU (chiplets) | Escalable, 18–64 GB/s |
-| **PCI Express (PCIe 4.0 / 5.0 / 6.0)** | Estándar PCI-SIG | GPU, SSD NVMe, expansión | 16–128 GB/s |
+| **PCI Express (PCIe 4.0 / 5.0 / 6.0)** | Estándar PCI-SIG | GPU, SSD NVMe, expansión | 32–128 GB/s (x16, por sentido) |
 | **DDR4 / DDR5 Bus** | JEDEC | CPU ↔ Memoria RAM | ≈38–51 GB/s por canal (DDR5-4800 a 6400) |
 
 ---
@@ -901,4 +902,4 @@ El técnico debe aplicar siempre **protocolos ESD**, realizar **pruebas en banco
 
 
 
-**Fecha de actualización:** 28/10/2026
+**Fecha de actualización:** 01/12/2026
