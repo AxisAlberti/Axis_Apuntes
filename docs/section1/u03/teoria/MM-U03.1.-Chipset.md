@@ -46,7 +46,7 @@ tags:
 | **CNVi / Wi‑Fi** | Integración Wi‑Fi (Intel) o módulos M.2. | Conectividad inalámbrica integrada. | Depende de módulo y antenas de la placa. |
 | **UEFI/BIOS** | Firmware de la placa. | Arranque, opciones de CPU/memoria/PCIe, seguridad. | Actualizaciones añaden soporte de CPU y estabilidad. |
 | **Microcódigo** | Parches de CPU cargados por UEFI/OS. | Corrigen/optimizan instrucciones y compatibilidad. | Requieren UEFI actualizado. |
-| **TPM / fTPM** | Módulo (físico o firmware) de seguridad. | Cifrado y arranque medido (BitLocker, Secure Boot). | fTPM suele venir en chipsets modernos. |
+| **TPM / fTPM** | Módulo (físico o firmware) de seguridad. | Cifrado y arranque medido (BitLocker, Secure Boot). | El fTPM va integrado en el firmware de la CPU (AMD fTPM, Intel PTT). |
 | **Secure Boot** | Verificación de arranque. | Evita ejecutar firmware/bootloaders no firmados. | Configurable en UEFI. |
 | **ASPM / Estados C‑P‑D** | Políticas de ahorro de energía. | Bajada de consumo en enlaces y dispositivos. | Puede aumentar latencia ligeramente. |
 | **VRM** | Regulación de voltaje de la placa. | Estabilidad y margen de OC/CPU de alto TDP. | La calidad del VRM importa más que el chipset en OC. |
@@ -300,8 +300,8 @@ CPU ==PCIe 4.0 x4==> Promontory 21 (chip 1) ==PCIe 4.0 x4==> Promontory 21 (chip
 | **X870E** | AM5 | Ryzen 9000 / 7000 | **DDR5 (EXPO)** | **PCIe 5.0 GPU** + **PCIe 5.0 NVMe** directos a CPU; más líneas totales que X870 | **Sí** (estándar en X870/X870E) | NVMe PCIe 5 (CPU) + adicionales por chipset; SATA según placa | **CPU+memoria** |
 | **X870** | AM5 | Ryzen 9000 / 7000 | **DDR5 (EXPO)** | **PCIe 5.0 GPU** + **PCIe 5.0 NVMe** directos a CPU | **Sí** (estándar) | NVMe PCIe 5 + SATA según placa | **CPU+memoria** |
 | **B850** | AM5 | Ryzen 9000 / 7000 | **DDR5 (EXPO)** | **PCIe 5.0 NVMe obligatorio**; **PCIe 5 x16 GPU** **opcional** según placa | **Opcional** (según placa) | NVMe PCIe 5 (mín. 1×4 por norma B850) + SATA | **CPU+memoria** (menos opciones que X870) |
-| **B840** | AM5 | Ryzen 9000 / 7000 (recorte) | **DDR5** | Enfoque **PCIe 4.0** para GPU/E/S desde chipset; menos líneas totales | **Opcional** | NVMe PCIe 4 (habitual desde PCH) + SATA | **Limitado** (gama de entrada) |
+| **B840** | AM5 | Ryzen 9000 / 7000 (recorte) | **DDR5** | Enfoque **PCIe 4.0** para GPU/E/S desde chipset; menos líneas totales | **Opcional** | NVMe PCIe 4 (habitual desde PCH) + SATA | **Solo memoria** (EXPO; sin OC de CPU) |
 
 ---
 
-**Fecha de actualización:** 05/11/2026
+**Fecha de actualización:** 01/12/2026
