@@ -29,7 +29,6 @@ Cada pregunta seguirá esta estructura:
 ::Texto corto identificador de la pregunta::
 Texto de la pregunta, lo más descriptiva posible. Puede plantear una situación práctica
 relacionada con el contenido del archivo de teoría al que acompaña. {
-
 =Respuesta correcta #Feedback formativo: explica por qué es correcta.
 ~%-33.3333%Respuesta incorrecta 1 #Feedback formativo: explica por qué NO es correcta.
 ~%-33.3333%Respuesta incorrecta 2 #Feedback formativo: explica por qué NO es correcta.
@@ -81,6 +80,7 @@ El nombre de la unidad en la categoría debe estar **normalizado**:
 - Escape de caracteres especiales en enunciados.
 - Escape de caracteres especiales en retroalimentación.
 - Subíndice para bases en numeración.
+- Sin líneas en blanco dentro de una pregunta (entre `{` y `}`); Moodle usa la línea en blanco como separador de preguntas.
 
 
 ## 2. Preguntas tipo ensayo con editor HTML (formato GIFT Moodle)
@@ -114,3 +114,5 @@ $CATEGORY: SMR/Desarrollo/Tarjetas_Graficas
 **Fecha de actualización:** 23/10/2026
 
 **Fecha de actualización:** 23/10/2026
+
+**Fecha de actualización:** 01/12/2026
