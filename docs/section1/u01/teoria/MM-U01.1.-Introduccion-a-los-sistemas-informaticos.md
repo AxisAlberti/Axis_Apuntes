@@ -102,7 +102,6 @@ La CPU es el “cerebro” del PC, encargada de interpretar y ejecutar instrucci
 - Lee y decodifica las instrucciones almacenadas en memoria.
 - Determina qué acción debe ejecutarse y coordina el flujo de datos entre el resto de los componentes.
 - Genera señales de control, activa/desactiva partes del hardware, gestiona el orden de ejecución y controla el acceso a los buses.
-- Supervisa el ciclo de instrucción: captura, decodificación, ejecución y almacenamiento.
 
 ### 4.1.2 Unidad aritmético-lógica (ALU)
 
@@ -217,4 +216,4 @@ Además, los buses permiten la expansión y actualización de sistemas mediante 
 
 
 
-**Fecha de actualización:** 02/02/2026
+**Fecha de actualización:** 03/12/2026

@@ -27,17 +27,17 @@ La **memoria RAM** es la **memoria principal** del sistema. Es **rápida** y **v
 |---|---|
 | **RAM** | Memoria temporal de trabajo del sistema. |
 | **DRAM** | Tipo de RAM basada en condensadores que necesita refresco. |
-| **DDR** | Memoria DRAM que transfiere datos en ambos flancos del reloj. |
+| **DDR** | Tecnología de SDRAM (DRAM síncrona) que transfiere datos en ambos flancos del reloj (*Double Data Rate*). |
 | **MT/s** | Mega transferencias por segundo (medida habitual en DDR). |
-| **Timings / Latencias** | Tiempos de acceso (CL, tRCD, tRP, tRAS) que afectan al rendimiento. |
+| **Timings o latencias** | Tiempos de acceso (CL, tRCD, tRP, tRAS) que afectan al rendimiento. |
 | **Prefetch** | Cantidad de datos que se preparan internamente por cada acceso. |
-| **SPD** | Chip con parámetros del módulo para configuración automática. |
+| **SPD** | Chip EEPROM con los parámetros del módulo para la configuración automática. |
 | **XMP / EXPO** | Perfiles de memoria preconfigurados para ajustar parámetros en BIOS. |
 | **Canal de memoria** | Camino de datos entre la CPU y la RAM. |
 | **Rank** | Conjunto lógico de chips que se accede como una unidad. |
 | **Bank / Bank Group** | Subdivisiones internas que permiten paralelismo de accesos. |
-| **ECC** | Memoria con corrección de errores (reducen fallos en servidores). |
-| **UDIMM / RDIMM** | Módulos sin/ con registro (buffer) para estabilidad en servidores. |
+| **ECC** | Memoria con corrección de errores (habitualmente corrige errores de un bit y detecta los de dos; reduce fallos en servidores). |
+| **UDIMM / RDIMM** | Módulos sin registro (UDIMM) o con registro/buffer (RDIMM); los RDIMM se usan en servidores por estabilidad y capacidad. |
 | **DIMM / SO-DIMM** | Formatos físicos de módulos de memoria. |
 | **QVL** | Lista de compatibilidad validada por el fabricante de la placa. |
 
@@ -66,6 +66,30 @@ Los módulos de RAM se fabrican en distintos formatos. En sobremesa se usan **DI
  ![](assets/ram/sodimm_modules.jpg)
  <figcaption>Ejemplos de módulos SO-DIMM. Fuente: Wikimedia Commons.</figcaption>
 </figure>
+
+### 2.1. Partes de un módulo de memoria
+
+El siguiente esquema representa un módulo **DDR5 con registro y buffers de datos** (tipo **LRDIMM**), propio de servidores. Un módulo doméstico (UDIMM) es más sencillo: no tiene RCD ni buffers de datos. Los rótulos de la imagen están en inglés.
+
+<figure markdown="1">
+  ![Esquema de un módulo DDR5 para servidor con chips DRAM, RCD, PMIC, buffers de datos, dos canales y controlador de memoria](assets/ram/partes_modulo_ddr5.webp)
+  <figcaption>Partes de un módulo de memoria DDR5 para servidor.</figcaption>
+</figure>
+
+| Parte (en la imagen) | Qué es y para qué sirve |
+|---|---|
+| **DRAM** | Chips que guardan los datos mientras el equipo está encendido. Necesitan refrescarse continuamente. |
+| **Rank** (rango) | Grupo de chips que trabajan a la vez, como una sola unidad. Un módulo puede tener uno o varios; la llave del esquema es una simplificación. |
+| **Bank Groups** (grupos de bancos) | Divisiones **internas de cada chip** DRAM. Permiten preparar varios accesos casi a la vez. |
+| **RCD** (*Registering Clock Driver*) | Chip que recibe las órdenes, las direcciones y el reloj, y los reparte a los chips DRAM. Alivia la carga eléctrica del controlador. |
+| **PMIC** (*Power Management Integrated Circuit*) | Chip que regula los voltajes que necesita el módulo. En DDR5 va en el propio módulo y no en la placa base. |
+| **DB** (*Data Buffers*, buffers de datos) | Chips intermedios por los que pasan los datos. Permiten montar módulos de mucha capacidad manteniendo la estabilidad. |
+| **Channel 1 y Channel 2** (canal 1 y 2) | En DDR5 cada módulo se divide en **dos subcanales** independientes, que pueden atender peticiones distintas. No equivale a tener dos módulos en *dual channel*. |
+| **Command Signal** (señal de órdenes) | Indica la operación que se debe realizar: leer, escribir, refrescar, etc. |
+| **Control Signal** (señal de control) | Selecciona y activa los chips que deben atender cada orden. |
+| **CLK** (reloj) | Señal que sincroniza todas las operaciones. |
+| **Memory Controller** (controlador de memoria) | Circuito que gestiona las lecturas y escrituras. No está en el módulo: normalmente va integrado en la CPU. |
+| **Contactos** (franja amarilla) | Pines que conectan el módulo con la ranura de la placa base. |
 
 ---
 
@@ -110,9 +134,16 @@ Cada generación de DDR mejora rendimiento y eficiencia, pero **no es compatible
 | DDR4 | Mejor eficiencia y densidad | No compatible con DDR5 |
 | DDR5 | Nuevas mejoras internas y subcanales | No compatible con DDR4 |
 
+<figure markdown="1">
+  ![Comparación de la posición de las muescas en módulos RIMM, SDRAM, DDR, DDR2, DDR3 y DDR4](assets/ram/ddr_generaciones.jpg)
+  <figcaption>Posición de las muescas según el tipo de módulo: A) RAMBUS, B) SDRAM, C) DDR, D) DDR2, E) DDR3 y F) DDR4. Fuente: Wikimedia Commons.</figcaption>
+</figure>
+
 ---
 
 ## 5. Rendimiento práctico: capacidad, canales y perfiles
+
+> **MT/s no es lo mismo que MHz.** En DDR se transfieren dos datos por ciclo de reloj, por lo que la frecuencia de reloj del bus es la mitad de la tasa de transferencia. Por ejemplo, DDR4-3200 trabaja a 1600 MHz y alcanza 3200 MT/s.
 
 El rendimiento real no depende solo de la velocidad, sino de tres factores principales:
 
@@ -141,7 +172,7 @@ El **modo multicanal** aumenta el ancho de banda de la memoria al permitir que l
 
 - **Single channel:** la memoria trabaja en un solo canal. Es la situación típica con un único módulo. El rendimiento es correcto, pero el ancho de banda es el mínimo disponible.
 - **Dual channel:** al instalar dos módulos iguales en ranuras específicas, la controladora accede a **dos canales simultáneos**. En muchos casos se observa una mejora real en tareas que usan mucha RAM.
-- **Triple channel:** usado en algunas plataformas antiguas de alto rendimiento. Requiere tres módulos iguales y un chipset/controladora compatible. Su ventaja es aumentar el ancho de banda frente a dual.
+- **Triple channel:** usado en algunas plataformas antiguas de alto rendimiento (por ejemplo, Intel X58 con zócalo LGA 1366). Requiere tres módulos iguales y un chipset/controladora compatible. Su ventaja es aumentar el ancho de banda frente a dual.
 - **Quad channel:** habitual en estaciones de trabajo y servidores. Requiere cuatro módulos compatibles y ofrece el mayor ancho de banda del grupo, ideal para tareas profesionales o científicas.
 
 **Recomendaciones prácticas:**
@@ -155,13 +186,18 @@ El **modo multicanal** aumenta el ancho de banda de la memoria al permitir que l
 
 ## 6. SPD y configuración automática
 
-Cada módulo incluye un chip **SPD** con los parámetros recomendados por el fabricante. La BIOS/UEFI lee estos datos y ajusta la memoria de forma automática.
+Cada módulo incluye un chip **SPD** (EEPROM) con los parámetros estándar JEDEC y, opcionalmente, perfiles **XMP/EXPO**. La BIOS/UEFI lee estos datos y ajusta la memoria de forma automática.
 
 ---
 
 ## 7. ECC y fiabilidad
 
-La memoria **ECC** detecta y corrige errores de datos. Se usa sobre todo en servidores y equipos críticos. Para que funcione es necesario que **CPU, placa y módulos** sean compatibles.
+La memoria **ECC** habitualmente detecta y corrige errores de un bit, y detecta errores de dos bits. Se usa sobre todo en servidores y equipos críticos. Para que funcione es necesario que **CPU, placa y módulos** sean compatibles. Muchas placas de consumo no ofrecen soporte ECC, por lo que conviene consultar el manual.
+
+<figure markdown="1">
+  ![Cuatro módulos de memoria DDR4 ECC registrada para servidor](assets/ram/rdimm_ecc.jpg)
+  <figcaption>Módulos DDR4 ECC registrados (RDIMM) para servidor. Fuente: Wikimedia Commons.</figcaption>
+</figure>
 
 ---
 
@@ -197,6 +233,8 @@ Pasos típicos:
 1. Probar módulos por separado.
 2. Cambiar de ranura.
 3. Revisar compatibilidad y ajustes en BIOS.
+4. Comprobar la memoria con [MemTest86](https://www.memtest86.com/).
+5. Con el equipo apagado y desenchufado, limpiar los contactos con alcohol isopropílico y dejar que se sequen.
 
 ---
 
@@ -221,10 +259,19 @@ Pasos típicos:
 - Intelligent Memory – DDR2 módulos (capacidades típicas): https://www.intelligentmemory.com/products/dram-modules/ddr2
 - Intelligent Memory – DDR4 módulos (capacidades típicas UDIMM): https://www.intelligentmemory.com/products/dram-modules/ddr4
 - Silicon Power – DDR5 UDIMM (capacidades típicas): https://www.silicon-power.com/web/us/product-DDR5_UDIMM
-- Wikimedia Commons – RAM Module (DDR4): https://commons.wikimedia.org/wiki/File:RAM_Module_(SDRAM-DDR4).jpg
-- Wikimedia Commons – DDR5 SDRAM module: https://commons.wikimedia.org/wiki/File:DDR5_SDRAM_IMGP6295_smial_wp.jpg
-- Wikimedia Commons – Assorted SO-DIMM Modules: https://commons.wikimedia.org/wiki/File:Assorted_SO-DIMM_Modules.jpg
-- Wikimedia Commons – Four SDRAM DIMM slots on motherboard: https://commons.wikimedia.org/wiki/File:Four_SDRAM_DIMM_slots_on_a_computer_motherboard.jpg
-- Wikimedia Commons – Dual channel slots: https://commons.wikimedia.org/wiki/File:Dual_channel_slots.jpg
 
-**Fecha de actualización:** 14/02/2026
+---
+
+## Fuentes de las imágenes
+
+- Ranuras DIMM en una placa base: <https://commons.wikimedia.org/wiki/File:Four_SDRAM_DIMM_slots_on_a_computer_motherboard.jpg> – Autor: Project Kei. Licencia: CC BY-SA 4.0.
+- Módulo DIMM DDR4: <https://commons.wikimedia.org/wiki/File:RAM_Module_(SDRAM-DDR4).jpg> – Autor: ElooKoN. Licencia: CC BY-SA 4.0.
+- Módulo DDR5 UDIMM: <https://commons.wikimedia.org/wiki/File:DDR5_SDRAM_IMGP6295_smial_wp.jpg> – Autor: Smial. Licencia: Licencia Arte Libre (FAL).
+- Módulos SO-DIMM: <https://commons.wikimedia.org/wiki/File:Assorted_SO-DIMM_Modules.jpg> – Autor: Urban Versis 32. Licencia: CC BY-SA 4.0.
+- Muescas por tipo de módulo: <https://commons.wikimedia.org/wiki/File:DIMM_IMGP5807_ABCDEF_smial_wp.jpg> – Autor: smial. Licencia: Licencia Arte Libre (FAL).
+- Ranuras de doble canal: <https://commons.wikimedia.org/wiki/File:Dual_channel_slots.jpg> – Autor: Matrix87. Licencia: Dominio público.
+- Módulos RDIMM ECC: <https://commons.wikimedia.org/wiki/File:Samsung_8GB_DDR4-2400_ECC_Registered_RDIMM_M393A1G40EB1-CRC0Q_-_front_view.jpg> – Autor: ITEagle Europe - Sebastiaan Broekhoven. Licencia: CC BY-SA 4.0.
+- Pirámide de jerarquía de memorias: imagen ya incluida en el repositorio; no constan la fuente original, el autor ni la licencia.
+- Partes de un módulo DDR5: imagen aportada por el profesorado; no constan la fuente original, el autor ni la licencia.
+
+**Fecha de actualización:** 04/12/2026

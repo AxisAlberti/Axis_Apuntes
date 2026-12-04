@@ -1,0 +1,241 @@
+$CATEGORY: SMR/Test/Introduccion_a_los_sistemas_informaticos/Medio
+
+::U01-M1-01 Datos e información::
+¿Qué relación existe entre los datos y la información en un sistema informático? {
+=La información se obtiene al procesar los datos para que resulten útiles #Un sistema informático transforma datos en información útil mediante procesamiento, almacenamiento y transmisión.
+~%-33.3333%Son sinónimos y no hay ninguna transformación entre ellos #Los datos son la materia prima y la información es el resultado de procesarlos, por lo que no son lo mismo.
+~%-33.3333%La información es el componente físico que guarda los datos #El soporte físico es hardware y no constituye por sí mismo información.
+~%-33.3333%Los datos solo existen en la RAM y la información solo en el disco #Ambos pueden estar en cualquier nivel de almacenamiento y lo que los distingue es su significado y no su ubicación.
+}
+
+::U01-M1-02 Elementos del sistema::
+¿Qué combinación recoge los cuatro elementos que componen un sistema informático? {
+=Hardware, software, usuarios y datos #Estos cuatro elementos forman el sistema informático completo.
+~%-33.3333%Hardware, firmware, red y monitor #El firmware es un tipo de software y la red o el monitor son solo partes concretas del hardware.
+~%-33.3333%Procesador, memoria, disco y fuente #Son únicamente componentes de hardware y dejan fuera el software, los usuarios y los datos.
+~%-33.3333%Sistema operativo, aplicaciones, antivirus y navegador #Son todos software y se omiten el hardware, los usuarios y los datos.
+}
+
+::U01-M1-03 Elementos omitidos::
+¿Qué dos elementos olvida un técnico que define un sistema informático solo como el equipo físico con sus programas? {
+=Los usuarios y los datos que se procesan #Sin usuarios que lo utilicen y datos que procesar, el sistema carece de finalidad.
+~%-33.3333%El bus y la placa base #Ambos son hardware y ya están incluidos en el equipo físico.
+~%-33.3333%El firmware y la BIOS #Son software integrado en el hardware y ya entran en la definición del técnico.
+~%-33.3333%Los periféricos y los cables #Son hardware y ya forman parte del equipo físico.
+}
+
+::U01-M1-04 Orden del ciclo básico::
+¿Cuál es el orden lógico de las fases del ciclo básico de funcionamiento del PC? {
+=Entrada, procesamiento, almacenamiento y salida #Los datos entran, se procesan, se guardan si es necesario y finalmente se muestran al usuario.
+~%-33.3333%Procesamiento, entrada, salida y almacenamiento #No puede procesarse nada que antes no haya entrado en el equipo.
+~%-33.3333%Entrada, almacenamiento, salida y procesamiento #La salida muestra resultados que antes han tenido que procesarse.
+~%-33.3333%Almacenamiento, entrada, procesamiento y salida #El ciclo parte de la llegada de datos mediante los dispositivos de entrada.
+}
+
+::U01-M1-05 Ratón y altavoz::
+¿Por qué el ratón y el altavoz se clasifican en categorías distintas de periféricos? {
+=Porque el ratón introduce datos al PC y el altavoz presenta resultados al usuario #Los de entrada envían datos al equipo y los de salida muestran los resultados del procesamiento.
+~%-33.3333%Porque el ratón es hardware y el altavoz es software #Ambos son dispositivos físicos y por tanto hardware.
+~%-33.3333%Porque el ratón almacena datos y el altavoz los procesa #Ninguno de los dos almacena ni procesa datos, ya que solo se comunican con el usuario.
+~%-33.3333%Porque el ratón va conectado por bus y el altavoz no #Todos los periféricos se comunican con el equipo a través de buses.
+}
+
+::U01-M1-06 Papel del sistema operativo::
+¿Qué función cumple el sistema operativo respecto al usuario y al hardware? {
+=Actúa de intermediario y gestiona los recursos del equipo #Facilita la comunicación entre usuario y hardware y gestiona recursos, archivos y programas.
+~%-33.3333%Sustituye a la CPU en la ejecución de instrucciones #La CPU es quien ejecuta las instrucciones y el sistema operativo es un programa que ella ejecuta.
+~%-33.3333%Almacena de forma permanente todos los datos del usuario #El almacenamiento permanente corresponde a dispositivos como discos y unidades SSD.
+~%-33.3333%Genera las señales eléctricas del bus de control #Esas señales las produce la unidad de control de la CPU y no el sistema operativo.
+}
+
+::U01-M1-07 Apagar sin guardar::
+¿Por qué se pierde el trabajo no guardado de un documento cuando el equipo se apaga de forma inesperada? {
+=Porque estaba solo en la RAM, que mantiene los datos de forma temporal #La RAM almacena datos de manera temporal y necesita estar alimentada para conservarlos.
+~%-33.3333%Porque el procesador borra sus registros al detectar el apagado #Los registros también son temporales, pero la causa principal es que el documento solo residía en la RAM.
+~%-33.3333%Porque el disco duro solo guarda archivos cuando se reinicia #El disco guarda lo que se le ordena escribir y no depende de reiniciar.
+~%-33.3333%Porque el sistema operativo elimina los archivos abiertos #El sistema operativo no elimina archivos al apagarse y la pérdida se debe a la volatilidad de la RAM.
+}
+
+::U01-M1-08 Por qué la RAM::
+¿Por qué la CPU toma los datos de la memoria RAM y no directamente del disco durante el procesamiento? {
+=Porque la RAM ofrece un acceso mucho más rápido que el almacenamiento #La RAM facilita un acceso rápido a datos e instrucciones que usa el procesador.
+~%-33.3333%Porque el disco no puede conectarse a ningún bus #Los discos se comunican con el sistema a través de buses como cualquier otro componente.
+~%-33.3333%Porque la RAM guarda los datos de forma permanente #La RAM es temporal, y lo que justifica su uso es la velocidad.
+~%-33.3333%Porque la CPU solo entiende datos que estén en el disco #La CPU trabaja con datos e instrucciones cargados en memoria principal.
+}
+
+::U01-M1-09 Función de la ALU::
+¿Qué tipo de tarea realiza la ALU cuando un programa compara dos valores para decidir qué camino seguir? {
+=Una operación lógica sobre datos binarios #La ALU hace operaciones aritméticas y lógicas como comparaciones, AND, OR y NOT.
+~%-33.3333%Una transferencia por el bus de direcciones #El bus de direcciones solo indica ubicaciones y no compara valores.
+~%-33.3333%Una lectura de un dispositivo de entrada #La lectura de periféricos se hace mediante controladores y buses y no con la ALU.
+~%-33.3333%Una gestión de archivos del sistema operativo #La gestión de archivos pertenece al sistema operativo y no a la ALU.
+}
+
+::U01-M1-10 Función de la unidad de control::
+¿Qué tarea corresponde a la unidad de control de la CPU? {
+=Interpretar instrucciones y coordinar el flujo de datos entre componentes #Genera señales de control y gestiona el orden de ejecución y el acceso a los buses.
+~%-33.3333%Realizar sumas y restas de los datos #Los cálculos aritméticos los realiza la ALU.
+~%-33.3333%Guardar los archivos de forma permanente #El almacenamiento permanente es función de discos y unidades SSD.
+~%-33.3333%Mostrar los resultados al usuario #La presentación de resultados es labor de los dispositivos de salida.
+}
+
+::U01-M1-11 UC y ALU en una suma::
+¿Cómo se reparten el trabajo la unidad de control y la ALU cuando un programa necesita sumar dos números? {
+=La unidad de control coordina la operación y la ALU realiza la suma #Cada parte tiene un papel, ya que una dirige la ejecución y la otra calcula.
+~%-33.3333%La ALU decodifica la instrucción y la unidad de control suma #Se invierten los papeles, ya que decodificar y coordinar es cosa de la unidad de control y calcular es de la ALU.
+~%-33.3333%Ambas suman a la vez para ir más rápido #No hay un reparto de cálculo entre ellas, porque solo la ALU calcula.
+~%-33.3333%La suma la hace la RAM y ambas solo supervisan #La RAM almacena datos y no realiza operaciones aritméticas.
+}
+
+::U01-M1-12 Para qué sirven los registros::
+¿Por qué la CPU incluye registros si ya dispone de memoria RAM? {
+=Porque guardan datos de uso inmediato con un acceso casi instantáneo #Los registros están dentro de la CPU y son mucho más rápidos que la memoria principal.
+~%-33.3333%Porque almacenan de forma permanente el sistema operativo #El sistema operativo reside en el almacenamiento y se carga en memoria.
+~%-33.3333%Porque sustituyen a la RAM cuando esta se llena #Los registros son muy pequeños y no sustituyen a la memoria principal.
+~%-33.3333%Porque permiten conectar periféricos a la CPU #De la conexión de periféricos se ocupan los buses y los controladores.
+}
+
+::U01-M1-13 El acumulador::
+¿Qué suele almacenar el registro acumulador durante la ejecución de un programa? {
+=Resultados de las operaciones realizadas #El acumulador guarda resultados y los registros de propósito general guardan datos o direcciones temporales.
+~%-33.3333%La lista completa de programas instalados #Los programas instalados residen en el almacenamiento y no en un registro.
+~%-33.3333%El contenido de los archivos del disco #Un registro es muy pequeño y no puede contener archivos.
+~%-33.3333%Las señales de lectura y escritura del bus de control #Esas señales las gestiona la unidad de control mediante el bus de control.
+}
+
+::U01-M1-14 Idea central de Von Neumann::
+¿Cuál es la idea fundamental de la arquitectura de Von Neumann? {
+=Datos e instrucciones se almacenan en la misma memoria #Esta propuesta permite ejecutar distintos programas sin modificar el hardware.
+~%-33.3333%Cada programa necesita su propio hardware específico #Es justo lo contrario, porque la arquitectura permite cambiar de programa sin cambiar el hardware.
+~%-33.3333%La CPU no necesita memoria para funcionar #La arquitectura incluye una memoria principal que almacena programas y datos.
+~%-33.3333%Los datos solo se guardan en dispositivos de entrada #Los dispositivos de entrada reciben datos pero la memoria es quien los almacena.
+}
+
+::U01-M1-15 Ventaja de la memoria compartida::
+¿Qué permite que instrucciones y datos compartan la misma memoria en la arquitectura de Von Neumann? {
+=Cambiar el programa que se ejecuta sin modificar el hardware #Al ser el programa un contenido más de la memoria, puede sustituirse por otro sin tocar el equipo físico.
+~%-33.3333%Que el bus de datos deje de ser necesario #Los buses siguen siendo necesarios para comunicar los componentes.
+~%-33.3333%Que la CPU deje de interpretar instrucciones #La CPU sigue leyendo y decodificando instrucciones.
+~%-33.3333%Que el sistema operativo no sea imprescindible #El sistema operativo sigue gestionando los recursos.
+}
+
+::U01-M1-16 Cuello de botella::
+¿Por qué se habla del cuello de botella de Von Neumann? {
+=Porque instrucciones y datos comparten memoria y bus y se transfieren de forma secuencial #Al usar el mismo camino, no pueden captarse a la vez y esto limita el rendimiento.
+~%-33.3333%Porque la ALU solo puede hacer una operación lógica diferente #Este límite no tiene que ver con la ALU sino con el acceso compartido a memoria.
+~%-33.3333%Porque los periféricos de salida son lentos #La lentitud de los periféricos es otro asunto distinto del acceso compartido a memoria.
+~%-33.3333%Porque los registros son demasiado grandes #Los registros son pequeñísimos y no son el origen de este límite.
+}
+
+::U01-M1-17 Arquitectura Harvard::
+¿Qué diferencia fundamental presenta la arquitectura Harvard frente a la de Von Neumann? {
+=Separa las vías de instrucciones y de datos #Con memorias y caminos distintos para código y datos se evita la competencia por el mismo bus.
+~%-33.3333%Elimina la memoria principal del sistema #Sigue existiendo memoria, pero separada para código y datos.
+~%-33.3333%Usa un único bus para todo el sistema #Es justo lo contrario, porque usa vías separadas.
+~%-33.3333%Prescinde de la unidad de control #La unidad de control sigue siendo necesaria para coordinar la ejecución.
+}
+
+::U01-M1-18 Direcciones de memoria::
+¿Cómo está organizada la memoria principal para que la CPU pueda localizar cada dato o instrucción? {
+=En direcciones secuenciales donde cada celda contiene un dato o instrucción #Cada celda tiene su dirección, que es lo que la CPU indica por el bus de direcciones.
+~%-33.3333%En archivos y carpetas gestionados por la ALU #Los archivos y carpetas son una organización del almacenamiento y del sistema operativo.
+~%-33.3333%En registros de propósito general numerados por el usuario #Los registros están en la CPU y no constituyen la memoria principal.
+~%-33.3333%En un único bloque sin posibilidad de localizar partes #Si no se pudiera localizar cada parte, la CPU no podría leer ni escribir datos concretos.
+}
+
+::U01-M1-19 Lectura y escritura::
+¿Qué capacidad ofrece la memoria principal a la CPU respecto a la información que contiene? {
+=Puede recuperarla y también modificarla #La memoria principal permite tanto lectura como escritura.
+~%-33.3333%Solo puede leerla pero nunca modificarla #Eso describiría una memoria de solo lectura y no la memoria principal.
+~%-33.3333%Solo puede escribirla pero nunca leerla #Sería inútil, porque la CPU necesita leer las instrucciones y los datos.
+~%-33.3333%No puede interactuar con ella sin intervención del usuario #La CPU accede a la memoria de forma autónoma a través de los buses.
+}
+
+::U01-M1-20 Qué incluye la memoria principal::
+¿Qué elementos se consideran parte de la memoria principal, además de la RAM? {
+=Cachés y otras tecnologías de acceso rápido #Generalmente es la RAM, aunque también incluye cachés y otras tecnologías.
+~%-33.3333%Los discos duros y las unidades SSD #Son almacenamiento permanente y no memoria principal.
+~%-33.3333%Los periféricos de entrada y salida #Los periféricos se comunican con el equipo pero no forman parte de la memoria principal.
+~%-33.3333%La BIOS y el sistema operativo #Son software y no constituyen memoria.
+}
+
+::U01-M1-21 Controladores de E/S::
+¿Qué función tienen los controladores especializados de los dispositivos de entrada y salida? {
+=Coordinar el acceso y la transferencia de datos entre el PC y los periféricos #Los controladores gestionan la comunicación entre la CPU y la periferia.
+~%-33.3333%Realizar los cálculos aritméticos de los periféricos #Los cálculos son función de la ALU.
+~%-33.3333%Almacenar el sistema operativo #El sistema operativo se guarda en el almacenamiento y se carga en memoria.
+~%-33.3333%Sustituir a los buses en la comunicación #La comunicación se sigue realizando mediante buses y los controladores la coordinan.
+}
+
+::U01-M1-22 Bus de datos::
+¿Qué viaja por el bus de datos? {
+=La información en forma de datos binarios entre memoria, CPU y periféricos #Es el canal por donde se transfiere la información propiamente dicha.
+~%-33.3333%La ubicación concreta a la que se quiere acceder #Esa es la función del bus de direcciones.
+~%-33.3333%Las señales de lectura y escritura #Son señales del bus de control.
+~%-33.3333%Las instrucciones del sistema operativo exclusivamente #Por el bus de datos viaja cualquier información, no solo las instrucciones del sistema operativo.
+}
+
+::U01-M1-23 Bus de direcciones::
+¿Qué finalidad tiene el bus de direcciones? {
+=Indicar la posición de memoria o periférico a la que se quiere acceder #Permite seleccionar un lugar concreto para leer o escribir datos.
+~%-33.3333%Transportar los datos que se van a leer #Los datos viajan por el bus de datos.
+~%-33.3333%Sincronizar los distintos componentes mediante el reloj #La sincronización corresponde al bus de control.
+~%-33.3333%Alimentar eléctricamente la placa base #La alimentación la proporciona la fuente y no un bus de direcciones.
+}
+
+::U01-M1-24 Bus de control::
+¿Qué tipo de información transporta el bus de control? {
+=Señales que coordinan lecturas, escrituras, interrupciones y sincronización #Gestiona las órdenes y la sincronización entre los elementos del sistema.
+~%-33.3333%Los datos binarios que se procesan #Los datos binarios circulan por el bus de datos.
+~%-33.3333%Las direcciones de memoria a las que se accede #Las direcciones se transmiten por el bus de direcciones.
+~%-33.3333%Los archivos que se guardan en el disco #Los archivos son datos y viajan por el bus de datos.
+}
+
+::U01-M1-25 Lectura de memoria::
+¿Qué buses intervienen cuando la CPU lee un dato de la memoria y con qué función? {
+=Direcciones para la ubicación, control para la señal de lectura y datos para recibir la información #Los tres buses trabajan de forma coordinada en una lectura.
+~%-33.3333%Solo el bus de datos, que indica la ubicación y transporta el dato #Se necesitan además el bus de direcciones y el de control.
+~%-33.3333%Direcciones para recibir el dato y datos para indicar la ubicación #Se invierten las funciones, ya que datos transporta la información y direcciones la ubicación.
+~%-33.3333%Control para la ubicación y direcciones para la señal de lectura #Las funciones están cambiadas, porque control lleva la señal y direcciones la ubicación.
+}
+
+::U01-M1-26 Escritura en memoria::
+¿Qué ocurre en los buses cuando la CPU quiere escribir un dato en memoria? {
+=Marca la dirección, envía la señal de escritura por control y transfiere el dato por el bus de datos #Cada bus cumple su función, que es ubicación, orden de escritura y dato.
+~%-33.3333%Solo se usa el bus de direcciones para todo #Hace falta también la señal de escritura y el dato.
+~%-33.3333%Se envía el dato por el bus de control y la señal por el bus de datos #Las funciones están cambiadas, porque el dato viaja por el bus de datos.
+~%-33.3333%No se necesita ningún bus porque la CPU escribe directamente #La CPU se comunica con la memoria a través de los buses.
+}
+
+::U01-M1-27 Ancho del bus de datos::
+¿Qué efecto tiene aumentar el ancho del bus de datos? {
+=Se pueden transferir más bits simultáneamente #El ancho determina cuántos bits se transmiten en paralelo.
+~%-33.3333%Se pueden direccionar más posiciones de memoria #Eso depende del número de líneas del bus de direcciones.
+~%-33.3333%Se acelera el reloj de todos los componentes #El ancho del bus no modifica la frecuencia de reloj.
+~%-33.3333%Se incrementa la capacidad del disco duro #La capacidad del disco no depende del ancho del bus de datos.
+}
+
+::U01-M1-28 Software de sistema::
+¿Cuál de estos elementos se clasifica como software de sistema? {
+=Los controladores de dispositivo y las utilidades básicas del sistema operativo #El software de sistema es imprescindible para que el hardware funcione y para gestionar recursos.
+~%-33.3333%Una hoja de cálculo #Es software de aplicación, porque se usa para una tarea concreta del usuario.
+~%-33.3333%Un programa de edición de vídeo #Es software de aplicación orientado a una tarea concreta.
+~%-33.3333%Un videojuego #Es software de aplicación de entretenimiento.
+}
+
+::U01-M1-29 Hardware y software::
+¿Qué diferencia hay entre el hardware y el software de un PC? {
+=El hardware son los componentes físicos y el software los programas que los gestionan y usan #Ambos se complementan, ya que el software necesita el hardware para ejecutarse.
+~%-33.3333%El hardware son los programas y el software los componentes físicos #Es justo al revés.
+~%-33.3333%El hardware es solo el procesador y el software es todo lo demás #El hardware incluye todos los componentes físicos y no solo el procesador.
+~%-33.3333%No hay diferencia porque ambos son físicos #El software son programas e instrucciones y no tiene carácter físico.
+}
+
+::U01-M1-30 Elementos en el procesamiento::
+¿Qué elementos internos intervienen en la fase de procesamiento del PC? {
+=La ALU, la unidad de control y los registros internos #Estos elementos trabajan junto a la CPU para interpretar, calcular y guardar datos de uso inmediato.
+~%-33.3333%La pantalla, los altavoces y la impresora #Son dispositivos de salida que muestran los resultados.
+~%-33.3333%El teclado, el ratón y el escáner #Son dispositivos de entrada que aportan datos al equipo.
+~%-33.3333%El disco duro, el USB y el DVD #Son dispositivos de almacenamiento permanente.
+}
