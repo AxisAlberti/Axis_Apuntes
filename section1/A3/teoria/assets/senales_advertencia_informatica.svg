@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" font-family="Helvetica, Arial, sans-serif">
+<rect width="960" height="330" fill="#ffffff"/>
+<text x="480" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#111">Señales de advertencia en el taller de informática</text>
+<text x="480" y="52" text-anchor="middle" font-size="13" fill="#444">Triángulo amarillo: avisa de un peligro.</text>
+<g transform="translate(120,150)"><polygon points="0,-82 86,70 -86,70" fill="#f9c80e" stroke="#111" stroke-width="8" stroke-linejoin="round"/><g transform="translate(0,20)"><rect x="-32" y="-18" width="50" height="38" rx="2" fill="none" stroke="#111" stroke-width="4"/><circle cx="-7" cy="1" r="12" fill="none" stroke="#111" stroke-width="3"/><line x1="-19" y1="1" x2="5" y2="1" stroke="#111" stroke-width="2"/><line x1="-7" y1="-11" x2="-7" y2="13" stroke="#111" stroke-width="2"/><path d="M6,-22 L-6,2 L2,2 L-6,22 L12,-4 L4,-4 Z" fill="#111" transform="translate(30,0)"/></g></g>
+<text x="120" y="268" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">Fuente de alimentación:</text>
+<text x="120" y="288" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">tensión y condensadores</text>
+<g transform="translate(360,150)"><polygon points="0,-82 86,70 -86,70" fill="#f9c80e" stroke="#111" stroke-width="8" stroke-linejoin="round"/><g transform="translate(0,20)"><rect x="-32" y="0" width="64" height="20" rx="10" fill="#111"/><path d="M-18,-6 q-6,-8 0,-16 q6,-8 0,-16" stroke="#111" stroke-width="4" fill="none"/><path d="M0,-6 q-6,-8 0,-16 q6,-8 0,-16" stroke="#111" stroke-width="4" fill="none"/><path d="M18,-6 q-6,-8 0,-16 q6,-8 0,-16" stroke="#111" stroke-width="4" fill="none"/></g></g>
+<text x="360" y="268" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">Fusor de impresora</text>
+<text x="360" y="288" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">láser caliente</text>
+<g transform="translate(600,150)"><polygon points="0,-82 86,70 -86,70" fill="#f9c80e" stroke="#111" stroke-width="8" stroke-linejoin="round"/><g transform="translate(0,20)"><path d="M-30,-2 Q-8,-16 14,-2 L14,20 L-30,20 Z" fill="none" stroke="#111" stroke-width="4"/><rect x="14" y="4" width="6" height="10" fill="#111"/><path d="M-8,-10 C-20,-22 -6,-30 -8,-42 C6,-32 12,-22 2,-10 Z" fill="#111"/></g></g>
+<text x="600" y="268" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">Batería de litio dañada:</text>
+<text x="600" y="288" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">riesgo de incendio</text>
+<g transform="translate(840,150)"><polygon points="0,-82 86,70 -86,70" fill="#f9c80e" stroke="#111" stroke-width="8" stroke-linejoin="round"/><g transform="translate(0,20)"><rect x="-12" y="-14" width="34" height="34" rx="2" fill="#111"/><path d="M-18,-8 h6 M-18,2 h6 M-18,12 h6 M22,-8 h6 M22,2 h6 M22,12 h6 M-4,-20 v6 M6,-20 v6 M14,-20 v6 M-4,20 v6 M6,20 v6 M14,20 v6" stroke="#111" stroke-width="3"/><path d="M6,-22 L-6,2 L2,2 L-6,22 L12,-4 L4,-4 Z" fill="#111" transform="translate(-30,-2) scale(0.9)"/></g></g>
+<text x="840" y="268" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">Componentes sensibles</text>
+<text x="840" y="288" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">a la electricidad estática</text>
+<text x="480" y="318" text-anchor="middle" font-size="11" fill="#666">Pictogramas propios inspirados en la señalización del RD 485/1997.</text>
+</svg>

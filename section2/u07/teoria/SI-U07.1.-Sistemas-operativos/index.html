@@ -1,0 +1,4694 @@
+
+<!DOCTYPE html>
+
+<html class="no-js" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Funciones, estructura y administración básica de los sistemas operativos" name="description"/>
+<meta content="Jose Manuel Gonzalez Castillo" name="author"/>
+<link href="https://axisalberti.github.io/Axis_Apuntes/section2/u07/teoria/SI-U07.1.-Sistemas-operativos/" rel="canonical"/>
+<link href="../../" rel="prev"/>
+<link href="../../../slides/no-disponible/" rel="next"/>
+<link href="../../../../assets/favicon.ico" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.2" name="generator"/>
+<title>UD 07 - 7.1 Sistemas operativos - Apuntes Montaje-Sistemas Informaticos I.E.S. Rafael Alberti (Cádiz)</title>
+<link href="../../../../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
+<link href="../../../../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
+<style>:root{.md-tag.md-tag--etiqueta{--md-tag-icon:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M7.75%206.5a1.25%201.25%200%201%200%200%202.5%201.25%201.25%200%200%200%200-2.5%22/%3E%3Cpath%20d%3D%22M2.5%201h8.44a1.5%201.5%200%200%201%201.06.44l10.25%2010.25a1.5%201.5%200%200%201%200%202.12l-8.44%208.44a1.5%201.5%200%200%201-2.12%200L1.44%2012A1.5%201.5%200%200%201%201%2010.94V2.5A1.5%201.5%200%200%201%202.5%201m0%201.5v8.44l10.25%2010.25%208.44-8.44L10.94%202.5Z%22/%3E%3C/svg%3E');}}</style>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
+<style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+<link href="../../../../stylesheets/extra.css" rel="stylesheet"/>
+<script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-GT5TGHD4YQ"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-GT5TGHD4YQ",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-GT5TGHD4YQ",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+</head>
+<body data-md-color-accent="indigo" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#71-sistemas-operativos">
+          Saltar a contenido
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<div data-md-color-scheme="default" data-md-component="outdated" hidden="">
+</div>
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+<nav aria-label="Cabecera" class="md-header__inner md-grid">
+<a aria-label="Apuntes Montaje-Sistemas Informaticos I.E.S. Rafael Alberti (Cádiz)" class="md-header__button md-logo" data-md-component="logo" href="../../../.." title="Apuntes Montaje-Sistemas Informaticos I.E.S. Rafael Alberti (Cádiz)">
+<img alt="logo" src="../../../../assets/logo.png"/>
+</a>
+<label class="md-header__button md-icon" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">
+            Apuntes Montaje-Sistemas Informaticos I.E.S. Rafael Alberti (Cádiz)
+          </span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              UD 07 - 7.1 Sistemas operativos
+            
+          </span>
+</div>
+</div>
+</div>
+<form class="md-header__option" data-md-component="palette">
+<input aria-label="Switch to dark mode" class="md-option" data-md-color-accent="indigo" data-md-color-media="(prefers-color-scheme: light)" data-md-color-primary="white" data-md-color-scheme="default" id="__palette_0" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_1" hidden="" title="Switch to dark mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4M7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"></path></svg>
+</label>
+<input aria-label="Switch to light mode" class="md-option" data-md-color-accent="indigo" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-primary="black" data-md-color-scheme="slate" id="__palette_1" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_0" hidden="" title="Switch to light mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"></path></svg>
+</label>
+</form>
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="Búsqueda" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="Búsqueda" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="Buscar" class="md-search__options">
+<a aria-label="Compartir" class="md-search__icon md-icon" data-clipboard="" data-clipboard-text="" data-md-component="search-share" href="javascript:void(0)" tabindex="-1" title="Compartir">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"></path></svg>
+</a>
+<button aria-label="Limpiar" class="md-search__icon md-icon" tabindex="-1" title="Limpiar" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+<div class="md-search__suggest" data-md-component="search-suggest"></div>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="md-header__source">
+<a class="md-source" data-md-component="source" href="https://github.com/AxisAlberti/Axis_Apuntes" title="Ir al repositorio">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+</div>
+</nav>
+<nav aria-label="Pestañas" class="md-tabs" data-md-component="tabs">
+<div class="md-grid">
+<ul class="md-tabs__list">
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../../..">
+        
+  
+  
+    
+  
+  Principal
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../../../section1/">
+          
+  
+  
+    
+  
+  Montaje y Mantenimiento
+
+        </a>
+</li>
+<li class="md-tabs__item md-tabs__item--active">
+<a class="md-tabs__link" href="../../../">
+          
+  
+  
+    
+  
+  Sistemas Informaticos
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../../../blog/">
+        
+  
+  
+    
+  
+  Blog
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../../../tags/">
+        
+  
+  
+    
+  
+  Tags
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../../../about/">
+        
+  
+  
+    
+  
+  Acerca de
+
+      </a>
+</li>
+</ul>
+</div>
+</nav>
+</header>
+<div class="md-container" data-md-component="container">
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Navegación" class="md-nav md-nav--primary md-nav--lifted" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="Apuntes Montaje-Sistemas Informaticos I.E.S. Rafael Alberti (Cádiz)" class="md-nav__button md-logo" data-md-component="logo" href="../../../.." title="Apuntes Montaje-Sistemas Informaticos I.E.S. Rafael Alberti (Cádiz)">
+<img alt="logo" src="../../../../assets/logo.png"/>
+</a>
+    Apuntes Montaje-Sistemas Informaticos I.E.S. Rafael Alberti (Cádiz)
+  </label>
+<div class="md-nav__source">
+<a class="md-source" data-md-component="source" href="https://github.com/AxisAlberti/Axis_Apuntes" title="Ir al repositorio">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+</div>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../..">
+<span class="md-ellipsis">
+    
+  
+    Principal
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/">
+<span class="md-ellipsis">
+    
+  
+    Montaje y Mantenimiento
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Montaje y Mantenimiento
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/recursos/manual-occt-fuente/">
+<span class="md-ellipsis">
+    
+  
+    Recursos - Manual OCCT (PSU)
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/slides/">
+<span class="md-ellipsis">
+    
+  
+    Slides (Modulo)
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_4" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/u00/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 00 - Sistemas de numeracion
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_4_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_4">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 00 - Sistemas de numeracion
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u00/teoria/MM-U00.1.-Sistemas-de-numeracion/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    MM U00.1. Sistemas de numeracion
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u00/slides/U00-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_5" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/u01/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 01 - Introduccion a los sistemas informaticos
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_5_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_5">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 01 - Introduccion a los sistemas informaticos
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u01/teoria/MM-U01.1.-Introduccion-a-los-sistemas-informaticos/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    MM U01.1. Introduccion a los sistemas informaticos
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u01/slides/U01-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_6" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/u02/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 02 - Componentes internos del PC
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_6_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_6">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 02 - Componentes internos del PC
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u02/teoria/MM-U02.1.-Componentes-internos-del-PC/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    MM U02.1. Componentes internos del PC
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u02/slides/U02-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_7" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/u03/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 03 - Chipset
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_7" id="__nav_2_7_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_7_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_7">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 03 - Chipset
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u03/teoria/MM-U03.1.-Chipset/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    MM U03.1. Chipset
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u03/slides/U03-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_8" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/u04/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 04 - Buses de entrada/salida (E/S)
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_8" id="__nav_2_8_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_8_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_8">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 04 - Buses de entrada/salida (E/S)
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u04/teoria/MM-U04.1.-Buses-de-entrada-salida/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    MM U04.1. Buses de entrada/salida (E/S)
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u04/slides/U04-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_9" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/u05/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 05 - Memoria RAM
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_9" id="__nav_2_9_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_9_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_9">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 05 - Memoria RAM
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u05/teoria/MM-U05.1.-Memoria-RAM/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    MM U05.1. Memoria RAM
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u05/slides/U05-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_10" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/u06/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 06 - CMOS y UEFI
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_10" id="__nav_2_10_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_10_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_10">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 06 - CMOS y UEFI
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u06/teoria/MM-U06.1.-CMOS-y-UEFI/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    MM U06.1. CMOS y UEFI
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u06/slides/U06-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_11" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/u07/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 07 - Almacenamiento
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_11" id="__nav_2_11_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_11_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_11">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 07 - Almacenamiento
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u07/teoria/MM-U07.1.-Almacenamiento/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    MM U07.1. Almacenamiento
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u07/slides/U07-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_12" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/u08/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 08 - Microprocesadores
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_12" id="__nav_2_12_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_12_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_12">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 08 - Microprocesadores
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u08/teoria/MM-U08.1.-Microprocesadores/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    MM U08.1. Microprocesadores
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u08/slides/U08-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_13" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/u09/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 09 - Tarjetas gráficas
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_13" id="__nav_2_13_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_13_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_13">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 09 - Tarjetas gráficas
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u09/teoria/MM-U09.1.-Tarjetas-graficas/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    MM U09.1. Tarjetas gráficas
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u09/slides/U09-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_14" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/u10/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 10 - Mantenimiento de Equipos Informaticos
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_14" id="__nav_2_14_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_14_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_14">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 10 - Mantenimiento de Equipos Informaticos
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u10/teoria/MM-U10.1.-Mantenimiento-de-equipos-informaticos/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    MM U10.1. Mantenimiento de equipos informaticos
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u10/slides/U10-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_15" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/u11/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 11 - Utilidades para el mantenimiento
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_15" id="__nav_2_15_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_15_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_15">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 11 - Utilidades para el mantenimiento
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u11/teoria/MM-U11.1.-Utilidades-para-el-mantenimiento/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    MM U11.1. Utilidades para el mantenimiento
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u11/slides/U11-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_16" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/u12/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 12 - Impresoras
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_16" id="__nav_2_16_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_16_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_16">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 12 - Impresoras
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u12/teoria/MM-U12.1.-Impresoras/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    MM U12.1. Impresoras
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u12/slides/U12-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_17" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/u13/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 13 - Pantallas-Monitores
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_17" id="__nav_2_17_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_17_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_17">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 13 - Pantallas-Monitores
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u13/teoria/MM-U13.1.-Pantallas-Monitores/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16H3V4h18m0-2H3c-1.11 0-2 .89-2 2v12a2 2 0 0 0 2 2h7v2H8v2h8v-2h-2v-2h7a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    MM U13.1. Pantallas y monitores
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u13/slides/U13-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_18" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/u14/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 14 - Perifericos de entrada, audio e identificacion
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_18" id="__nav_2_18_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_18_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_18">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 14 - Perifericos de entrada, audio e identificacion
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u14/teoria/MM-U14.1.-Perifericos-de-entrada-audio-e-identificacion/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 10h-2V8h2m0 5h-2v-2h2m-3-1h-2V8h2m0 5h-2v-2h2m0 6H8v-2h8m-9-5H5V8h2m0 5H5v-2h2m1 0h2v2H8m0-5h2v2H8m3 1h2v2h-2m0-5h2v2h-2m9-5H4c-1.11 0-2 .89-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    MM U14.1. Perifericos de entrada, audio e identificacion
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u14/slides/U14-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_19" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/u15/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 15 - Limpieza y mantenimiento fisico del PC
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_19" id="__nav_2_19_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_19_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_19">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 15 - Limpieza y mantenimiento fisico del PC
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u15/teoria/MM-U15.1.-Limpieza-y-mantenimiento-fisico-del-PC/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    MM U15.1. Limpieza y mantenimiento fisico del PC
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_20" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/A1/">
+<span class="md-ellipsis">
+    
+  
+    Anexo 1 - Arquitecturas de procesadores
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_20" id="__nav_2_20_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_20_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_20">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Anexo 1 - Arquitecturas de procesadores
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/A1/teoria/A1-1-Arquitecturas-de-procesadores/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    A1.1 Arquitecturas de procesadores
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/A1/slides/A1-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_21" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/A2/">
+<span class="md-ellipsis">
+    
+  
+    Anexo 2 - Procesos e hilos
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_21" id="__nav_2_21_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_21_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_21">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Anexo 2 - Procesos e hilos
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/A2/teoria/A2-1-Procesos-e-hilos/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    A2.1 Procesos e hilos
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/A2/slides/A2-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_22" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/A3/">
+<span class="md-ellipsis">
+    
+  
+    Anexo 3 - Prevencion de riesgos laborales
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_22" id="__nav_2_22_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_22_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_22">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Anexo 3 - Prevencion de riesgos laborales
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/A3/teoria/A3-1-Prevencion-de-riesgos-laborales/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    A3.1 Prevencion de riesgos laborales
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/A3/slides/A3-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_23" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/A4/">
+<span class="md-ellipsis">
+    
+  
+    Anexo 4 - Guia para elegir procesador
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_23" id="__nav_2_23_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_23_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_23">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Anexo 4 - Guia para elegir procesador
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/A4/teoria/A4-1-Guia-para-elegir-procesador/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    A4.1 Guia para elegir procesador
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/A4/slides/A4-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_24" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/A5/">
+<span class="md-ellipsis">
+    
+  
+    Anexo 5 - Nomenclatura de procesadores
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_24" id="__nav_2_24_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_24_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_24">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Anexo 5 - Nomenclatura de procesadores
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/A5/teoria/A5-1-Nomenclatura-de-procesadores/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    A5.1 Nomenclatura de procesadores
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/A5/slides/A5-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_25" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/A6/">
+<span class="md-ellipsis">
+    
+  
+    Anexo 6 - BIOS, UEFI y proceso de encendido
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_25" id="__nav_2_25_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_25_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_25">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Anexo 6 - BIOS, UEFI y proceso de encendido
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/A6/teoria/A6-1-BIOS-UEFI-y-proceso-de-encendido/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    A6.1 BIOS, UEFI y proceso de encendido
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/A6/slides/A6-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_26" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/A7/">
+<span class="md-ellipsis">
+    
+  
+    Anexo 7 - Intel vs AMD
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_26" id="__nav_2_26_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_26_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_26">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Anexo 7 - Intel vs AMD
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/A7/teoria/A7-1-Intel-vs-AMD/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    A7.1 Intel vs AMD
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/A7/slides/A7-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_3" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../">
+<span class="md-ellipsis">
+    
+  
+    Sistemas Informaticos
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="true" aria-labelledby="__nav_3_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Sistemas Informaticos
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../slides/">
+<span class="md-ellipsis">
+    
+  
+    Slides (Modulo)
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_3_3" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../u01/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 01 - Introducción a los sistemas microinformáticos
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_3_3_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 01 - Introducción a los sistemas microinformáticos
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../u01/teoria/SI-U01.1.-Introduccion-a-los-sistemas-informaticos/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U01.1. Introducción a los sistemas informáticos
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../u01/teoria/SI-U01.2.-Componentes-internos-del-PC/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U01.2. Componentes internos del PC
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../slides/no-disponible/">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_3_4" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../u02/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 02 - Placa base, tarjetas gráficas y buses
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_3_4_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_4">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 02 - Placa base, tarjetas gráficas y buses
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../u02/teoria/SI-U02.1.-Chipset/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U02.1. Chipset
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../u02/teoria/SI-U02.2.-Buses-de-entrada-salida-E-S/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U02.2. Buses de entrada/salida (E/S)
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../u02/teoria/SI-U02.3.-Tarjetas-graficas/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U02.3. Tarjetas gráficas
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../u02/teoria/SI-U02.4.-CMOS-y-UEFI/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U02.4. CMOS y UEFI
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../slides/no-disponible/">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_3_5" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../u03/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 03 - CPU: microprocesadores
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_3_5_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_5">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 03 - CPU: microprocesadores
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../u03/teoria/SI-U03.1.-Microprocesadores/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U03.1. Microprocesadores
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../u03/teoria/SI-U03.2.-Arquitecturas-de-procesadores/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U03.2. Arquitecturas de procesadores
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../slides/no-disponible/">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_3_6" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../u04/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 04 - Memoria principal
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_3_6_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_6">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 04 - Memoria principal
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../u04/teoria/SI-U04.1.-Memoria-RAM/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U04.1. Memoria RAM
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../slides/no-disponible/">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_3_7" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../u05/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 05 - Dispositivos periféricos y memorias secundarias
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_3_7_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_7">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 05 - Dispositivos periféricos y memorias secundarias
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../u05/teoria/SI-U05.1.-Almacenamiento/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U05.1. Almacenamiento
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../u05/teoria/SI-U05.2.-Perifericos-de-entrada-audio-e-identificacion/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 10h-2V8h2m0 5h-2v-2h2m-3-1h-2V8h2m0 5h-2v-2h2m0 6H8v-2h8m-9-5H5V8h2m0 5H5v-2h2m1 0h2v2H8m0-5h2v2H8m3 1h2v2h-2m0-5h2v2h-2m9-5H4c-1.11 0-2 .89-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U05.2. Periféricos de entrada, audio e identificación
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../u05/teoria/SI-U05.3.-Pantallas-y-monitores/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16H3V4h18m0-2H3c-1.11 0-2 .89-2 2v12a2 2 0 0 0 2 2h7v2H8v2h8v-2h-2v-2h7a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U05.3. Pantallas y monitores
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../u05/teoria/SI-U05.4.-Impresoras/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U05.4. Impresoras
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../slides/no-disponible/">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_3_8" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../u06/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 06 - Prevención, montaje y mantenimiento hardware
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_3_8" id="__nav_3_8_label" tabindex="">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_3_8_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_8">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 06 - Prevención, montaje y mantenimiento hardware
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../u06/teoria/SI-U06.1.-Prevencion-de-riesgos-laborales/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U06.1. Prevención de riesgos laborales
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../u06/teoria/SI-U06.2.-Mantenimiento-de-equipos-informaticos/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U06.2. Mantenimiento de equipos informáticos
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../u06/teoria/SI-U06.3.-Utilidades-para-el-mantenimiento/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U06.3. Utilidades para el mantenimiento
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../u06/teoria/SI-U06.4.-Limpieza-y-mantenimiento-fisico-del-PC/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U06.4. Limpieza y mantenimiento físico del PC
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../slides/no-disponible/">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_3_9" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../">
+<span class="md-ellipsis">
+    
+  
+    Unidad 07 - Sistemas operativos: introducción
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_3_9" id="__nav_3_9_label" tabindex="">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="true" aria-labelledby="__nav_3_9_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_9">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 07 - Sistemas operativos: introducción
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U07.1. Sistemas operativos
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="./">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U07.1. Sistemas operativos
+  
+
+    
+  </span>
+</a>
+<nav aria-label="Contenidos" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Contenidos
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#71-sistemas-operativos">
+<span class="md-ellipsis">
+      
+        7.1. Sistemas operativos
+      
+    </span>
+</a>
+<nav aria-label="7.1. Sistemas operativos" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#1-introduccion">
+<span class="md-ellipsis">
+      
+        1. Introducción
+      
+    </span>
+</a>
+<nav aria-label="1. Introducción" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#11-que-es-un-sistema-operativo-y-sus-funciones">
+<span class="md-ellipsis">
+      
+        1.1. Qué es un sistema operativo y sus funciones
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#12-evolucion-historica">
+<span class="md-ellipsis">
+      
+        1.2. Evolución histórica
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#13-tipos-de-sistemas-operativos">
+<span class="md-ellipsis">
+      
+        1.3. Tipos de sistemas operativos
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#2-estructura-y-componentes">
+<span class="md-ellipsis">
+      
+        2. Estructura y componentes
+      
+    </span>
+</a>
+<nav aria-label="2. Estructura y componentes" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#21-nucleo-kernel-shell-e-interfaz-grafica">
+<span class="md-ellipsis">
+      
+        2.1. Núcleo (kernel), shell e interfaz gráfica
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#22-modo-usuario-y-modo-nucleo">
+<span class="md-ellipsis">
+      
+        2.2. Modo usuario y modo núcleo
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#23-llamadas-al-sistema">
+<span class="md-ellipsis">
+      
+        2.3. Llamadas al sistema
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#3-gestion-de-procesos">
+<span class="md-ellipsis">
+      
+        3. Gestión de procesos
+      
+    </span>
+</a>
+<nav aria-label="3. Gestión de procesos" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#31-procesos-e-hilos">
+<span class="md-ellipsis">
+      
+        3.1. Procesos e hilos
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#32-estados-de-un-proceso">
+<span class="md-ellipsis">
+      
+        3.2. Estados de un proceso
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#33-planificacion-de-la-cpu">
+<span class="md-ellipsis">
+      
+        3.3. Planificación de la CPU
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#34-servicios-y-demonios">
+<span class="md-ellipsis">
+      
+        3.4. Servicios y demonios
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#4-gestion-de-memoria">
+<span class="md-ellipsis">
+      
+        4. Gestión de memoria
+      
+    </span>
+</a>
+<nav aria-label="4. Gestión de memoria" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#41-memoria-fisica-y-virtual">
+<span class="md-ellipsis">
+      
+        4.1. Memoria física y virtual
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#42-paginacion-y-swap">
+<span class="md-ellipsis">
+      
+        4.2. Paginación y swap
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#5-sistemas-de-archivos">
+<span class="md-ellipsis">
+      
+        5. Sistemas de archivos
+      
+    </span>
+</a>
+<nav aria-label="5. Sistemas de archivos" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#51-archivos-directorios-y-rutas">
+<span class="md-ellipsis">
+      
+        5.1. Archivos, directorios y rutas
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#52-tipos-de-sistemas-de-archivos">
+<span class="md-ellipsis">
+      
+        5.2. Tipos de sistemas de archivos
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#53-permisos-y-propietarios">
+<span class="md-ellipsis">
+      
+        5.3. Permisos y propietarios
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#6-usuarios-y-seguridad">
+<span class="md-ellipsis">
+      
+        6. Usuarios y seguridad
+      
+    </span>
+</a>
+<nav aria-label="6. Usuarios y seguridad" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#61-cuentas-grupos-y-privilegios">
+<span class="md-ellipsis">
+      
+        6.1. Cuentas, grupos y privilegios
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#62-actualizaciones-y-buenas-practicas">
+<span class="md-ellipsis">
+      
+        6.2. Actualizaciones y buenas prácticas
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#7-instalacion-y-virtualizacion">
+<span class="md-ellipsis">
+      
+        7. Instalación y virtualización
+      
+    </span>
+</a>
+<nav aria-label="7. Instalación y virtualización" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#71-particiones-y-arranque">
+<span class="md-ellipsis">
+      
+        7.1. Particiones y arranque
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#72-maquinas-virtuales-virtualbox">
+<span class="md-ellipsis">
+      
+        7.2. Máquinas virtuales (VirtualBox)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#73-contenedores-docker-introduccion">
+<span class="md-ellipsis">
+      
+        7.3. Contenedores (Docker), introducción
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#8-linea-de-comandos">
+<span class="md-ellipsis">
+      
+        8. Línea de comandos
+      
+    </span>
+</a>
+<nav aria-label="8. Línea de comandos" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#81-comandos-basicos-en-linux-bash-y-windows-powershell">
+<span class="md-ellipsis">
+      
+        8.1. Comandos básicos en Linux (bash) y Windows (PowerShell)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#82-gestion-de-paquetes">
+<span class="md-ellipsis">
+      
+        8.2. Gestión de paquetes
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#83-scripts-sencillos">
+<span class="md-ellipsis">
+      
+        8.3. Scripts sencillos
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#9-sistemas-operativos-en-el-desarrollo-web">
+<span class="md-ellipsis">
+      
+        9. Sistemas operativos en el desarrollo web
+      
+    </span>
+</a>
+<nav aria-label="9. Sistemas operativos en el desarrollo web" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#91-servidores-linux-y-windows-server">
+<span class="md-ellipsis">
+      
+        9.1. Servidores Linux y Windows Server
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#92-configurar-un-entorno-de-desarrollo">
+<span class="md-ellipsis">
+      
+        9.2. Configurar un entorno de desarrollo
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#93-acceso-remoto-por-ssh">
+<span class="md-ellipsis">
+      
+        9.3. Acceso remoto por SSH
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#10-resumen-final">
+<span class="md-ellipsis">
+      
+        10. Resumen final
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#11-referencias">
+<span class="md-ellipsis">
+      
+        11. Referencias
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../slides/no-disponible/">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_3_10" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../u08/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 08 - Máquinas virtuales
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_3_10" id="__nav_3_10_label" tabindex="">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_3_10_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_10">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 08 - Máquinas virtuales
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../u08/teoria/SI-U08.1.-Maquinas-virtuales/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U08.1. Máquinas virtuales
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../slides/no-disponible/">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_3_11" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../u09/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 09 - Sistema operativo Windows
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_3_11" id="__nav_3_11_label" tabindex="">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_3_11_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_11">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 09 - Sistema operativo Windows
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../u09/teoria/SI-U09.1.-Sistema-operativo-Windows/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U09.1. Sistema operativo Windows
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../slides/no-disponible/">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_3_12" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../u10/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 10 - Sistema operativo Linux
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_3_12" id="__nav_3_12_label" tabindex="">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_3_12_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_12">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 10 - Sistema operativo Linux
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../u10/teoria/SI-U10.1.-Terminal/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U10.1. Terminal
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../slides/no-disponible/">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_3_13" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../u11/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 11 - Administración de Ubuntu: usuarios, grupos y permisos
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_3_13" id="__nav_3_13_label" tabindex="">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_3_13_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_13">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 11 - Administración de Ubuntu: usuarios, grupos y permisos
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../slides/no-disponible/">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_3_14" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../u12/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 12 - Redes de ordenadores
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_3_14" id="__nav_3_14_label" tabindex="">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_3_14_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_14">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 12 - Redes de ordenadores
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../u12/teoria/SI-U12.1.-Redes/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U12.1. Redes
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../slides/no-disponible/">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_3_15" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../u13/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 13 - Configuración de sistemas operativos en red
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_3_15" id="__nav_3_15_label" tabindex="">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_3_15_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_15">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 13 - Configuración de sistemas operativos en red
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../slides/no-disponible/">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_3_16" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../u14/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 14 - Sistemas operativos servidores
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_3_16_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_16">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 14 - Sistemas operativos servidores
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../slides/no-disponible/">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_3_17" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../A1/">
+<span class="md-ellipsis">
+    
+  
+    Anexo 1 - Docker
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_3_17_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_17">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Anexo 1 - Docker
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../A1/teoria/A1-1-Docker/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    A1.1 Docker
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../A1/teoria/A1-2-Docker-Compose/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    A1.2 Docker Compose
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../slides/no-disponible/">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_3_18" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../A2/">
+<span class="md-ellipsis">
+    
+  
+    Anexo 2 - Cloud computing
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_3_18" id="__nav_3_18_label" tabindex="">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_3_18_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_18">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Anexo 2 - Cloud computing
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../A2/teoria/A2-1-Cloud-computing/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    A2.1 Cloud computing
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../slides/no-disponible/">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../blog/">
+<span class="md-ellipsis">
+    
+  
+    Blog
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../tags/">
+<span class="md-ellipsis">
+    
+  
+    Tags
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../about/">
+<span class="md-ellipsis">
+    
+  
+    Acerca de
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Contenidos" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Contenidos
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#71-sistemas-operativos">
+<span class="md-ellipsis">
+      
+        7.1. Sistemas operativos
+      
+    </span>
+</a>
+<nav aria-label="7.1. Sistemas operativos" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#1-introduccion">
+<span class="md-ellipsis">
+      
+        1. Introducción
+      
+    </span>
+</a>
+<nav aria-label="1. Introducción" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#11-que-es-un-sistema-operativo-y-sus-funciones">
+<span class="md-ellipsis">
+      
+        1.1. Qué es un sistema operativo y sus funciones
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#12-evolucion-historica">
+<span class="md-ellipsis">
+      
+        1.2. Evolución histórica
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#13-tipos-de-sistemas-operativos">
+<span class="md-ellipsis">
+      
+        1.3. Tipos de sistemas operativos
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#2-estructura-y-componentes">
+<span class="md-ellipsis">
+      
+        2. Estructura y componentes
+      
+    </span>
+</a>
+<nav aria-label="2. Estructura y componentes" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#21-nucleo-kernel-shell-e-interfaz-grafica">
+<span class="md-ellipsis">
+      
+        2.1. Núcleo (kernel), shell e interfaz gráfica
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#22-modo-usuario-y-modo-nucleo">
+<span class="md-ellipsis">
+      
+        2.2. Modo usuario y modo núcleo
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#23-llamadas-al-sistema">
+<span class="md-ellipsis">
+      
+        2.3. Llamadas al sistema
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#3-gestion-de-procesos">
+<span class="md-ellipsis">
+      
+        3. Gestión de procesos
+      
+    </span>
+</a>
+<nav aria-label="3. Gestión de procesos" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#31-procesos-e-hilos">
+<span class="md-ellipsis">
+      
+        3.1. Procesos e hilos
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#32-estados-de-un-proceso">
+<span class="md-ellipsis">
+      
+        3.2. Estados de un proceso
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#33-planificacion-de-la-cpu">
+<span class="md-ellipsis">
+      
+        3.3. Planificación de la CPU
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#34-servicios-y-demonios">
+<span class="md-ellipsis">
+      
+        3.4. Servicios y demonios
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#4-gestion-de-memoria">
+<span class="md-ellipsis">
+      
+        4. Gestión de memoria
+      
+    </span>
+</a>
+<nav aria-label="4. Gestión de memoria" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#41-memoria-fisica-y-virtual">
+<span class="md-ellipsis">
+      
+        4.1. Memoria física y virtual
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#42-paginacion-y-swap">
+<span class="md-ellipsis">
+      
+        4.2. Paginación y swap
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#5-sistemas-de-archivos">
+<span class="md-ellipsis">
+      
+        5. Sistemas de archivos
+      
+    </span>
+</a>
+<nav aria-label="5. Sistemas de archivos" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#51-archivos-directorios-y-rutas">
+<span class="md-ellipsis">
+      
+        5.1. Archivos, directorios y rutas
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#52-tipos-de-sistemas-de-archivos">
+<span class="md-ellipsis">
+      
+        5.2. Tipos de sistemas de archivos
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#53-permisos-y-propietarios">
+<span class="md-ellipsis">
+      
+        5.3. Permisos y propietarios
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#6-usuarios-y-seguridad">
+<span class="md-ellipsis">
+      
+        6. Usuarios y seguridad
+      
+    </span>
+</a>
+<nav aria-label="6. Usuarios y seguridad" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#61-cuentas-grupos-y-privilegios">
+<span class="md-ellipsis">
+      
+        6.1. Cuentas, grupos y privilegios
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#62-actualizaciones-y-buenas-practicas">
+<span class="md-ellipsis">
+      
+        6.2. Actualizaciones y buenas prácticas
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#7-instalacion-y-virtualizacion">
+<span class="md-ellipsis">
+      
+        7. Instalación y virtualización
+      
+    </span>
+</a>
+<nav aria-label="7. Instalación y virtualización" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#71-particiones-y-arranque">
+<span class="md-ellipsis">
+      
+        7.1. Particiones y arranque
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#72-maquinas-virtuales-virtualbox">
+<span class="md-ellipsis">
+      
+        7.2. Máquinas virtuales (VirtualBox)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#73-contenedores-docker-introduccion">
+<span class="md-ellipsis">
+      
+        7.3. Contenedores (Docker), introducción
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#8-linea-de-comandos">
+<span class="md-ellipsis">
+      
+        8. Línea de comandos
+      
+    </span>
+</a>
+<nav aria-label="8. Línea de comandos" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#81-comandos-basicos-en-linux-bash-y-windows-powershell">
+<span class="md-ellipsis">
+      
+        8.1. Comandos básicos en Linux (bash) y Windows (PowerShell)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#82-gestion-de-paquetes">
+<span class="md-ellipsis">
+      
+        8.2. Gestión de paquetes
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#83-scripts-sencillos">
+<span class="md-ellipsis">
+      
+        8.3. Scripts sencillos
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#9-sistemas-operativos-en-el-desarrollo-web">
+<span class="md-ellipsis">
+      
+        9. Sistemas operativos en el desarrollo web
+      
+    </span>
+</a>
+<nav aria-label="9. Sistemas operativos en el desarrollo web" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#91-servidores-linux-y-windows-server">
+<span class="md-ellipsis">
+      
+        9.1. Servidores Linux y Windows Server
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#92-configurar-un-entorno-de-desarrollo">
+<span class="md-ellipsis">
+      
+        9.2. Configurar un entorno de desarrollo
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#93-acceso-remoto-por-ssh">
+<span class="md-ellipsis">
+      
+        9.3. Acceso remoto por SSH
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#10-resumen-final">
+<span class="md-ellipsis">
+      
+        10. Resumen final
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#11-referencias">
+<span class="md-ellipsis">
+      
+        11. Referencias
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset">
+<nav class="md-tags">
+<a class="md-tag md-tag-icon" href="../../../../tags/#tag:linux">linux</a>
+<a class="md-tag md-tag-icon" href="../../../../tags/#tag:sistemas-operativos">sistemas operativos</a>
+<a class="md-tag md-tag-icon" href="../../../../tags/#tag:ssh">ssh</a>
+<a class="md-tag md-tag-icon" href="../../../../tags/#tag:virtualizacion">virtualizacion</a>
+<a class="md-tag md-tag-icon" href="../../../../tags/#tag:windows">windows</a>
+</nav>
+<h1>SI U07.1. Sistemas operativos</h1>
+<h2 id="71-sistemas-operativos">7.1. Sistemas operativos<a class="headerlink" href="#71-sistemas-operativos" title="Permanent link">¶</a></h2>
+<p>Cada programa que escribes se ejecuta encima de un sistema operativo. Cuando tu aplicación abre un fichero, reserva memoria, crea un hilo o escucha en un puerto de red, en realidad le está pidiendo ese trabajo al sistema operativo. Entender cómo funciona te permite programar mejor, diagnosticar errores que «no son del código» y desplegar tus aplicaciones en servidores reales.</p>
+<p><strong>Objetivos de aprendizaje</strong></p>
+<ul>
+<li>Explicar qué es un sistema operativo, cuáles son sus funciones y qué tipos existen.</li>
+<li>Describir su estructura interna y cómo se comunican los programas con él.</li>
+<li>Comprender cómo se gestionan los procesos, la memoria, los archivos y los usuarios.</li>
+<li>Instalar sistemas operativos en máquinas virtuales y distinguir virtualización de contenedores.</li>
+<li>Manejar la línea de comandos de Linux y Windows, gestionar paquetes y escribir scripts sencillos.</li>
+<li>Preparar un entorno de desarrollo y administrar un servidor de forma remota por SSH.</li>
+</ul>
+<hr/>
+<h3 id="1-introduccion">1. Introducción<a class="headerlink" href="#1-introduccion" title="Permanent link">¶</a></h3>
+<h4 id="11-que-es-un-sistema-operativo-y-sus-funciones">1.1. Qué es un sistema operativo y sus funciones<a class="headerlink" href="#11-que-es-un-sistema-operativo-y-sus-funciones" title="Permanent link">¶</a></h4>
+<blockquote>
+<p>Un <strong>sistema operativo</strong> es el software que gestiona los recursos del ordenador (procesador, memoria, almacenamiento y dispositivos) y ofrece a los programas y a las personas una forma sencilla y segura de usarlos.</p>
+</blockquote>
+<p>El sistema operativo cumple dos papeles a la vez:</p>
+<ul>
+<li><strong>Gestor de recursos:</strong> decide qué programa usa la CPU en cada momento, cuánta memoria recibe cada uno y quién puede acceder a cada fichero o dispositivo.</li>
+<li><strong>Máquina extendida:</strong> oculta la complejidad del hardware. Un programador no necesita saber en qué sectores del disco se guarda un fichero: le basta con llamar a <code>open()</code> o a <code>File.ReadAllText()</code>.</li>
+</ul>
+<pre class="mermaid"><code>flowchart TD
+    U[Usuario] --&gt; A[Aplicaciones&lt;br/&gt;navegador, editor, servidor web]
+    A --&gt; SO[Sistema operativo]
+    SO --&gt; H[Hardware&lt;br/&gt;CPU, RAM, disco, red]</code></pre>
+<p>Sus funciones principales son:</p>
+<ol>
+<li><strong>Gestión de procesos:</strong> crear, planificar y finalizar los programas en ejecución.</li>
+<li><strong>Gestión de memoria:</strong> asignar y liberar memoria y proteger la de cada proceso.</li>
+<li><strong>Gestión de archivos:</strong> organizar la información en ficheros y directorios.</li>
+<li><strong>Gestión de dispositivos (E/S):</strong> comunicarse con discos, teclado, pantalla o tarjeta de red mediante <strong>controladores</strong> (drivers).</li>
+<li><strong>Seguridad y protección:</strong> controlar usuarios, permisos y accesos.</li>
+<li><strong>Interfaz con el usuario:</strong> ofrecer una línea de comandos o un entorno gráfico.</li>
+<li><strong>Comunicaciones:</strong> gestionar la red y la comunicación entre procesos.</li>
+</ol>
+<h4 id="12-evolucion-historica">1.2. Evolución histórica<a class="headerlink" href="#12-evolucion-historica" title="Permanent link">¶</a></h4>
+<p>Los sistemas operativos han evolucionado a la vez que el hardware y que la forma de trabajar con los ordenadores:</p>
+<table>
+<thead>
+<tr>
+<th>Etapa</th>
+<th>Características</th>
+<th>Ejemplos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Años 40-50: sin sistema operativo</strong></td>
+<td>Se programaba directamente el hardware con tarjetas perforadas o cableado</td>
+<td>ENIAC</td>
+</tr>
+<tr>
+<td><strong>Años 50: procesamiento por lotes</strong></td>
+<td>Los trabajos se agrupaban en lotes y se ejecutaban uno tras otro sin intervención</td>
+<td>GM-NAA I/O</td>
+</tr>
+<tr>
+<td><strong>Años 60: multiprogramación y tiempo compartido</strong></td>
+<td>Varios programas en memoria a la vez; varios usuarios conectados por terminales</td>
+<td>CTSS, Multics, OS/360</td>
+</tr>
+<tr>
+<td><strong>Años 70: UNIX</strong></td>
+<td>Sistema multiusuario, portable y escrito en C; base de muchos sistemas actuales</td>
+<td>UNIX (Bell Labs, 1969)</td>
+</tr>
+<tr>
+<td><strong>Años 80: ordenador personal</strong></td>
+<td>Sistemas monousuario y llegada de las interfaces gráficas</td>
+<td>MS-DOS, Mac OS, Windows 1.0</td>
+</tr>
+<tr>
+<td><strong>Años 90: redes y software libre</strong></td>
+<td>Sistemas preparados para red y servidores; nace Linux</td>
+<td>Linux (1991), Windows NT, Windows 95</td>
+</tr>
+<tr>
+<td><strong>Años 2000: Internet y movilidad</strong></td>
+<td>Sistemas estables de 32 y 64 bits, y llegada de los smartphones</td>
+<td>Windows XP, Mac OS X, iOS, Android</td>
+</tr>
+<tr>
+<td><strong>Actualidad: nube y contenedores</strong></td>
+<td>Virtualización, contenedores, actualizaciones continuas y seguridad reforzada</td>
+<td>Windows 11, macOS, distribuciones Linux, Android</td>
+</tr>
+</tbody>
+</table>
+<p>Dos familias dominan hoy el panorama:</p>
+<ul>
+<li><strong>Familia UNIX y derivados:</strong> Linux (servidores, Android, dispositivos embebidos), macOS e iOS (basados en un núcleo derivado de BSD) y los sistemas BSD.</li>
+<li><strong>Familia Windows:</strong> procedente de Windows NT, domina en el escritorio y en muchas redes corporativas.</li>
+</ul>
+<h4 id="13-tipos-de-sistemas-operativos">1.3. Tipos de sistemas operativos<a class="headerlink" href="#13-tipos-de-sistemas-operativos" title="Permanent link">¶</a></h4>
+<p>Los sistemas operativos se pueden clasificar según varios criterios:</p>
+<p><strong>Según el número de usuarios:</strong></p>
+<ul>
+<li><strong>Monousuario:</strong> solo un usuario trabaja con el sistema a la vez (MS-DOS).</li>
+<li><strong>Multiusuario:</strong> varios usuarios pueden usar el sistema al mismo tiempo, en local o de forma remota (Linux, Windows Server).</li>
+</ul>
+<p><strong>Según el número de tareas:</strong></p>
+<ul>
+<li><strong>Monotarea:</strong> solo ejecuta un programa a la vez (MS-DOS).</li>
+<li><strong>Multitarea:</strong> ejecuta varios programas de forma concurrente, repartiendo la CPU entre ellos (todos los sistemas actuales).</li>
+</ul>
+<p><strong>Según el uso:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Objetivo</th>
+<th>Ejemplos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Escritorio</strong></td>
+<td>Facilidad de uso, interfaz gráfica y aplicaciones de usuario</td>
+<td>Windows 11, macOS, Ubuntu Desktop</td>
+</tr>
+<tr>
+<td><strong>Servidor</strong></td>
+<td>Estabilidad, rendimiento, servicios de red y administración remota</td>
+<td>Ubuntu Server, Debian, Red Hat Enterprise Linux, Windows Server</td>
+</tr>
+<tr>
+<td><strong>Móvil</strong></td>
+<td>Pantalla táctil, bajo consumo y conectividad</td>
+<td>Android, iOS</td>
+</tr>
+<tr>
+<td><strong>Embebido y tiempo real</strong></td>
+<td>Responder en un tiempo garantizado con pocos recursos</td>
+<td>FreeRTOS, Linux embebido en routers y televisores</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Software libre y propietario</p>
+<p>Otra clasificación muy útil es la <strong>licencia</strong>. Linux es software libre: su código se puede estudiar, modificar y redistribuir. Windows y macOS son propietarios: su código no está disponible y su uso depende de la licencia del fabricante.</p>
+</div>
+<hr/>
+<h3 id="2-estructura-y-componentes">2. Estructura y componentes<a class="headerlink" href="#2-estructura-y-componentes" title="Permanent link">¶</a></h3>
+<h4 id="21-nucleo-kernel-shell-e-interfaz-grafica">2.1. Núcleo (kernel), shell e interfaz gráfica<a class="headerlink" href="#21-nucleo-kernel-shell-e-interfaz-grafica" title="Permanent link">¶</a></h4>
+<p>Un sistema operativo se organiza en capas:</p>
+<pre class="mermaid"><code>flowchart TD
+    subgraph Usuario
+        GUI[Interfaz gráfica&lt;br/&gt;GNOME, KDE, Explorador de Windows]
+        SH[Shell&lt;br/&gt;bash, zsh, PowerShell]
+        APP[Aplicaciones]
+    end
+    GUI --&gt; K
+    SH --&gt; K
+    APP --&gt; K
+    K[Núcleo - kernel&lt;br/&gt;procesos, memoria, archivos, drivers] --&gt; HW[Hardware]</code></pre>
+<ul>
+<li><strong>Núcleo (kernel):</strong> es la parte central. Se carga al arrancar y permanece siempre en memoria. Gestiona procesos, memoria, sistemas de archivos y controladores.</li>
+<li><strong>Shell:</strong> intérprete de órdenes que recibe los comandos del usuario y los traslada al sistema. Ejemplos: <code>bash</code> y <code>zsh</code> en Linux y macOS, <code>PowerShell</code> y <code>cmd</code> en Windows.</li>
+<li><strong>Interfaz gráfica (GUI):</strong> ventanas, iconos y menús. En Linux es un componente independiente (GNOME, KDE Plasma, XFCE) y un servidor puede funcionar sin ella; en Windows está integrada en el sistema.</li>
+</ul>
+<p>Según cómo se organiza el núcleo, se distinguen varios diseños:</p>
+<table>
+<thead>
+<tr>
+<th>Tipo de núcleo</th>
+<th>Idea</th>
+<th>Ventajas</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Monolítico</strong></td>
+<td>Casi todos los servicios se ejecutan dentro del núcleo</td>
+<td>Muy rápido</td>
+<td>Linux (con módulos cargables)</td>
+</tr>
+<tr>
+<td><strong>Microkernel</strong></td>
+<td>El núcleo es mínimo; los servicios funcionan como procesos aparte</td>
+<td>Más robusto: un fallo de un servicio no tumba el sistema</td>
+<td>MINIX, QNX</td>
+</tr>
+<tr>
+<td><strong>Híbrido</strong></td>
+<td>Mezcla de ambos enfoques</td>
+<td>Equilibrio entre rendimiento y modularidad</td>
+<td>Windows NT, XNU (macOS)</td>
+</tr>
+</tbody>
+</table>
+<h4 id="22-modo-usuario-y-modo-nucleo">2.2. Modo usuario y modo núcleo<a class="headerlink" href="#22-modo-usuario-y-modo-nucleo" title="Permanent link">¶</a></h4>
+<p>El procesador puede trabajar en dos modos con distintos privilegios:</p>
+<ul>
+<li><strong>Modo núcleo (kernel mode):</strong> acceso total al hardware y a toda la memoria. Solo lo usa el sistema operativo.</li>
+<li><strong>Modo usuario (user mode):</strong> acceso limitado. Aquí se ejecutan las aplicaciones, incluidas las tuyas.</li>
+</ul>
+<p>Esta separación es una medida de <strong>protección</strong>: si un programa falla en modo usuario, el sistema operativo lo cierra y el resto sigue funcionando. Si fallara algo en modo núcleo, se podría bloquear todo el equipo (la famosa «pantalla azul» de Windows o el <em>kernel panic</em> de Linux).</p>
+<h4 id="23-llamadas-al-sistema">2.3. Llamadas al sistema<a class="headerlink" href="#23-llamadas-al-sistema" title="Permanent link">¶</a></h4>
+<p>Como una aplicación en modo usuario no puede acceder directamente al hardware, debe pedírselo al núcleo mediante una <strong>llamada al sistema</strong> (<em>system call</em>).</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant P as Programa (modo usuario)
+    participant B as Biblioteca (libc, API de Windows)
+    participant K as Núcleo (modo núcleo)
+    participant D as Disco
+    P-&gt;&gt;B: fopen("datos.txt")
+    B-&gt;&gt;K: llamada al sistema open()
+    K-&gt;&gt;D: lee los bloques del fichero
+    D--&gt;&gt;K: datos
+    K--&gt;&gt;B: descriptor de fichero
+    B--&gt;&gt;P: puntero FILE</code></pre>
+<p>Algunas llamadas al sistema habituales en Linux son:</p>
+<table>
+<thead>
+<tr>
+<th>Llamada</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>open</code>, <code>read</code>, <code>write</code>, <code>close</code></td>
+<td>Trabajar con ficheros</td>
+</tr>
+<tr>
+<td><code>fork</code>, <code>exec</code>, <code>exit</code>, <code>wait</code></td>
+<td>Crear y gestionar procesos</td>
+</tr>
+<tr>
+<td><code>mmap</code>, <code>brk</code></td>
+<td>Reservar memoria</td>
+</tr>
+<tr>
+<td><code>socket</code>, <code>bind</code>, <code>listen</code>, <code>accept</code></td>
+<td>Comunicaciones de red</td>
+</tr>
+</tbody>
+</table>
+<p>En Windows las aplicaciones usan la <strong>API de Windows</strong> (por ejemplo, <code>CreateFile</code> o <code>CreateProcess</code>), que internamente realiza las llamadas al núcleo.</p>
+<div class="admonition tip">
+<p class="admonition-title">Para programadores</p>
+<p>Cuando en Python escribes <code>open("datos.txt")</code> o en Node.js <code>fs.readFile()</code>, el lenguaje termina llamando a <code>open()</code> y <code>read()</code> del sistema operativo. En Linux puedes ver estas llamadas en directo con <code>strace python3 script.py</code>.</p>
+</div>
+<hr/>
+<h3 id="3-gestion-de-procesos">3. Gestión de procesos<a class="headerlink" href="#3-gestion-de-procesos" title="Permanent link">¶</a></h3>
+<h4 id="31-procesos-e-hilos">3.1. Procesos e hilos<a class="headerlink" href="#31-procesos-e-hilos" title="Permanent link">¶</a></h4>
+<ul>
+<li>Un <strong>programa</strong> es un fichero en disco con instrucciones (por ejemplo, <code>/usr/bin/python3</code>).</li>
+<li>Un <strong>proceso</strong> es un programa <strong>en ejecución</strong>. Tiene su propio espacio de memoria, sus ficheros abiertos y un identificador único llamado <strong>PID</strong>.</li>
+<li>Un <strong>hilo</strong> (<em>thread</em>) es una línea de ejecución dentro de un proceso. Los hilos de un mismo proceso <strong>comparten la memoria</strong>, lo que permite hacer varias cosas a la vez de forma más ligera que creando procesos nuevos.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Característica</th>
+<th>Proceso</th>
+<th>Hilo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Memoria</td>
+<td>Propia y aislada</td>
+<td>Compartida con los demás hilos del proceso</td>
+</tr>
+<tr>
+<td>Coste de creación</td>
+<td>Alto</td>
+<td>Bajo</td>
+</tr>
+<tr>
+<td>Comunicación</td>
+<td>Mediante mecanismos del SO (tuberías, sockets)</td>
+<td>Directa, a través de la memoria compartida</td>
+</tr>
+<tr>
+<td>Si falla</td>
+<td>Normalmente no afecta a otros procesos</td>
+<td>Puede hacer caer todo el proceso</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ejemplo:</strong> un navegador moderno usa un proceso por pestaña (si una pestaña se cuelga, las demás siguen) y varios hilos dentro de cada proceso (uno para dibujar la página, otro para la red, etc.). Un servidor web puede atender cada petición en un hilo diferente.</p>
+<p>Para cada proceso, el sistema operativo guarda un <strong>bloque de control de proceso (PCB)</strong> con su PID, su estado, sus registros, la memoria asignada, los ficheros abiertos y su prioridad.</p>
+<h4 id="32-estados-de-un-proceso">3.2. Estados de un proceso<a class="headerlink" href="#32-estados-de-un-proceso" title="Permanent link">¶</a></h4>
+<p>Durante su vida, un proceso pasa por varios estados:</p>
+<pre class="mermaid"><code>stateDiagram-v2
+    [*] --&gt; Nuevo
+    Nuevo --&gt; Listo: admitido
+    Listo --&gt; Ejecución: el planificador le da la CPU
+    Ejecución --&gt; Listo: se agota su tiempo (cuanto)
+    Ejecución --&gt; Bloqueado: espera E/S o un evento
+    Bloqueado --&gt; Listo: termina la E/S
+    Ejecución --&gt; Terminado: finaliza
+    Terminado --&gt; [*]</code></pre>
+<ul>
+<li><strong>Nuevo:</strong> se está creando.</li>
+<li><strong>Listo:</strong> tiene todo lo necesario y espera su turno de CPU.</li>
+<li><strong>En ejecución:</strong> está usando la CPU.</li>
+<li><strong>Bloqueado (en espera):</strong> espera algo externo, como leer del disco o recibir datos de la red.</li>
+<li><strong>Terminado:</strong> ha finalizado y el sistema libera sus recursos.</li>
+</ul>
+<p>En Linux, el comando <code>ps</code> muestra el estado con una letra: <code>R</code> (ejecutándose o listo), <code>S</code> (dormido, esperando un evento), <code>D</code> (esperando E/S sin poder interrumpirse), <code>T</code> (detenido) y <code>Z</code> (zombi: terminado, pero su proceso padre aún no ha recogido su resultado).</p>
+<h4 id="33-planificacion-de-la-cpu">3.3. Planificación de la CPU<a class="headerlink" href="#33-planificacion-de-la-cpu" title="Permanent link">¶</a></h4>
+<p>En un equipo hay muchos más procesos que núcleos de CPU. El <strong>planificador</strong> (<em>scheduler</em>) decide qué proceso se ejecuta en cada momento. El cambio de un proceso a otro se llama <strong>cambio de contexto</strong>.</p>
+<p>Los algoritmos clásicos de planificación son:</p>
+<table>
+<thead>
+<tr>
+<th>Algoritmo</th>
+<th>Funcionamiento</th>
+<th>Ventaja</th>
+<th>Inconveniente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>FCFS</strong> (primero en llegar, primero en ser atendido)</td>
+<td>Cola por orden de llegada</td>
+<td>Sencillo</td>
+<td>Un proceso largo retrasa a todos</td>
+</tr>
+<tr>
+<td><strong>SJF</strong> (el más corto primero)</td>
+<td>Se ejecuta antes el trabajo más corto</td>
+<td>Menor tiempo medio de espera</td>
+<td>Hay que conocer la duración y los largos pueden esperar mucho</td>
+</tr>
+<tr>
+<td><strong>Round Robin</strong> (turno rotatorio)</td>
+<td>Cada proceso recibe un tiempo fijo (<em>cuanto</em>) por turnos</td>
+<td>Reparto justo, buena respuesta interactiva</td>
+<td>Muchos cambios de contexto si el cuanto es pequeño</td>
+</tr>
+<tr>
+<td><strong>Por prioridades</strong></td>
+<td>Se ejecuta primero el de mayor prioridad</td>
+<td>Atiende antes lo importante</td>
+<td>Los de baja prioridad pueden quedarse sin CPU (inanición)</td>
+</tr>
+</tbody>
+</table>
+<p>Los sistemas actuales combinan varias ideas y son <strong>apropiativos</strong> (<em>preemptive</em>): pueden quitar la CPU a un proceso para dársela a otro. Linux usa un planificador que reparte el tiempo de forma equitativa y Windows usa un sistema de prioridades con varios niveles.</p>
+<p>En Linux se puede ajustar la prioridad de un proceso con <code>nice</code> y <code>renice</code>:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a>nice<span class="w"> </span>-n<span class="w"> </span><span class="m">10</span><span class="w"> </span>./copia_seguridad.sh<span class="w">    </span><span class="c1"># Lanza el script con menor prioridad</span>
+<a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a>renice<span class="w"> </span>-n<span class="w"> </span><span class="m">5</span><span class="w"> </span>-p<span class="w"> </span><span class="m">1234</span><span class="w">                </span><span class="c1"># Cambia la prioridad del proceso con PID 1234</span>
+</code></pre></div>
+<h4 id="34-servicios-y-demonios">3.4. Servicios y demonios<a class="headerlink" href="#34-servicios-y-demonios" title="Permanent link">¶</a></h4>
+<p>Un <strong>servicio</strong> (en Windows) o <strong>demonio</strong> (<em>daemon</em>, en Linux) es un proceso que se ejecuta en segundo plano, normalmente desde el arranque, sin ventana ni usuario conectado. Ejemplos: el servidor web, la base de datos, el servidor SSH o el servicio de impresión.</p>
+<p>En Linux, la mayoría de las distribuciones gestionan los servicios con <strong>systemd</strong> y el comando <code>systemctl</code>:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a>systemctl<span class="w"> </span>status<span class="w"> </span>nginx<span class="w">       </span><span class="c1"># Ver el estado del servicio</span>
+<a href="#__codelineno-1-2" id="__codelineno-1-2" name="__codelineno-1-2"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>nginx<span class="w">   </span><span class="c1"># Arrancarlo</span>
+<a href="#__codelineno-1-3" id="__codelineno-1-3" name="__codelineno-1-3"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>nginx<span class="w">    </span><span class="c1"># Pararlo</span>
+<a href="#__codelineno-1-4" id="__codelineno-1-4" name="__codelineno-1-4"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>nginx<span class="w">  </span><span class="c1"># Arrancarlo automáticamente al iniciar el sistema</span>
+<a href="#__codelineno-1-5" id="__codelineno-1-5" name="__codelineno-1-5"></a>journalctl<span class="w"> </span>-u<span class="w"> </span>nginx<span class="w">          </span><span class="c1"># Ver sus registros (logs)</span>
+</code></pre></div>
+<p>En Windows se gestionan desde la consola <strong>Servicios</strong> (<code>services.msc</code>) o con PowerShell:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="n">W3SVC</span>          <span class="c"># Ver el estado del servicio web IIS</span>
+<a href="#__codelineno-2-2" id="__codelineno-2-2" name="__codelineno-2-2"></a><span class="nb">Start-Service</span> <span class="n">-Name</span> <span class="n">W3SVC</span>        <span class="c"># Arrancarlo</span>
+<a href="#__codelineno-2-3" id="__codelineno-2-3" name="__codelineno-2-3"></a><span class="nb">Set-Service</span> <span class="n">-Name</span> <span class="n">W3SVC</span> <span class="n">-StartupType</span> <span class="n">Automatic</span>
+</code></pre></div>
+<p>Para ver y controlar procesos:</p>
+<table>
+<thead>
+<tr>
+<th>Tarea</th>
+<th>Linux</th>
+<th>Windows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Listar procesos</td>
+<td><code>ps aux</code>, <code>top</code>, <code>htop</code></td>
+<td>Administrador de tareas, <code>Get-Process</code></td>
+</tr>
+<tr>
+<td>Finalizar un proceso</td>
+<td><code>kill PID</code>, <code>kill -9 PID</code></td>
+<td><code>Stop-Process -Id PID</code></td>
+</tr>
+<tr>
+<td>Ver qué proceso usa un puerto</td>
+<td><code>ss -tlnp</code></td>
+<td><code>Get-NetTCPConnection -LocalPort 80</code></td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h3 id="4-gestion-de-memoria">4. Gestión de memoria<a class="headerlink" href="#4-gestion-de-memoria" title="Permanent link">¶</a></h3>
+<h4 id="41-memoria-fisica-y-virtual">4.1. Memoria física y virtual<a class="headerlink" href="#41-memoria-fisica-y-virtual" title="Permanent link">¶</a></h4>
+<ul>
+<li>La <strong>memoria física</strong> es la RAM instalada en el equipo.</li>
+<li>La <strong>memoria virtual</strong> es una técnica por la que cada proceso «cree» que dispone de un espacio de memoria propio, continuo y muy grande, aunque en realidad esté repartido por la RAM y, si hace falta, por el disco.</li>
+</ul>
+<p>Cada proceso trabaja con <strong>direcciones virtuales</strong>. Un componente del procesador, la <strong>MMU</strong> (unidad de gestión de memoria), las traduce a <strong>direcciones físicas</strong> usando unas tablas que mantiene el sistema operativo.</p>
+<p>Ventajas de la memoria virtual:</p>
+<ul>
+<li><strong>Aislamiento:</strong> un proceso no puede leer ni modificar la memoria de otro.</li>
+<li><strong>Más memoria aparente:</strong> se pueden ejecutar programas que, en conjunto, necesitan más memoria de la que hay en la RAM.</li>
+<li><strong>Facilidad para el programador:</strong> no hay que preocuparse de dónde está físicamente cada dato.</li>
+</ul>
+<h4 id="42-paginacion-y-swap">4.2. Paginación y swap<a class="headerlink" href="#42-paginacion-y-swap" title="Permanent link">¶</a></h4>
+<p>La <strong>paginación</strong> divide la memoria virtual en bloques de tamaño fijo llamados <strong>páginas</strong> (normalmente de 4 KiB) y la memoria física en bloques del mismo tamaño llamados <strong>marcos</strong>. La <strong>tabla de páginas</strong> indica en qué marco está cada página.</p>
+<pre class="mermaid"><code>flowchart LR
+    subgraph Proceso[Memoria virtual del proceso]
+        P0[Página 0]
+        P1[Página 1]
+        P2[Página 2]
+    end
+    subgraph RAM[Memoria física]
+        M5[Marco 5]
+        M2[Marco 2]
+    end
+    SW[(Swap en disco)]
+    P0 --&gt; M5
+    P1 --&gt; SW
+    P2 --&gt; M2</code></pre>
+<p>Cuando la RAM se llena, el sistema operativo mueve las páginas menos usadas a una zona del disco llamada <strong>swap</strong> (en Linux, una partición o fichero de intercambio; en Windows, el fichero <code>pagefile.sys</code>). Si un proceso necesita una página que está en el disco, se produce un <strong>fallo de página</strong>: el sistema la vuelve a cargar en RAM, lo que es mucho más lento.</p>
+<div class="admonition warning">
+<p class="admonition-title">Hiperpaginación (thrashing)</p>
+<p>Si la RAM es claramente insuficiente, el sistema pasa más tiempo moviendo páginas entre la RAM y el disco que ejecutando programas. El equipo se vuelve extremadamente lento. La solución es cerrar aplicaciones o ampliar la RAM, no aumentar la swap.</p>
+</div>
+<p>Comandos para consultar la memoria:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a>free<span class="w"> </span>-h<span class="w">          </span><span class="c1"># Memoria RAM y swap en Linux</span>
+<a href="#__codelineno-3-2" id="__codelineno-3-2" name="__codelineno-3-2"></a>swapon<span class="w"> </span>--show<span class="w">    </span><span class="c1"># Zonas de swap activas</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a><span class="nb">Get-CimInstance</span> <span class="n">Win32_OperatingSystem</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">TotalVisibleMemorySize</span><span class="p">,</span> <span class="n">FreePhysicalMemory</span>
+</code></pre></div>
+<hr/>
+<h3 id="5-sistemas-de-archivos">5. Sistemas de archivos<a class="headerlink" href="#5-sistemas-de-archivos" title="Permanent link">¶</a></h3>
+<h4 id="51-archivos-directorios-y-rutas">5.1. Archivos, directorios y rutas<a class="headerlink" href="#51-archivos-directorios-y-rutas" title="Permanent link">¶</a></h4>
+<ul>
+<li>Un <strong>archivo</strong> es un conjunto de datos con nombre guardado en un dispositivo de almacenamiento.</li>
+<li>Un <strong>directorio</strong> (carpeta) es un contenedor que agrupa archivos y otros directorios, formando un <strong>árbol</strong>.</li>
+<li>Una <strong>ruta</strong> indica dónde se encuentra un archivo dentro de ese árbol.</li>
+</ul>
+<p>Las dos familias organizan el árbol de forma diferente:</p>
+<table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Linux / macOS</th>
+<th>Windows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raíz</td>
+<td>Una sola raíz: <code>/</code></td>
+<td>Una raíz por unidad: <code>C:\</code>, <code>D:\</code></td>
+</tr>
+<tr>
+<td>Separador</td>
+<td><code>/</code></td>
+<td><code>\</code> (también acepta <code>/</code> en muchos casos)</td>
+</tr>
+<tr>
+<td>Mayúsculas</td>
+<td>Distingue: <code>Datos.txt</code> ≠ <code>datos.txt</code></td>
+<td>No distingue por defecto</td>
+</tr>
+<tr>
+<td>Carpeta personal</td>
+<td><code>/home/ana</code> (<code>~</code>)</td>
+<td><code>C:\Users\ana</code></td>
+</tr>
+<tr>
+<td>Otros discos</td>
+<td>Se <strong>montan</strong> en un directorio (<code>/mnt/usb</code>)</td>
+<td>Reciben una letra de unidad</td>
+</tr>
+</tbody>
+</table>
+<p>Tipos de ruta:</p>
+<ul>
+<li><strong>Absoluta:</strong> empieza en la raíz. Ejemplo: <code>/var/www/html/index.html</code> o <code>C:\inetpub\wwwroot\index.html</code>.</li>
+<li><strong>Relativa:</strong> parte del directorio actual. Ejemplo: <code>../img/logo.png</code>. El punto <code>.</code> es el directorio actual y <code>..</code> el directorio padre.</li>
+</ul>
+<p>Directorios importantes en Linux:</p>
+<table>
+<thead>
+<tr>
+<th>Directorio</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/etc</code></td>
+<td>Ficheros de configuración</td>
+</tr>
+<tr>
+<td><code>/home</code></td>
+<td>Carpetas personales de los usuarios</td>
+</tr>
+<tr>
+<td><code>/var</code></td>
+<td>Datos variables: registros (<code>/var/log</code>), webs (<code>/var/www</code>)</td>
+</tr>
+<tr>
+<td><code>/usr</code></td>
+<td>Programas y bibliotecas instalados</td>
+</tr>
+<tr>
+<td><code>/tmp</code></td>
+<td>Ficheros temporales</td>
+</tr>
+<tr>
+<td><code>/root</code></td>
+<td>Carpeta personal del administrador</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Rutas y portabilidad del código</p>
+<p>Si tu programa se ejecutará en Linux y en Windows, no escribas las rutas «a mano» con <code>/</code> o <code>\</code>. Usa las funciones del lenguaje: <code>path.join()</code> en Node.js o <code>pathlib.Path</code> en Python.</p>
+</div>
+<h4 id="52-tipos-de-sistemas-de-archivos">5.2. Tipos de sistemas de archivos<a class="headerlink" href="#52-tipos-de-sistemas-de-archivos" title="Permanent link">¶</a></h4>
+<p>El <strong>sistema de archivos</strong> define cómo se organizan y guardan los datos en una partición. Al formatear una partición, se elige uno.</p>
+<table>
+<thead>
+<tr>
+<th>Sistema</th>
+<th>Uso habitual</th>
+<th>Características</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>FAT32</strong></td>
+<td>Memorias USB antiguas, partición de arranque UEFI</td>
+<td>Compatible con casi todo; tamaño máximo de archivo de 4 GiB; sin permisos</td>
+</tr>
+<tr>
+<td><strong>exFAT</strong></td>
+<td>Memorias USB y tarjetas SD actuales</td>
+<td>Sin el límite de 4 GiB; compatible con Windows, macOS y Linux</td>
+</tr>
+<tr>
+<td><strong>NTFS</strong></td>
+<td>Discos de Windows</td>
+<td><em>Journaling</em>, permisos (ACL), cifrado y compresión</td>
+</tr>
+<tr>
+<td><strong>ext4</strong></td>
+<td>Discos de Linux</td>
+<td><em>Journaling</em>, permisos UNIX, muy estable</td>
+</tr>
+<tr>
+<td><strong>XFS / Btrfs</strong></td>
+<td>Servidores Linux</td>
+<td>Grandes volúmenes; Btrfs añade instantáneas y sumas de comprobación</td>
+</tr>
+<tr>
+<td><strong>APFS</strong></td>
+<td>macOS e iOS</td>
+<td>Optimizado para SSD, instantáneas y cifrado</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>El <strong>journaling</strong> es un registro donde el sistema anota los cambios antes de hacerlos. Si se va la luz a mitad de una escritura, al arrancar se consulta ese registro y se evita que el sistema de archivos quede corrupto.</p>
+</blockquote>
+<h4 id="53-permisos-y-propietarios">5.3. Permisos y propietarios<a class="headerlink" href="#53-permisos-y-propietarios" title="Permanent link">¶</a></h4>
+<p><strong>En Linux</strong>, cada archivo tiene un <strong>propietario</strong>, un <strong>grupo</strong> y tres tipos de permisos para tres categorías de usuarios:</p>
+<table>
+<thead>
+<tr>
+<th>Permiso</th>
+<th>En un archivo</th>
+<th>En un directorio</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>r</code> (lectura)</td>
+<td>Leer el contenido</td>
+<td>Listar su contenido</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>w</code> (escritura)</td>
+<td>Modificarlo</td>
+<td>Crear y borrar archivos dentro</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>x</code> (ejecución)</td>
+<td>Ejecutarlo como programa</td>
+<td>Entrar en él (<code>cd</code>)</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-5-1" id="__codelineno-5-1" name="__codelineno-5-1"></a>-rwxr-xr--  1 ana  desarrollo  2048  nov 30 10:00  deploy.sh
+<a href="#__codelineno-5-2" id="__codelineno-5-2" name="__codelineno-5-2"></a> │└┬┘└┬┘└┬┘     │     │
+<a href="#__codelineno-5-3" id="__codelineno-5-3" name="__codelineno-5-3"></a> │ │  │  │      │     └── grupo propietario
+<a href="#__codelineno-5-4" id="__codelineno-5-4" name="__codelineno-5-4"></a> │ │  │  │      └──────── usuario propietario
+<a href="#__codelineno-5-5" id="__codelineno-5-5" name="__codelineno-5-5"></a> │ │  │  └── otros: r-- (4) → solo lectura
+<a href="#__codelineno-5-6" id="__codelineno-5-6" name="__codelineno-5-6"></a> │ │  └───── grupo: r-x (5) → lectura y ejecución
+<a href="#__codelineno-5-7" id="__codelineno-5-7" name="__codelineno-5-7"></a> │ └──────── propietario: rwx (7) → todos los permisos
+<a href="#__codelineno-5-8" id="__codelineno-5-8" name="__codelineno-5-8"></a> └────────── tipo: - archivo, d directorio, l enlace
+</code></pre></div>
+<p>Comandos básicos:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-6-1" id="__codelineno-6-1" name="__codelineno-6-1"></a>ls<span class="w"> </span>-l<span class="w">                         </span><span class="c1"># Ver permisos</span>
+<a href="#__codelineno-6-2" id="__codelineno-6-2" name="__codelineno-6-2"></a>chmod<span class="w"> </span><span class="m">755</span><span class="w"> </span>deploy.sh<span class="w">           </span><span class="c1"># rwx para el propietario, r-x para grupo y otros</span>
+<a href="#__codelineno-6-3" id="__codelineno-6-3" name="__codelineno-6-3"></a>chmod<span class="w"> </span>u+x<span class="w"> </span>deploy.sh<span class="w">           </span><span class="c1"># Añadir ejecución al propietario</span>
+<a href="#__codelineno-6-4" id="__codelineno-6-4" name="__codelineno-6-4"></a>chown<span class="w"> </span>ana:desarrollo<span class="w"> </span>app.log<span class="w">  </span><span class="c1"># Cambiar propietario y grupo</span>
+</code></pre></div>
+<p>Valores habituales: <code>644</code> para ficheros (el propietario escribe, el resto lee), <code>755</code> para directorios y scripts, y <code>600</code> para claves privadas.</p>
+<p><strong>En Windows (NTFS)</strong>, los permisos se gestionan con <strong>listas de control de acceso (ACL)</strong>, que asignan permisos detallados (lectura, escritura, modificación, control total…) a usuarios y grupos concretos. Se configuran en <em>Propiedades → Seguridad</em> o con el comando <code>icacls</code>:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-7-1" id="__codelineno-7-1" name="__codelineno-7-1"></a><span class="n">icacls</span> <span class="n">C</span><span class="p">:\</span><span class="n">proyectos</span><span class="p">\</span><span class="n">web</span>                         <span class="c"># Ver los permisos</span>
+<a href="#__codelineno-7-2" id="__codelineno-7-2" name="__codelineno-7-2"></a><span class="n">icacls</span> <span class="n">C</span><span class="p">:\</span><span class="n">proyectos</span><span class="p">\</span><span class="n">web</span> <span class="p">/</span><span class="n">grant</span> <span class="n">ana</span><span class="p">:(</span><span class="n">OI</span><span class="p">)(</span><span class="n">CI</span><span class="p">)</span><span class="n">M</span>    <span class="c"># Dar permiso de modificación a ana</span>
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Nunca uses chmod 777</p>
+<p>Dar todos los permisos a todo el mundo (<code>chmod 777</code>) «arregla» un error de permisos en el momento, pero deja la aplicación expuesta. Es un fallo de seguridad muy común en servidores web. Ajusta el propietario y los permisos mínimos necesarios.</p>
+</div>
+<hr/>
+<h3 id="6-usuarios-y-seguridad">6. Usuarios y seguridad<a class="headerlink" href="#6-usuarios-y-seguridad" title="Permanent link">¶</a></h3>
+<h4 id="61-cuentas-grupos-y-privilegios">6.1. Cuentas, grupos y privilegios<a class="headerlink" href="#61-cuentas-grupos-y-privilegios" title="Permanent link">¶</a></h4>
+<ul>
+<li>Una <strong>cuenta de usuario</strong> identifica a quién usa el sistema y determina a qué recursos puede acceder.</li>
+<li>Un <strong>grupo</strong> reúne varias cuentas para asignarles permisos de una vez.</li>
+<li>Los <strong>privilegios</strong> indican qué acciones administrativas puede realizar cada cuenta.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Linux</th>
+<th>Windows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Administrador</td>
+<td><code>root</code> (UID 0)</td>
+<td>Cuenta del grupo <em>Administradores</em></td>
+</tr>
+<tr>
+<td>Elevar privilegios</td>
+<td><code>sudo comando</code></td>
+<td>Control de cuentas de usuario (UAC), «Ejecutar como administrador»</td>
+</tr>
+<tr>
+<td>Cuentas de servicio</td>
+<td>Usuarios sin inicio de sesión (<code>www-data</code>, <code>mysql</code>)</td>
+<td><code>LocalSystem</code>, <code>NetworkService</code></td>
+</tr>
+<tr>
+<td>Fichero o base de datos de cuentas</td>
+<td><code>/etc/passwd</code>, <code>/etc/shadow</code>, <code>/etc/group</code></td>
+<td>Base de datos SAM o Active Directory</td>
+</tr>
+</tbody>
+</table>
+<p>Comandos básicos en Linux:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-8-1" id="__codelineno-8-1" name="__codelineno-8-1"></a>sudo<span class="w"> </span>adduser<span class="w"> </span>ana<span class="w">               </span><span class="c1"># Crear un usuario</span>
+<a href="#__codelineno-8-2" id="__codelineno-8-2" name="__codelineno-8-2"></a>sudo<span class="w"> </span>groupadd<span class="w"> </span>desarrollo<span class="w">       </span><span class="c1"># Crear un grupo</span>
+<a href="#__codelineno-8-3" id="__codelineno-8-3" name="__codelineno-8-3"></a>sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>desarrollo<span class="w"> </span>ana<span class="w">  </span><span class="c1"># Añadir ana al grupo desarrollo</span>
+<a href="#__codelineno-8-4" id="__codelineno-8-4" name="__codelineno-8-4"></a>id<span class="w"> </span>ana<span class="w">                         </span><span class="c1"># Ver usuario, grupos e identificadores</span>
+<a href="#__codelineno-8-5" id="__codelineno-8-5" name="__codelineno-8-5"></a>sudo<span class="w"> </span>passwd<span class="w"> </span>ana<span class="w">                </span><span class="c1"># Cambiar su contraseña</span>
+</code></pre></div>
+<p>En Windows con PowerShell (como administrador):</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-9-1" id="__codelineno-9-1" name="__codelineno-9-1"></a><span class="nb">New-LocalUser</span> <span class="n">-Name</span> <span class="s2">"ana"</span> <span class="n">-Password</span> <span class="p">(</span><span class="nb">Read-Host</span> <span class="n">-AsSecureString</span> <span class="s2">"Contraseña"</span><span class="p">)</span>
+<a href="#__codelineno-9-2" id="__codelineno-9-2" name="__codelineno-9-2"></a><span class="nb">Add-LocalGroupMember</span> <span class="n">-Group</span> <span class="s2">"Usuarios"</span> <span class="n">-Member</span> <span class="s2">"ana"</span>
+<a href="#__codelineno-9-3" id="__codelineno-9-3" name="__codelineno-9-3"></a><span class="nb">Get-LocalUser</span>
+</code></pre></div>
+<blockquote>
+<p><strong>Principio de mínimo privilegio:</strong> cada usuario y cada programa debe tener solo los permisos imprescindibles para hacer su trabajo. Por eso un servidor web se ejecuta con un usuario sin privilegios (<code>www-data</code>) y no como <code>root</code>.</p>
+</blockquote>
+<h4 id="62-actualizaciones-y-buenas-practicas">6.2. Actualizaciones y buenas prácticas<a class="headerlink" href="#62-actualizaciones-y-buenas-practicas" title="Permanent link">¶</a></h4>
+<p>Las actualizaciones corrigen errores y, sobre todo, <strong>vulnerabilidades de seguridad</strong>. Un sistema sin actualizar es la puerta de entrada más habitual de los ataques.</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-10-1" id="__codelineno-10-1" name="__codelineno-10-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>upgrade<span class="w">    </span><span class="c1"># Debian y Ubuntu</span>
+<a href="#__codelineno-10-2" id="__codelineno-10-2" name="__codelineno-10-2"></a>sudo<span class="w"> </span>dnf<span class="w"> </span>upgrade<span class="w">                       </span><span class="c1"># Fedora, Rocky Linux</span>
+</code></pre></div>
+<p>En Windows se usa <strong>Windows Update</strong> o, en empresas, herramientas de gestión centralizada.</p>
+<p>Buenas prácticas de seguridad:</p>
+<ul>
+<li>Mantener actualizados el sistema operativo y las aplicaciones.</li>
+<li>Usar contraseñas robustas y, cuando sea posible, autenticación en dos pasos.</li>
+<li>No trabajar a diario con la cuenta de administrador.</li>
+<li>Activar el cortafuegos (<code>ufw</code> en Ubuntu, Firewall de Windows Defender) y abrir solo los puertos necesarios.</li>
+<li>Desinstalar servicios y programas que no se usan.</li>
+<li>Hacer <strong>copias de seguridad</strong> periódicas y comprobar que se pueden restaurar.</li>
+<li>Revisar los registros del sistema (<code>/var/log</code>, <code>journalctl</code>, Visor de eventos).</li>
+<li>No guardar contraseñas ni claves en el código fuente: usar variables de entorno o gestores de secretos.</li>
+</ul>
+<hr/>
+<h3 id="7-instalacion-y-virtualizacion">7. Instalación y virtualización<a class="headerlink" href="#7-instalacion-y-virtualizacion" title="Permanent link">¶</a></h3>
+<h4 id="71-particiones-y-arranque">7.1. Particiones y arranque<a class="headerlink" href="#71-particiones-y-arranque" title="Permanent link">¶</a></h4>
+<p>Antes de instalar un sistema operativo hay que preparar el disco. Una <strong>partición</strong> es una división lógica del disco que se comporta como si fuera un disco independiente y que se formatea con un sistema de archivos.</p>
+<p>Existen dos esquemas de particionado:</p>
+<table>
+<thead>
+<tr>
+<th>Característica</th>
+<th>MBR</th>
+<th>GPT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Firmware asociado</td>
+<td>BIOS (heredado)</td>
+<td>UEFI</td>
+</tr>
+<tr>
+<td>Número de particiones</td>
+<td>4 primarias (o 3 + 1 extendida con lógicas)</td>
+<td>Hasta 128 en Windows</td>
+</tr>
+<tr>
+<td>Tamaño máximo de disco</td>
+<td>2 TiB</td>
+<td>Prácticamente ilimitado</td>
+</tr>
+<tr>
+<td>Copia de seguridad de la tabla</td>
+<td>No</td>
+<td>Sí, al final del disco</td>
+</tr>
+</tbody>
+</table>
+<p>Particiones habituales en una instalación actual con UEFI:</p>
+<ul>
+<li><strong>Linux:</strong> partición del sistema EFI (ESP, en FAT32), partición raíz <code>/</code> en ext4 y, opcionalmente, <code>/home</code> separada y swap.</li>
+<li><strong>Windows:</strong> partición EFI, partición reservada de Microsoft (MSR), partición de Windows (<code>C:</code> en NTFS) y partición de recuperación.</li>
+</ul>
+<p>El proceso de arranque sigue estos pasos:</p>
+<pre class="mermaid"><code>flowchart LR
+    A[Encendido] --&gt; B[Firmware UEFI&lt;br/&gt;prueba el hardware]
+    B --&gt; C[Gestor de arranque&lt;br/&gt;GRUB o Windows Boot Manager]
+    C --&gt; D[Carga del núcleo]
+    D --&gt; E[Primer proceso&lt;br/&gt;systemd en Linux]
+    E --&gt; F[Servicios y&lt;br/&gt;pantalla de inicio de sesión]</code></pre>
+<p>Si se instalan Windows y Linux en el mismo equipo (<strong>arranque dual</strong>), conviene instalar primero Windows y después Linux, porque el gestor de arranque de Linux (GRUB) detecta Windows y permite elegir el sistema al encender. <strong>Secure Boot</strong> es una función de UEFI que solo permite arrancar cargadores firmados digitalmente para evitar software malicioso en el arranque.</p>
+<h4 id="72-maquinas-virtuales-virtualbox">7.2. Máquinas virtuales (VirtualBox)<a class="headerlink" href="#72-maquinas-virtuales-virtualbox" title="Permanent link">¶</a></h4>
+<p>La <strong>virtualización</strong> permite ejecutar varios sistemas operativos a la vez en un mismo equipo físico. Cada sistema se ejecuta en una <strong>máquina virtual (MV)</strong> que tiene su propio hardware simulado: CPU, RAM, disco y red.</p>
+<ul>
+<li><strong>Anfitrión (host):</strong> el equipo físico y su sistema operativo.</li>
+<li><strong>Invitado (guest):</strong> el sistema operativo que se ejecuta dentro de la máquina virtual.</li>
+<li><strong>Hipervisor:</strong> el software que crea y gestiona las máquinas virtuales.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Tipo de hipervisor</th>
+<th>Dónde se ejecuta</th>
+<th>Uso</th>
+<th>Ejemplos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tipo 1 (nativo)</strong></td>
+<td>Directamente sobre el hardware</td>
+<td>Servidores y centros de datos</td>
+<td>VMware ESXi, Proxmox VE, Hyper-V, KVM</td>
+</tr>
+<tr>
+<td><strong>Tipo 2 (alojado)</strong></td>
+<td>Sobre un sistema operativo anfitrión</td>
+<td>Equipos personales, pruebas y formación</td>
+<td>VirtualBox, VMware Workstation</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pasos para crear una máquina virtual en VirtualBox:</strong></p>
+<ol>
+<li>Descargar la imagen ISO del sistema operativo (por ejemplo, Ubuntu Server) desde su web oficial.</li>
+<li>Pulsar <strong>Nueva</strong>, indicar nombre, carpeta e imagen ISO, y elegir el tipo y la versión del sistema.</li>
+<li>Asignar memoria RAM y número de procesadores sin superar los recursos del anfitrión.</li>
+<li>Crear un disco duro virtual (formato VDI). Con <strong>reserva dinámica</strong> solo ocupa en el disco físico el espacio que realmente se usa.</li>
+<li>Configurar la red y arrancar la máquina para seguir el instalador del sistema.</li>
+<li>Tras la instalación, instalar las <strong>Guest Additions</strong> para mejorar el rendimiento gráfico, compartir carpetas y usar el portapapeles común.</li>
+</ol>
+<p>Modos de red más usados en VirtualBox:</p>
+<table>
+<thead>
+<tr>
+<th>Modo</th>
+<th>Comportamiento</th>
+<th>Cuándo usarlo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NAT</strong></td>
+<td>La MV sale a Internet a través del anfitrión, pero no es accesible desde la red</td>
+<td>Uso básico con acceso a Internet</td>
+</tr>
+<tr>
+<td><strong>Adaptador puente</strong></td>
+<td>La MV aparece en la red local como un equipo más, con su propia IP</td>
+<td>Servidores a los que acceden otros equipos</td>
+</tr>
+<tr>
+<td><strong>Red interna</strong></td>
+<td>Solo se comunican entre sí las MV de esa red</td>
+<td>Laboratorios aislados</td>
+</tr>
+<tr>
+<td><strong>Solo anfitrión</strong></td>
+<td>Comunicación entre la MV y el anfitrión, sin salida exterior</td>
+<td>Pruebas de servicios desde el anfitrión</td>
+</tr>
+</tbody>
+</table>
+<p>Las <strong>instantáneas</strong> (<em>snapshots</em>) guardan el estado de la máquina en un momento dado. Antes de un cambio arriesgado se crea una instantánea y, si algo falla, se vuelve a ella en segundos.</p>
+<h4 id="73-contenedores-docker-introduccion">7.3. Contenedores (Docker), introducción<a class="headerlink" href="#73-contenedores-docker-introduccion" title="Permanent link">¶</a></h4>
+<p>Un <strong>contenedor</strong> empaqueta una aplicación con todo lo que necesita (bibliotecas, dependencias y configuración) y la ejecuta de forma aislada. A diferencia de una máquina virtual, <strong>no incluye un sistema operativo completo</strong>: comparte el núcleo del anfitrión.</p>
+<pre class="mermaid"><code>flowchart TB
+    subgraph MV[Máquinas virtuales]
+        direction TB
+        A1[App A] --&gt; G1[SO invitado completo]
+        A2[App B] --&gt; G2[SO invitado completo]
+        G1 --&gt; HV[Hipervisor]
+        G2 --&gt; HV
+        HV --&gt; H1[Hardware]
+    end
+    subgraph CT[Contenedores]
+        direction TB
+        C1[App A + dependencias] --&gt; DE[Motor de contenedores]
+        C2[App B + dependencias] --&gt; DE
+        DE --&gt; K[Núcleo del SO anfitrión]
+        K --&gt; H2[Hardware]
+    end</code></pre>
+<table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Máquina virtual</th>
+<th>Contenedor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Incluye</td>
+<td>SO completo</td>
+<td>Solo la aplicación y sus dependencias</td>
+</tr>
+<tr>
+<td>Tamaño</td>
+<td>Gigabytes</td>
+<td>Megabytes</td>
+</tr>
+<tr>
+<td>Arranque</td>
+<td>Minutos</td>
+<td>Segundos</td>
+</tr>
+<tr>
+<td>Aislamiento</td>
+<td>Muy fuerte</td>
+<td>Fuerte, pero comparte núcleo</td>
+</tr>
+<tr>
+<td>Uso típico</td>
+<td>Ejecutar otro SO, laboratorios</td>
+<td>Desplegar aplicaciones y microservicios</td>
+</tr>
+</tbody>
+</table>
+<p>Un ejemplo mínimo con Docker:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-11-1" id="__codelineno-11-1" name="__codelineno-11-1"></a>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>-p<span class="w"> </span><span class="m">8080</span>:80<span class="w"> </span>nginx<span class="w">   </span><span class="c1"># Descarga la imagen de Nginx y la ejecuta</span>
+<a href="#__codelineno-11-2" id="__codelineno-11-2" name="__codelineno-11-2"></a>docker<span class="w"> </span>ps<span class="w">                        </span><span class="c1"># Lista los contenedores en ejecución</span>
+</code></pre></div>
+<p>Al abrir <code>http://localhost:8080</code> en el navegador aparece la página de Nginx servida desde el contenedor. Este tema se desarrolla con detalle en el <a href="../../../A1/teoria/A1-1-Docker/">Anexo 1 - Docker</a>.</p>
+<hr/>
+<h3 id="8-linea-de-comandos">8. Línea de comandos<a class="headerlink" href="#8-linea-de-comandos" title="Permanent link">¶</a></h3>
+<p>Aunque los sistemas tengan interfaz gráfica, la línea de comandos es imprescindible para un profesional: es más rápida, permite automatizar tareas y es la única forma de trabajar con la mayoría de los servidores.</p>
+<h4 id="81-comandos-basicos-en-linux-bash-y-windows-powershell">8.1. Comandos básicos en Linux (bash) y Windows (PowerShell)<a class="headerlink" href="#81-comandos-basicos-en-linux-bash-y-windows-powershell" title="Permanent link">¶</a></h4>
+<table>
+<thead>
+<tr>
+<th>Tarea</th>
+<th>Linux (bash)</th>
+<th>Windows (PowerShell)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Directorio actual</td>
+<td><code>pwd</code></td>
+<td><code>Get-Location</code> (<code>pwd</code>)</td>
+</tr>
+<tr>
+<td>Listar contenido</td>
+<td><code>ls -la</code></td>
+<td><code>Get-ChildItem</code> (<code>ls</code>, <code>dir</code>)</td>
+</tr>
+<tr>
+<td>Cambiar de directorio</td>
+<td><code>cd /var/www</code></td>
+<td><code>Set-Location C:\inetpub</code> (<code>cd</code>)</td>
+</tr>
+<tr>
+<td>Crear directorio</td>
+<td><code>mkdir proyecto</code></td>
+<td><code>New-Item -ItemType Directory proyecto</code> (<code>mkdir</code>)</td>
+</tr>
+<tr>
+<td>Crear archivo vacío</td>
+<td><code>touch notas.txt</code></td>
+<td><code>New-Item notas.txt</code></td>
+</tr>
+<tr>
+<td>Ver contenido</td>
+<td><code>cat notas.txt</code></td>
+<td><code>Get-Content notas.txt</code> (<code>cat</code>)</td>
+</tr>
+<tr>
+<td>Copiar</td>
+<td><code>cp origen destino</code></td>
+<td><code>Copy-Item origen destino</code> (<code>cp</code>)</td>
+</tr>
+<tr>
+<td>Mover o renombrar</td>
+<td><code>mv viejo nuevo</code></td>
+<td><code>Move-Item viejo nuevo</code> (<code>mv</code>)</td>
+</tr>
+<tr>
+<td>Borrar</td>
+<td><code>rm archivo</code>, <code>rm -r carpeta</code></td>
+<td><code>Remove-Item archivo -Recurse</code> (<code>rm</code>)</td>
+</tr>
+<tr>
+<td>Buscar texto</td>
+<td><code>grep "error" app.log</code></td>
+<td><code>Select-String "error" app.log</code></td>
+</tr>
+<tr>
+<td>Ayuda</td>
+<td><code>man ls</code>, <code>ls --help</code></td>
+<td><code>Get-Help Get-ChildItem</code></td>
+</tr>
+<tr>
+<td>Información de red</td>
+<td><code>ip a</code></td>
+<td><code>Get-NetIPAddress</code>, <code>ipconfig</code></td>
+</tr>
+<tr>
+<td>Probar conexión</td>
+<td><code>ping 8.8.8.8</code></td>
+<td><code>Test-Connection 8.8.8.8</code></td>
+</tr>
+</tbody>
+</table>
+<p>Operadores muy útiles en bash:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-12-1" id="__codelineno-12-1" name="__codelineno-12-1"></a>ls<span class="w"> </span>-l<span class="w"> </span>&gt;<span class="w"> </span>listado.txt<span class="w">            </span><span class="c1"># Redirige la salida a un fichero (lo sobrescribe)</span>
+<a href="#__codelineno-12-2" id="__codelineno-12-2" name="__codelineno-12-2"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"nueva línea"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>log.txt<span class="w">  </span><span class="c1"># Añade al final del fichero</span>
+<a href="#__codelineno-12-3" id="__codelineno-12-3" name="__codelineno-12-3"></a>cat<span class="w"> </span>app.log<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s2">"ERROR"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="w">   </span><span class="c1"># Tubería: cuenta las líneas con ERROR</span>
+<a href="#__codelineno-12-4" id="__codelineno-12-4" name="__codelineno-12-4"></a><span class="nb">history</span><span class="w">                        </span><span class="c1"># Muestra los comandos usados</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Diferencia clave: texto frente a objetos</p>
+<p>En bash, los comandos se pasan <strong>texto</strong> a través de las tuberías. En PowerShell se pasan <strong>objetos</strong> con propiedades, lo que permite filtrar y ordenar sin procesar texto:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-13-1" id="__codelineno-13-1" name="__codelineno-13-1"></a><span class="nb">Get-Process</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="n">CPU</span> <span class="o">-gt</span> <span class="n">100</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">CPU</span> <span class="n">-Descending</span>
+</code></pre></div>
+</div>
+<h4 id="82-gestion-de-paquetes">8.2. Gestión de paquetes<a class="headerlink" href="#82-gestion-de-paquetes" title="Permanent link">¶</a></h4>
+<p>Un <strong>gestor de paquetes</strong> instala, actualiza y elimina software descargándolo de <strong>repositorios</strong> oficiales y resolviendo automáticamente sus <strong>dependencias</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Sistema</th>
+<th>Gestor</th>
+<th>Instalar</th>
+<th>Actualizar todo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Debian, Ubuntu</td>
+<td><code>apt</code></td>
+<td><code>sudo apt install git</code></td>
+<td><code>sudo apt update &amp;&amp; sudo apt upgrade</code></td>
+</tr>
+<tr>
+<td>Fedora, Rocky Linux</td>
+<td><code>dnf</code></td>
+<td><code>sudo dnf install git</code></td>
+<td><code>sudo dnf upgrade</code></td>
+</tr>
+<tr>
+<td>Arch Linux</td>
+<td><code>pacman</code></td>
+<td><code>sudo pacman -S git</code></td>
+<td><code>sudo pacman -Syu</code></td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>winget</code></td>
+<td><code>winget install Git.Git</code></td>
+<td><code>winget upgrade --all</code></td>
+</tr>
+<tr>
+<td>macOS</td>
+<td><code>brew</code> (Homebrew)</td>
+<td><code>brew install git</code></td>
+<td><code>brew upgrade</code></td>
+</tr>
+</tbody>
+</table>
+<p>Además de los gestores del sistema, cada lenguaje tiene el suyo para las bibliotecas de los proyectos: <code>npm</code> en JavaScript, <code>pip</code> en Python, <code>composer</code> en PHP o <code>maven</code> en Java.</p>
+<div class="admonition tip">
+<p class="admonition-title">Instala desde los repositorios</p>
+<p>Instalar software desde los repositorios oficiales es más seguro que descargar instaladores de cualquier web: los paquetes están firmados y se actualizan junto al resto del sistema.</p>
+</div>
+<h4 id="83-scripts-sencillos">8.3. Scripts sencillos<a class="headerlink" href="#83-scripts-sencillos" title="Permanent link">¶</a></h4>
+<p>Un <strong>script</strong> es un fichero de texto con una serie de comandos que se ejecutan en orden. Sirve para automatizar tareas repetitivas: copias de seguridad, despliegues, limpieza de registros, etc.</p>
+<p><strong>Script en bash</strong> (<code>copia.sh</code>):</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-14-1" id="__codelineno-14-1" name="__codelineno-14-1"></a><span class="ch">#!/bin/bash</span>
+<a href="#__codelineno-14-2" id="__codelineno-14-2" name="__codelineno-14-2"></a><span class="c1"># Copia de seguridad comprimida de la web con la fecha en el nombre</span>
+<a href="#__codelineno-14-3" id="__codelineno-14-3" name="__codelineno-14-3"></a>
+<a href="#__codelineno-14-4" id="__codelineno-14-4" name="__codelineno-14-4"></a><span class="nv">ORIGEN</span><span class="o">=</span><span class="s2">"/var/www/html"</span>
+<a href="#__codelineno-14-5" id="__codelineno-14-5" name="__codelineno-14-5"></a><span class="nv">DESTINO</span><span class="o">=</span><span class="s2">"/home/ana/copias"</span>
+<a href="#__codelineno-14-6" id="__codelineno-14-6" name="__codelineno-14-6"></a><span class="nv">FECHA</span><span class="o">=</span><span class="k">$(</span>date<span class="w"> </span>+%Y-%m-%d<span class="k">)</span>
+<a href="#__codelineno-14-7" id="__codelineno-14-7" name="__codelineno-14-7"></a>
+<a href="#__codelineno-14-8" id="__codelineno-14-8" name="__codelineno-14-8"></a>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$DESTINO</span><span class="s2">"</span>
+<a href="#__codelineno-14-9" id="__codelineno-14-9" name="__codelineno-14-9"></a>
+<a href="#__codelineno-14-10" id="__codelineno-14-10" name="__codelineno-14-10"></a><span class="k">if</span><span class="w"> </span>tar<span class="w"> </span>-czf<span class="w"> </span><span class="s2">"</span><span class="nv">$DESTINO</span><span class="s2">/web-</span><span class="nv">$FECHA</span><span class="s2">.tar.gz"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$ORIGEN</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<a href="#__codelineno-14-11" id="__codelineno-14-11" name="__codelineno-14-11"></a><span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Copia creada: web-</span><span class="nv">$FECHA</span><span class="s2">.tar.gz"</span>
+<a href="#__codelineno-14-12" id="__codelineno-14-12" name="__codelineno-14-12"></a><span class="k">else</span>
+<a href="#__codelineno-14-13" id="__codelineno-14-13" name="__codelineno-14-13"></a><span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Error al crear la copia"</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
+<a href="#__codelineno-14-14" id="__codelineno-14-14" name="__codelineno-14-14"></a><span class="w">    </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+<a href="#__codelineno-14-15" id="__codelineno-14-15" name="__codelineno-14-15"></a><span class="k">fi</span>
+</code></pre></div>
+<p>Para ejecutarlo:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-15-1" id="__codelineno-15-1" name="__codelineno-15-1"></a>chmod<span class="w"> </span>+x<span class="w"> </span>copia.sh
+<a href="#__codelineno-15-2" id="__codelineno-15-2" name="__codelineno-15-2"></a>./copia.sh
+</code></pre></div>
+<p><strong>Script en PowerShell</strong> (<code>limpieza.ps1</code>):</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-16-1" id="__codelineno-16-1" name="__codelineno-16-1"></a><span class="c"># Borra los ficheros de registro con más de 30 días</span>
+<a href="#__codelineno-16-2" id="__codelineno-16-2" name="__codelineno-16-2"></a><span class="nv">$carpeta</span> <span class="p">=</span> <span class="s2">"C:\proyectos\web\logs"</span>
+<a href="#__codelineno-16-3" id="__codelineno-16-3" name="__codelineno-16-3"></a><span class="nv">$limite</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddDays</span><span class="p">(-</span><span class="n">30</span><span class="p">)</span>
+<a href="#__codelineno-16-4" id="__codelineno-16-4" name="__codelineno-16-4"></a>
+<a href="#__codelineno-16-5" id="__codelineno-16-5" name="__codelineno-16-5"></a><span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="nv">$carpeta</span> <span class="n">-Filter</span> <span class="p">*.</span><span class="n">log</span> <span class="p">|</span>
+<a href="#__codelineno-16-6" id="__codelineno-16-6" name="__codelineno-16-6"></a>    <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">LastWriteTime</span> <span class="o">-lt</span> <span class="nv">$limite</span> <span class="p">}</span> <span class="p">|</span>
+<a href="#__codelineno-16-7" id="__codelineno-16-7" name="__codelineno-16-7"></a>    <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span>
+<a href="#__codelineno-16-8" id="__codelineno-16-8" name="__codelineno-16-8"></a>        <span class="nb">Remove-Item</span> <span class="nv">$_</span><span class="p">.</span><span class="n">FullName</span>
+<a href="#__codelineno-16-9" id="__codelineno-16-9" name="__codelineno-16-9"></a>        <span class="nb">Write-Output</span> <span class="s2">"Borrado: </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span><span class="s2">"</span>
+<a href="#__codelineno-16-10" id="__codelineno-16-10" name="__codelineno-16-10"></a>    <span class="p">}</span>
+</code></pre></div>
+<p>Para ejecutarlo: <code>.\limpieza.ps1</code>. Si Windows bloquea la ejecución de scripts, se puede permitir para el usuario actual con <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code>.</p>
+<p>Los scripts se pueden programar para que se ejecuten solos: con <strong>cron</strong> en Linux (<code>crontab -e</code>) o con el <strong>Programador de tareas</strong> en Windows.</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-17-1" id="__codelineno-17-1" name="__codelineno-17-1"></a># Ejecutar la copia todos los días a las 2:00 (crontab)
+<a href="#__codelineno-17-2" id="__codelineno-17-2" name="__codelineno-17-2"></a>0 2 * * * /home/ana/copia.sh
+</code></pre></div>
+<hr/>
+<h3 id="9-sistemas-operativos-en-el-desarrollo-web">9. Sistemas operativos en el desarrollo web<a class="headerlink" href="#9-sistemas-operativos-en-el-desarrollo-web" title="Permanent link">¶</a></h3>
+<h4 id="91-servidores-linux-y-windows-server">9.1. Servidores Linux y Windows Server<a class="headerlink" href="#91-servidores-linux-y-windows-server" title="Permanent link">¶</a></h4>
+<p>Una aplicación web se despliega en un <strong>servidor</strong>: un equipo (físico, virtual o en la nube) que ejecuta los servicios que la hacen funcionar.</p>
+<table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Servidores Linux</th>
+<th>Windows Server</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Distribuciones o ediciones</td>
+<td>Ubuntu Server, Debian, Rocky Linux, Red Hat Enterprise Linux</td>
+<td>Windows Server Standard y Datacenter</td>
+</tr>
+<tr>
+<td>Coste</td>
+<td>Gratuito en la mayoría de casos</td>
+<td>Requiere licencia</td>
+</tr>
+<tr>
+<td>Administración</td>
+<td>Principalmente por línea de comandos y SSH</td>
+<td>Interfaz gráfica, PowerShell y escritorio remoto</td>
+</tr>
+<tr>
+<td>Servidores web</td>
+<td>Apache, Nginx</td>
+<td>IIS (también admite Apache y Nginx)</td>
+</tr>
+<tr>
+<td>Tecnologías típicas</td>
+<td>PHP, Node.js, Python, Java, bases de datos MySQL/MariaDB y PostgreSQL</td>
+<td>ASP.NET, .NET, SQL Server, Active Directory</td>
+</tr>
+<tr>
+<td>Presencia</td>
+<td>Mayoría de servidores web y de la nube</td>
+<td>Redes corporativas y aplicaciones .NET</td>
+</tr>
+</tbody>
+</table>
+<p>Pilas (<em>stacks</em>) de software habituales:</p>
+<ul>
+<li><strong>LAMP:</strong> Linux + Apache + MySQL/MariaDB + PHP.</li>
+<li><strong>LEMP:</strong> Linux + Nginx (se pronuncia <em>engine-x</em>) + MySQL/MariaDB + PHP.</li>
+<li><strong>MEAN/MERN:</strong> MongoDB + Express + Angular/React + Node.js.</li>
+</ul>
+<p>Un servidor web Nginx en Ubuntu Server se pone en marcha con pocos comandos:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-18-1" id="__codelineno-18-1" name="__codelineno-18-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update
+<a href="#__codelineno-18-2" id="__codelineno-18-2" name="__codelineno-18-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>nginx
+<a href="#__codelineno-18-3" id="__codelineno-18-3" name="__codelineno-18-3"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>nginx
+<a href="#__codelineno-18-4" id="__codelineno-18-4" name="__codelineno-18-4"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span><span class="s1">'Nginx Full'</span>
+<a href="#__codelineno-18-5" id="__codelineno-18-5" name="__codelineno-18-5"></a>curl<span class="w"> </span>http://localhost
+</code></pre></div>
+<p>La web por defecto se encuentra en <code>/var/www/html</code> y la configuración en <code>/etc/nginx/</code>.</p>
+<h4 id="92-configurar-un-entorno-de-desarrollo">9.2. Configurar un entorno de desarrollo<a class="headerlink" href="#92-configurar-un-entorno-de-desarrollo" title="Permanent link">¶</a></h4>
+<p>Un buen entorno de desarrollo debe parecerse lo máximo posible al entorno donde se desplegará la aplicación. Sus elementos habituales son:</p>
+<ul>
+<li><strong>Editor o IDE:</strong> Visual Studio Code, IntelliJ IDEA, etc.</li>
+<li><strong>Control de versiones:</strong> Git.</li>
+<li><strong>Lenguajes y sus gestores de versiones:</strong> <code>nvm</code> para Node.js, <code>pyenv</code> o entornos virtuales <code>venv</code> para Python.</li>
+<li><strong>Servicios necesarios:</strong> base de datos y servidor web, instalados localmente o, mejor, en <strong>contenedores</strong> con Docker Compose.</li>
+<li><strong>Terminal:</strong> bash/zsh en Linux y macOS, PowerShell o Windows Terminal en Windows.</li>
+</ul>
+<p><strong>WSL (Subsistema de Windows para Linux)</strong> permite ejecutar un Linux real dentro de Windows sin máquina virtual tradicional. Es muy útil para desarrollar en Windows con las mismas herramientas que tendrá el servidor Linux:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-19-1" id="__codelineno-19-1" name="__codelineno-19-1"></a><span class="n">wsl</span> <span class="p">-</span><span class="n">-install</span>            <span class="c"># Instala WSL con Ubuntu (requiere reiniciar)</span>
+<a href="#__codelineno-19-2" id="__codelineno-19-2" name="__codelineno-19-2"></a><span class="n">wsl</span>                      <span class="c"># Abre la terminal de Linux</span>
+</code></pre></div>
+<p><strong>Variables de entorno.</strong> Son valores con nombre que el sistema operativo pone a disposición de los programas. La más importante es <strong>PATH</strong>, que indica en qué directorios buscar los ejecutables. También se usan para guardar configuraciones y secretos fuera del código:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-20-1" id="__codelineno-20-1" name="__codelineno-20-1"></a><span class="nb">echo</span><span class="w"> </span><span class="nv">$PATH</span>
+<a href="#__codelineno-20-2" id="__codelineno-20-2" name="__codelineno-20-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">DB_PASSWORD</span><span class="o">=</span><span class="s2">"cambia_esto"</span><span class="w">   </span><span class="c1"># Solo para la sesión actual</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-21-1" id="__codelineno-21-1" name="__codelineno-21-1"></a><span class="nv">$env:Path</span>
+<a href="#__codelineno-21-2" id="__codelineno-21-2" name="__codelineno-21-2"></a><span class="nv">$env:DB_PASSWORD</span> <span class="p">=</span> <span class="s2">"cambia_esto"</span>
+</code></pre></div>
+<p>Un flujo de preparación típico en Ubuntu (o WSL) sería:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-22-1" id="__codelineno-22-1" name="__codelineno-22-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>git<span class="w"> </span>curl<span class="w"> </span>build-essential
+<a href="#__codelineno-22-2" id="__codelineno-22-2" name="__codelineno-22-2"></a>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>user.name<span class="w"> </span><span class="s2">"Tu Nombre"</span>
+<a href="#__codelineno-22-3" id="__codelineno-22-3" name="__codelineno-22-3"></a>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>user.email<span class="w"> </span><span class="s2">"tu@correo.es"</span>
+<a href="#__codelineno-22-4" id="__codelineno-22-4" name="__codelineno-22-4"></a>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+</code></pre></div>
+<h4 id="93-acceso-remoto-por-ssh">9.3. Acceso remoto por SSH<a class="headerlink" href="#93-acceso-remoto-por-ssh" title="Permanent link">¶</a></h4>
+<p><strong>SSH</strong> (<em>Secure Shell</em>) es un protocolo que permite conectarse a otro equipo y ejecutar comandos en él a través de un <strong>canal cifrado</strong>. Usa por defecto el <strong>puerto 22</strong> y es la forma estándar de administrar servidores Linux y de desplegar aplicaciones. Windows 10 y 11 ya incluyen el cliente OpenSSH.</p>
+<p><strong>Conexión con contraseña:</strong></p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-23-1" id="__codelineno-23-1" name="__codelineno-23-1"></a>ssh<span class="w"> </span>ana@192.168.1.50
+</code></pre></div>
+<p><strong>Autenticación con claves</strong> (más segura y cómoda). Se genera una pareja de claves: la <strong>privada</strong> se queda en tu equipo y nunca se comparte; la <strong>pública</strong> se copia en el servidor.</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant C as Tu equipo (clave privada)
+    participant S as Servidor (clave pública)
+    C-&gt;&gt;S: Solicitud de conexión como ana
+    S--&gt;&gt;C: Reto cifrado
+    C-&gt;&gt;S: Respuesta firmada con la clave privada
+    S--&gt;&gt;C: Acceso concedido sin contraseña</code></pre>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-24-1" id="__codelineno-24-1" name="__codelineno-24-1"></a>ssh-keygen<span class="w"> </span>-t<span class="w"> </span>ed25519<span class="w"> </span>-C<span class="w"> </span><span class="s2">"portatil-ana"</span><span class="w">   </span><span class="c1"># Genera las claves en ~/.ssh/</span>
+<a href="#__codelineno-24-2" id="__codelineno-24-2" name="__codelineno-24-2"></a>ssh-copy-id<span class="w"> </span>ana@192.168.1.50<span class="w">              </span><span class="c1"># Copia la clave pública al servidor</span>
+<a href="#__codelineno-24-3" id="__codelineno-24-3" name="__codelineno-24-3"></a>ssh<span class="w"> </span>ana@192.168.1.50<span class="w">                      </span><span class="c1"># Ya entra sin pedir contraseña</span>
+</code></pre></div>
+<p>Otras utilidades basadas en SSH:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-25-1" id="__codelineno-25-1" name="__codelineno-25-1"></a>scp<span class="w"> </span>informe.pdf<span class="w"> </span>ana@192.168.1.50:/home/ana/<span class="w">    </span><span class="c1"># Copiar un fichero al servidor</span>
+<a href="#__codelineno-25-2" id="__codelineno-25-2" name="__codelineno-25-2"></a>scp<span class="w"> </span>-r<span class="w"> </span>ana@192.168.1.50:/var/log/nginx<span class="w"> </span>./logs<span class="w">  </span><span class="c1"># Copiar una carpeta desde el servidor</span>
+<a href="#__codelineno-25-3" id="__codelineno-25-3" name="__codelineno-25-3"></a>ssh<span class="w"> </span>-L<span class="w"> </span><span class="m">8080</span>:localhost:80<span class="w"> </span>ana@192.168.1.50<span class="w">      </span><span class="c1"># Túnel: el puerto 80 del servidor en tu 8080</span>
+</code></pre></div>
+<p>Para no escribir siempre los datos de conexión, se puede crear el fichero <code>~/.ssh/config</code>:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-26-1" id="__codelineno-26-1" name="__codelineno-26-1"></a>Host servidor-web
+<a href="#__codelineno-26-2" id="__codelineno-26-2" name="__codelineno-26-2"></a>    HostName 192.168.1.50
+<a href="#__codelineno-26-3" id="__codelineno-26-3" name="__codelineno-26-3"></a>    User ana
+<a href="#__codelineno-26-4" id="__codelineno-26-4" name="__codelineno-26-4"></a>    IdentityFile ~/.ssh/id_ed25519
+</code></pre></div>
+<p>A partir de ese momento basta con <code>ssh servidor-web</code>. VS Code, con la extensión <em>Remote - SSH</em>, usa esta misma configuración para editar código directamente en el servidor.</p>
+<div class="admonition warning">
+<p class="admonition-title">Asegurar el servidor SSH</p>
+<p>En el fichero <code>/etc/ssh/sshd_config</code> del servidor conviene:</p>
+<ul>
+<li>Desactivar el acceso directo de root: <code>PermitRootLogin no</code>.</li>
+<li>Cuando las claves funcionen, desactivar las contraseñas: <code>PasswordAuthentication no</code>.</li>
+<li>Reiniciar el servicio tras los cambios: <code>sudo systemctl restart ssh</code>.</li>
+</ul>
+<p>Antes de cerrar la sesión, comprueba en otra terminal que sigues pudiendo entrar, para no quedarte fuera del servidor.</p>
+</div>
+<hr/>
+<h3 id="10-resumen-final">10. Resumen final<a class="headerlink" href="#10-resumen-final" title="Permanent link">¶</a></h3>
+<ul>
+<li>El sistema operativo gestiona los recursos del ordenador y ofrece a los programas, mediante llamadas al sistema, una forma segura de usarlos; su núcleo trabaja en modo privilegiado y las aplicaciones en modo usuario.</li>
+<li>Los procesos son programas en ejecución que pasan por distintos estados; el planificador reparte la CPU entre ellos y los servicios o demonios funcionan en segundo plano.</li>
+<li>La memoria virtual y la paginación aíslan los procesos y permiten usar más memoria de la que hay en la RAM, apoyándose en la swap.</li>
+<li>Los sistemas de archivos (NTFS, ext4, FAT32, exFAT…) organizan los datos, y los permisos y cuentas de usuario, junto con el principio de mínimo privilegio y las actualizaciones, protegen el sistema.</li>
+<li>La virtualización, los contenedores, la línea de comandos y SSH son herramientas básicas para desarrollar y desplegar aplicaciones web en servidores Linux y Windows.</li>
+</ul>
+<hr/>
+<h3 id="11-referencias">11. Referencias<a class="headerlink" href="#11-referencias" title="Permanent link">¶</a></h3>
+<ul>
+<li><a href="https://ubuntu.com/server/docs">Documentación oficial de Ubuntu Server</a></li>
+<li><a href="https://learn.microsoft.com/es-es/powershell/">Documentación de Microsoft sobre PowerShell (en español)</a></li>
+<li><a href="https://learn.microsoft.com/es-es/windows/wsl/">Documentación de Microsoft sobre WSL (en español)</a></li>
+<li><a href="https://www.virtualbox.org/manual/">Manual de usuario de Oracle VirtualBox</a></li>
+<li><a href="https://docs.docker.com/">Documentación oficial de Docker</a></li>
+<li><a href="https://www.openssh.com/">Proyecto OpenSSH</a></li>
+<li><a href="https://man7.org/linux/man-pages/">Páginas del manual de Linux (man7.org)</a></li>
+</ul>
+<p><strong>Fecha de actualización:</strong> 30/11/2026</p>
+<form class="md-feedback" hidden="" name="feedback">
+<fieldset>
+<legend class="md-feedback__title">
+        ¿Te ha sido útil la página?
+      </legend>
+<div class="md-feedback__inner">
+<div class="md-feedback__list">
+<button class="md-feedback__icon md-icon" data-md-value="1" title="Me ha sido de utilidad." type="submit">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 12a8 8 0 0 0-8-8 8 8 0 0 0-8 8 8 8 0 0 0 8 8 8 8 0 0 0 8-8m2 0a10 10 0 0 1-10 10A10 10 0 0 1 2 12 10 10 0 0 1 12 2a10 10 0 0 1 10 10M10 9.5c0 .8-.7 1.5-1.5 1.5S7 10.3 7 9.5 7.7 8 8.5 8s1.5.7 1.5 1.5m7 0c0 .8-.7 1.5-1.5 1.5S14 10.3 14 9.5 14.7 8 15.5 8s1.5.7 1.5 1.5m-5 7.73c-1.75 0-3.29-.73-4.19-1.81L9.23 14c.45.72 1.52 1.23 2.77 1.23s2.32-.51 2.77-1.23l1.42 1.42c-.9 1.08-2.44 1.81-4.19 1.81"></path></svg>
+</button>
+<button class="md-feedback__icon md-icon" data-md-value="0" title="La página podría mejorar." type="submit">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 12a8 8 0 0 0-8-8 8 8 0 0 0-8 8 8 8 0 0 0 8 8 8 8 0 0 0 8-8m2 0a10 10 0 0 1-10 10A10 10 0 0 1 2 12 10 10 0 0 1 12 2a10 10 0 0 1 10 10m-6.5-4c.8 0 1.5.7 1.5 1.5s-.7 1.5-1.5 1.5-1.5-.7-1.5-1.5.7-1.5 1.5-1.5M10 9.5c0 .8-.7 1.5-1.5 1.5S7 10.3 7 9.5 7.7 8 8.5 8s1.5.7 1.5 1.5m2 4.5c1.75 0 3.29.72 4.19 1.81l-1.42 1.42C14.32 16.5 13.25 16 12 16s-2.32.5-2.77 1.23l-1.42-1.42C8.71 14.72 10.25 14 12 14"></path></svg>
+</button>
+</div>
+<div class="md-feedback__note">
+<div data-md-value="1" hidden="">
+              
+              
+                
+              
+              
+              
+                
+                
+              
+              Gracias por tu feedback!
+            </div>
+<div data-md-value="0" hidden="">
+              
+              
+                
+              
+              
+              
+                
+                
+              
+              Gracias por tu feedback! Ayúdame a mejorarla usando este formulario. <a href="https://forms.gle/bBtzHfjb41unBb5o9" target="_blank">feedback form</a>.
+            </div>
+</div>
+</div>
+</fieldset>
+</form>
+</article>
+</div>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+<button class="md-top md-icon" data-md-component="top" hidden="" type="button">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Volver al principio
+</button>
+</main>
+<footer class="md-footer">
+<div class="md-footer-meta md-typeset">
+<div class="md-footer-meta__inner md-grid">
+<div class="md-copyright">
+<div class="md-copyright__highlight">
+      2026 Jose Manuel Gonzalez Castillo - Licencia CC BY-NC-SA
+    </div>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.tracking", "navigation.expand", "navigation.indexes", "navigation.top", "content.tooltips", "search.suggest", "search.highlight", "search.share", "content.code.annotate"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": {"etiqueta": "etiqueta"}, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": {"provider": "mike"}}</script>
+<script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+</body>
+</html>

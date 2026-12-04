@@ -1,0 +1,4553 @@
+
+<!DOCTYPE html>
+
+<html class="no-js" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Virtualización, hipervisores y gestión de máquinas virtuales con VirtualBox" name="description"/>
+<meta content="Jose Manuel Gonzalez Castillo" name="author"/>
+<link href="https://axisalberti.github.io/Axis_Apuntes/section2/u08/teoria/SI-U08.1.-Maquinas-virtuales/" rel="canonical"/>
+<link href="../../" rel="prev"/>
+<link href="../../../slides/no-disponible/" rel="next"/>
+<link href="../../../../assets/favicon.ico" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.2" name="generator"/>
+<title>UD 08 - 8.1 Máquinas virtuales - Apuntes Montaje-Sistemas Informaticos I.E.S. Rafael Alberti (Cádiz)</title>
+<link href="../../../../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
+<link href="../../../../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
+<style>:root{.md-tag.md-tag--etiqueta{--md-tag-icon:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M7.75%206.5a1.25%201.25%200%201%200%200%202.5%201.25%201.25%200%200%200%200-2.5%22/%3E%3Cpath%20d%3D%22M2.5%201h8.44a1.5%201.5%200%200%201%201.06.44l10.25%2010.25a1.5%201.5%200%200%201%200%202.12l-8.44%208.44a1.5%201.5%200%200%201-2.12%200L1.44%2012A1.5%201.5%200%200%201%201%2010.94V2.5A1.5%201.5%200%200%201%202.5%201m0%201.5v8.44l10.25%2010.25%208.44-8.44L10.94%202.5Z%22/%3E%3C/svg%3E');}}</style>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
+<style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+<link href="../../../../stylesheets/extra.css" rel="stylesheet"/>
+<script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-GT5TGHD4YQ"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-GT5TGHD4YQ",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-GT5TGHD4YQ",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+</head>
+<body data-md-color-accent="indigo" data-md-color-primary="white" data-md-color-scheme="default" dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#81-maquinas-virtuales">
+          Saltar a contenido
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<div data-md-color-scheme="default" data-md-component="outdated" hidden="">
+</div>
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+<nav aria-label="Cabecera" class="md-header__inner md-grid">
+<a aria-label="Apuntes Montaje-Sistemas Informaticos I.E.S. Rafael Alberti (Cádiz)" class="md-header__button md-logo" data-md-component="logo" href="../../../.." title="Apuntes Montaje-Sistemas Informaticos I.E.S. Rafael Alberti (Cádiz)">
+<img alt="logo" src="../../../../assets/logo.png"/>
+</a>
+<label class="md-header__button md-icon" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">
+            Apuntes Montaje-Sistemas Informaticos I.E.S. Rafael Alberti (Cádiz)
+          </span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              UD 08 - 8.1 Máquinas virtuales
+            
+          </span>
+</div>
+</div>
+</div>
+<form class="md-header__option" data-md-component="palette">
+<input aria-label="Switch to dark mode" class="md-option" data-md-color-accent="indigo" data-md-color-media="(prefers-color-scheme: light)" data-md-color-primary="white" data-md-color-scheme="default" id="__palette_0" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_1" hidden="" title="Switch to dark mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4M7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"></path></svg>
+</label>
+<input aria-label="Switch to light mode" class="md-option" data-md-color-accent="indigo" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-primary="black" data-md-color-scheme="slate" id="__palette_1" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_0" hidden="" title="Switch to light mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"></path></svg>
+</label>
+</form>
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="Búsqueda" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="Búsqueda" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="Buscar" class="md-search__options">
+<a aria-label="Compartir" class="md-search__icon md-icon" data-clipboard="" data-clipboard-text="" data-md-component="search-share" href="javascript:void(0)" tabindex="-1" title="Compartir">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"></path></svg>
+</a>
+<button aria-label="Limpiar" class="md-search__icon md-icon" tabindex="-1" title="Limpiar" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+<div class="md-search__suggest" data-md-component="search-suggest"></div>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="md-header__source">
+<a class="md-source" data-md-component="source" href="https://github.com/AxisAlberti/Axis_Apuntes" title="Ir al repositorio">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+</div>
+</nav>
+<nav aria-label="Pestañas" class="md-tabs" data-md-component="tabs">
+<div class="md-grid">
+<ul class="md-tabs__list">
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../../..">
+        
+  
+  
+    
+  
+  Principal
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../../../section1/">
+          
+  
+  
+    
+  
+  Montaje y Mantenimiento
+
+        </a>
+</li>
+<li class="md-tabs__item md-tabs__item--active">
+<a class="md-tabs__link" href="../../../">
+          
+  
+  
+    
+  
+  Sistemas Informaticos
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../../../blog/">
+        
+  
+  
+    
+  
+  Blog
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../../../tags/">
+        
+  
+  
+    
+  
+  Tags
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../../../about/">
+        
+  
+  
+    
+  
+  Acerca de
+
+      </a>
+</li>
+</ul>
+</div>
+</nav>
+</header>
+<div class="md-container" data-md-component="container">
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Navegación" class="md-nav md-nav--primary md-nav--lifted" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="Apuntes Montaje-Sistemas Informaticos I.E.S. Rafael Alberti (Cádiz)" class="md-nav__button md-logo" data-md-component="logo" href="../../../.." title="Apuntes Montaje-Sistemas Informaticos I.E.S. Rafael Alberti (Cádiz)">
+<img alt="logo" src="../../../../assets/logo.png"/>
+</a>
+    Apuntes Montaje-Sistemas Informaticos I.E.S. Rafael Alberti (Cádiz)
+  </label>
+<div class="md-nav__source">
+<a class="md-source" data-md-component="source" href="https://github.com/AxisAlberti/Axis_Apuntes" title="Ir al repositorio">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+</div>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../..">
+<span class="md-ellipsis">
+    
+  
+    Principal
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/">
+<span class="md-ellipsis">
+    
+  
+    Montaje y Mantenimiento
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Montaje y Mantenimiento
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/recursos/manual-occt-fuente/">
+<span class="md-ellipsis">
+    
+  
+    Recursos - Manual OCCT (PSU)
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/slides/">
+<span class="md-ellipsis">
+    
+  
+    Slides (Modulo)
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_4" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/u00/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 00 - Sistemas de numeracion
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_4_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_4">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 00 - Sistemas de numeracion
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u00/teoria/MM-U00.1.-Sistemas-de-numeracion/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    MM U00.1. Sistemas de numeracion
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u00/slides/U00-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_5" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/u01/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 01 - Introduccion a los sistemas informaticos
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_5_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_5">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 01 - Introduccion a los sistemas informaticos
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u01/teoria/MM-U01.1.-Introduccion-a-los-sistemas-informaticos/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    MM U01.1. Introduccion a los sistemas informaticos
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u01/slides/U01-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_6" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/u02/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 02 - Componentes internos del PC
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_6_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_6">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 02 - Componentes internos del PC
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u02/teoria/MM-U02.1.-Componentes-internos-del-PC/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    MM U02.1. Componentes internos del PC
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u02/slides/U02-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_7" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/u03/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 03 - Chipset
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_7" id="__nav_2_7_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_7_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_7">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 03 - Chipset
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u03/teoria/MM-U03.1.-Chipset/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    MM U03.1. Chipset
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u03/slides/U03-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_8" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/u04/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 04 - Buses de entrada/salida (E/S)
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_8" id="__nav_2_8_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_8_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_8">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 04 - Buses de entrada/salida (E/S)
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u04/teoria/MM-U04.1.-Buses-de-entrada-salida/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    MM U04.1. Buses de entrada/salida (E/S)
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u04/slides/U04-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_9" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/u05/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 05 - Memoria RAM
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_9" id="__nav_2_9_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_9_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_9">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 05 - Memoria RAM
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u05/teoria/MM-U05.1.-Memoria-RAM/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    MM U05.1. Memoria RAM
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u05/slides/U05-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_10" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/u06/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 06 - CMOS y UEFI
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_10" id="__nav_2_10_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_10_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_10">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 06 - CMOS y UEFI
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u06/teoria/MM-U06.1.-CMOS-y-UEFI/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    MM U06.1. CMOS y UEFI
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u06/slides/U06-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_11" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/u07/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 07 - Almacenamiento
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_11" id="__nav_2_11_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_11_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_11">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 07 - Almacenamiento
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u07/teoria/MM-U07.1.-Almacenamiento/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    MM U07.1. Almacenamiento
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u07/slides/U07-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_12" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/u08/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 08 - Microprocesadores
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_12" id="__nav_2_12_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_12_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_12">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 08 - Microprocesadores
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u08/teoria/MM-U08.1.-Microprocesadores/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    MM U08.1. Microprocesadores
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u08/slides/U08-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_13" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/u09/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 09 - Tarjetas gráficas
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_13" id="__nav_2_13_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_13_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_13">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 09 - Tarjetas gráficas
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u09/teoria/MM-U09.1.-Tarjetas-graficas/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    MM U09.1. Tarjetas gráficas
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u09/slides/U09-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_14" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/u10/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 10 - Mantenimiento de Equipos Informaticos
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_14" id="__nav_2_14_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_14_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_14">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 10 - Mantenimiento de Equipos Informaticos
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u10/teoria/MM-U10.1.-Mantenimiento-de-equipos-informaticos/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    MM U10.1. Mantenimiento de equipos informaticos
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u10/slides/U10-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_15" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/u11/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 11 - Utilidades para el mantenimiento
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_15" id="__nav_2_15_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_15_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_15">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 11 - Utilidades para el mantenimiento
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u11/teoria/MM-U11.1.-Utilidades-para-el-mantenimiento/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    MM U11.1. Utilidades para el mantenimiento
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u11/slides/U11-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_16" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/u12/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 12 - Impresoras
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_16" id="__nav_2_16_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_16_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_16">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 12 - Impresoras
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u12/teoria/MM-U12.1.-Impresoras/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    MM U12.1. Impresoras
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u12/slides/U12-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_17" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/u13/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 13 - Pantallas-Monitores
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_17" id="__nav_2_17_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_17_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_17">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 13 - Pantallas-Monitores
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u13/teoria/MM-U13.1.-Pantallas-Monitores/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16H3V4h18m0-2H3c-1.11 0-2 .89-2 2v12a2 2 0 0 0 2 2h7v2H8v2h8v-2h-2v-2h7a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    MM U13.1. Pantallas y monitores
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u13/slides/U13-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_18" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/u14/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 14 - Perifericos de entrada, audio e identificacion
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_18" id="__nav_2_18_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_18_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_18">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 14 - Perifericos de entrada, audio e identificacion
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u14/teoria/MM-U14.1.-Perifericos-de-entrada-audio-e-identificacion/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 10h-2V8h2m0 5h-2v-2h2m-3-1h-2V8h2m0 5h-2v-2h2m0 6H8v-2h8m-9-5H5V8h2m0 5H5v-2h2m1 0h2v2H8m0-5h2v2H8m3 1h2v2h-2m0-5h2v2h-2m9-5H4c-1.11 0-2 .89-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    MM U14.1. Perifericos de entrada, audio e identificacion
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u14/slides/U14-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_19" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/u15/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 15 - Limpieza y mantenimiento fisico del PC
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_19" id="__nav_2_19_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_19_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_19">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 15 - Limpieza y mantenimiento fisico del PC
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/u15/teoria/MM-U15.1.-Limpieza-y-mantenimiento-fisico-del-PC/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    MM U15.1. Limpieza y mantenimiento fisico del PC
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_20" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/A1/">
+<span class="md-ellipsis">
+    
+  
+    Anexo 1 - Arquitecturas de procesadores
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_20" id="__nav_2_20_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_20_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_20">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Anexo 1 - Arquitecturas de procesadores
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/A1/teoria/A1-1-Arquitecturas-de-procesadores/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    A1.1 Arquitecturas de procesadores
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/A1/slides/A1-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_21" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/A2/">
+<span class="md-ellipsis">
+    
+  
+    Anexo 2 - Procesos e hilos
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_21" id="__nav_2_21_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_21_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_21">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Anexo 2 - Procesos e hilos
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/A2/teoria/A2-1-Procesos-e-hilos/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    A2.1 Procesos e hilos
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/A2/slides/A2-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_22" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/A3/">
+<span class="md-ellipsis">
+    
+  
+    Anexo 3 - Prevencion de riesgos laborales
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_22" id="__nav_2_22_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_22_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_22">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Anexo 3 - Prevencion de riesgos laborales
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/A3/teoria/A3-1-Prevencion-de-riesgos-laborales/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    A3.1 Prevencion de riesgos laborales
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/A3/slides/A3-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_23" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/A4/">
+<span class="md-ellipsis">
+    
+  
+    Anexo 4 - Guia para elegir procesador
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_23" id="__nav_2_23_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_23_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_23">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Anexo 4 - Guia para elegir procesador
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/A4/teoria/A4-1-Guia-para-elegir-procesador/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    A4.1 Guia para elegir procesador
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/A4/slides/A4-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_24" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/A5/">
+<span class="md-ellipsis">
+    
+  
+    Anexo 5 - Nomenclatura de procesadores
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_24" id="__nav_2_24_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_24_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_24">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Anexo 5 - Nomenclatura de procesadores
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/A5/teoria/A5-1-Nomenclatura-de-procesadores/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    A5.1 Nomenclatura de procesadores
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/A5/slides/A5-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_25" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/A6/">
+<span class="md-ellipsis">
+    
+  
+    Anexo 6 - BIOS, UEFI y proceso de encendido
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_25" id="__nav_2_25_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_25_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_25">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Anexo 6 - BIOS, UEFI y proceso de encendido
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/A6/teoria/A6-1-BIOS-UEFI-y-proceso-de-encendido/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    A6.1 BIOS, UEFI y proceso de encendido
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/A6/slides/A6-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_26" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../../section1/A7/">
+<span class="md-ellipsis">
+    
+  
+    Anexo 7 - Intel vs AMD
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_2_26" id="__nav_2_26_label" tabindex="0">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_2_26_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_26">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Anexo 7 - Intel vs AMD
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/A7/teoria/A7-1-Intel-vs-AMD/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    A7.1 Intel vs AMD
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../section1/A7/slides/A7-slides.html">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_3" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../">
+<span class="md-ellipsis">
+    
+  
+    Sistemas Informaticos
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="true" aria-labelledby="__nav_3_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Sistemas Informaticos
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../slides/">
+<span class="md-ellipsis">
+    
+  
+    Slides (Modulo)
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_3_3" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../u01/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 01 - Introducción a los sistemas microinformáticos
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_3_3_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 01 - Introducción a los sistemas microinformáticos
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../u01/teoria/SI-U01.1.-Introduccion-a-los-sistemas-informaticos/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U01.1. Introducción a los sistemas informáticos
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../u01/teoria/SI-U01.2.-Componentes-internos-del-PC/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U01.2. Componentes internos del PC
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../slides/no-disponible/">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_3_4" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../u02/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 02 - Placa base, tarjetas gráficas y buses
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_3_4_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_4">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 02 - Placa base, tarjetas gráficas y buses
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../u02/teoria/SI-U02.1.-Chipset/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U02.1. Chipset
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../u02/teoria/SI-U02.2.-Buses-de-entrada-salida-E-S/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U02.2. Buses de entrada/salida (E/S)
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../u02/teoria/SI-U02.3.-Tarjetas-graficas/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U02.3. Tarjetas gráficas
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../u02/teoria/SI-U02.4.-CMOS-y-UEFI/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U02.4. CMOS y UEFI
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../slides/no-disponible/">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_3_5" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../u03/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 03 - CPU: microprocesadores
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_3_5_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_5">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 03 - CPU: microprocesadores
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../u03/teoria/SI-U03.1.-Microprocesadores/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U03.1. Microprocesadores
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../u03/teoria/SI-U03.2.-Arquitecturas-de-procesadores/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U03.2. Arquitecturas de procesadores
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../slides/no-disponible/">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_3_6" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../u04/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 04 - Memoria principal
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_3_6_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_6">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 04 - Memoria principal
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../u04/teoria/SI-U04.1.-Memoria-RAM/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U04.1. Memoria RAM
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../slides/no-disponible/">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_3_7" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../u05/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 05 - Dispositivos periféricos y memorias secundarias
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_3_7_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_7">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 05 - Dispositivos periféricos y memorias secundarias
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../u05/teoria/SI-U05.1.-Almacenamiento/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U05.1. Almacenamiento
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../u05/teoria/SI-U05.2.-Perifericos-de-entrada-audio-e-identificacion/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 10h-2V8h2m0 5h-2v-2h2m-3-1h-2V8h2m0 5h-2v-2h2m0 6H8v-2h8m-9-5H5V8h2m0 5H5v-2h2m1 0h2v2H8m0-5h2v2H8m3 1h2v2h-2m0-5h2v2h-2m9-5H4c-1.11 0-2 .89-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U05.2. Periféricos de entrada, audio e identificación
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../u05/teoria/SI-U05.3.-Pantallas-y-monitores/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 16H3V4h18m0-2H3c-1.11 0-2 .89-2 2v12a2 2 0 0 0 2 2h7v2H8v2h8v-2h-2v-2h7a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U05.3. Pantallas y monitores
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../u05/teoria/SI-U05.4.-Impresoras/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U05.4. Impresoras
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../slides/no-disponible/">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_3_8" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../u06/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 06 - Prevención, montaje y mantenimiento hardware
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_3_8" id="__nav_3_8_label" tabindex="">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_3_8_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_8">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 06 - Prevención, montaje y mantenimiento hardware
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../u06/teoria/SI-U06.1.-Prevencion-de-riesgos-laborales/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U06.1. Prevención de riesgos laborales
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../u06/teoria/SI-U06.2.-Mantenimiento-de-equipos-informaticos/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U06.2. Mantenimiento de equipos informáticos
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../u06/teoria/SI-U06.3.-Utilidades-para-el-mantenimiento/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U06.3. Utilidades para el mantenimiento
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../u06/teoria/SI-U06.4.-Limpieza-y-mantenimiento-fisico-del-PC/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U06.4. Limpieza y mantenimiento físico del PC
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../slides/no-disponible/">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_3_9" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../u07/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 07 - Sistemas operativos: introducción
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_3_9" id="__nav_3_9_label" tabindex="">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_3_9_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_9">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 07 - Sistemas operativos: introducción
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../u07/teoria/SI-U07.1.-Sistemas-operativos/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U07.1. Sistemas operativos
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../slides/no-disponible/">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_3_10" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../">
+<span class="md-ellipsis">
+    
+  
+    Unidad 08 - Máquinas virtuales
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_3_10" id="__nav_3_10_label" tabindex="">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="true" aria-labelledby="__nav_3_10_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_10">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 08 - Máquinas virtuales
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U08.1. Máquinas virtuales
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="./">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U08.1. Máquinas virtuales
+  
+
+    
+  </span>
+</a>
+<nav aria-label="Contenidos" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Contenidos
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#81-maquinas-virtuales">
+<span class="md-ellipsis">
+      
+        8.1. Máquinas virtuales
+      
+    </span>
+</a>
+<nav aria-label="8.1. Máquinas virtuales" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#1-introduccion-a-la-virtualizacion">
+<span class="md-ellipsis">
+      
+        1. Introducción a la virtualización
+      
+    </span>
+</a>
+<nav aria-label="1. Introducción a la virtualización" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#11-que-es-virtualizar-y-para-que-sirve">
+<span class="md-ellipsis">
+      
+        1.1. Qué es virtualizar y para qué sirve
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#12-ventajas-e-inconvenientes">
+<span class="md-ellipsis">
+      
+        1.2. Ventajas e inconvenientes
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#13-conceptos-anfitrion-host-invitado-guest-e-hipervisor">
+<span class="md-ellipsis">
+      
+        1.3. Conceptos: anfitrión (host), invitado (guest) e hipervisor
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#2-tipos-de-virtualizacion">
+<span class="md-ellipsis">
+      
+        2. Tipos de virtualización
+      
+    </span>
+</a>
+<nav aria-label="2. Tipos de virtualización" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#21-hipervisores-tipo-1-bare-metal-vmware-esxi-proxmox-hyper-v">
+<span class="md-ellipsis">
+      
+        2.1. Hipervisores tipo 1 (bare metal): VMware ESXi, Proxmox, Hyper-V
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#22-hipervisores-tipo-2-alojados-virtualbox-vmware-workstation">
+<span class="md-ellipsis">
+      
+        2.2. Hipervisores tipo 2 (alojados): VirtualBox, VMware Workstation
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#23-virtualizacion-completa-paravirtualizacion-y-contenedores-comparativa">
+<span class="md-ellipsis">
+      
+        2.3. Virtualización completa, paravirtualización y contenedores (comparativa)
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#3-requisitos-de-hardware">
+<span class="md-ellipsis">
+      
+        3. Requisitos de hardware
+      
+    </span>
+</a>
+<nav aria-label="3. Requisitos de hardware" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#31-soporte-de-virtualizacion-en-la-cpu-intel-vt-x-amd-v-y-activarlo-en-la-uefi">
+<span class="md-ellipsis">
+      
+        3.1. Soporte de virtualización en la CPU (Intel VT-x, AMD-V) y activarlo en la UEFI
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#32-reparto-de-ram-cpu-y-disco-entre-anfitrion-e-invitados">
+<span class="md-ellipsis">
+      
+        3.2. Reparto de RAM, CPU y disco entre anfitrión e invitados
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#4-instalacion-de-virtualbox">
+<span class="md-ellipsis">
+      
+        4. Instalación de VirtualBox
+      
+    </span>
+</a>
+<nav aria-label="4. Instalación de VirtualBox" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#41-descarga-e-instalacion">
+<span class="md-ellipsis">
+      
+        4.1. Descarga e instalación
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#42-extension-pack-y-guest-additions">
+<span class="md-ellipsis">
+      
+        4.2. Extension Pack y Guest Additions
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#5-creacion-de-una-maquina-virtual">
+<span class="md-ellipsis">
+      
+        5. Creación de una máquina virtual
+      
+    </span>
+</a>
+<nav aria-label="5. Creación de una máquina virtual" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#51-configurar-memoria-procesadores-y-disco-virtual">
+<span class="md-ellipsis">
+      
+        5.1. Configurar memoria, procesadores y disco virtual
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#52-formatos-de-disco-vdi-vmdk-vhd-reserva-dinamica-o-fija">
+<span class="md-ellipsis">
+      
+        5.2. Formatos de disco (VDI, VMDK, VHD), reserva dinámica o fija
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#53-instalar-un-sistema-operativo-desde-una-iso">
+<span class="md-ellipsis">
+      
+        5.3. Instalar un sistema operativo desde una ISO
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#6-configuracion-de-red">
+<span class="md-ellipsis">
+      
+        6. Configuración de red
+      
+    </span>
+</a>
+<nav aria-label="6. Configuración de red" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#61-nat-red-nat-adaptador-puente-red-interna-y-solo-anfitrion">
+<span class="md-ellipsis">
+      
+        6.1. NAT, red NAT, adaptador puente, red interna y solo anfitrión
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#62-redireccion-de-puertos">
+<span class="md-ellipsis">
+      
+        6.2. Redirección de puertos
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#63-comunicar-varias-maquinas-virtuales-entre-si">
+<span class="md-ellipsis">
+      
+        6.3. Comunicar varias máquinas virtuales entre sí
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#7-gestion-de-maquinas-virtuales">
+<span class="md-ellipsis">
+      
+        7. Gestión de máquinas virtuales
+      
+    </span>
+</a>
+<nav aria-label="7. Gestión de máquinas virtuales" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#71-instantaneas-snapshots">
+<span class="md-ellipsis">
+      
+        7.1. Instantáneas (snapshots)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#72-clonacion">
+<span class="md-ellipsis">
+      
+        7.2. Clonación
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#73-exportar-e-importar-ovaovf">
+<span class="md-ellipsis">
+      
+        7.3. Exportar e importar (OVA/OVF)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#74-carpetas-compartidas-y-portapapeles">
+<span class="md-ellipsis">
+      
+        7.4. Carpetas compartidas y portapapeles
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#8-virtualizacion-en-el-desarrollo-web">
+<span class="md-ellipsis">
+      
+        8. Virtualización en el desarrollo web
+      
+    </span>
+</a>
+<nav aria-label="8. Virtualización en el desarrollo web" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#81-montar-un-servidor-de-pruebas-lamplemp-en-una-vm">
+<span class="md-ellipsis">
+      
+        8.1. Montar un servidor de pruebas (LAMP/LEMP) en una VM
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#82-acceso-por-ssh-desde-el-anfitrion">
+<span class="md-ellipsis">
+      
+        8.2. Acceso por SSH desde el anfitrión
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#83-introduccion-a-vagrant-opcional">
+<span class="md-ellipsis">
+      
+        8.3. Introducción a Vagrant (opcional)
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#9-practicas">
+<span class="md-ellipsis">
+      
+        9. Prácticas
+      
+    </span>
+</a>
+<nav aria-label="9. Prácticas" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#91-instalar-ubuntu-server-y-windows-en-virtualbox">
+<span class="md-ellipsis">
+      
+        9.1. Instalar Ubuntu Server y Windows en VirtualBox
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#92-red-entre-dos-maquinas-virtuales">
+<span class="md-ellipsis">
+      
+        9.2. Red entre dos máquinas virtuales
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#93-snapshots-y-recuperacion-ante-un-fallo">
+<span class="md-ellipsis">
+      
+        9.3. Snapshots y recuperación ante un fallo
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#10-resumen-final">
+<span class="md-ellipsis">
+      
+        10. Resumen final
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#11-referencias">
+<span class="md-ellipsis">
+      
+        11. Referencias
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../slides/no-disponible/">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_3_11" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../u09/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 09 - Sistema operativo Windows
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_3_11" id="__nav_3_11_label" tabindex="">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_3_11_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_11">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 09 - Sistema operativo Windows
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../u09/teoria/SI-U09.1.-Sistema-operativo-Windows/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U09.1. Sistema operativo Windows
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../slides/no-disponible/">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_3_12" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../u10/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 10 - Sistema operativo Linux
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_3_12" id="__nav_3_12_label" tabindex="">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_3_12_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_12">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 10 - Sistema operativo Linux
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../u10/teoria/SI-U10.1.-Terminal/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U10.1. Terminal
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../slides/no-disponible/">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_3_13" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../u11/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 11 - Administración de Ubuntu: usuarios, grupos y permisos
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_3_13" id="__nav_3_13_label" tabindex="">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_3_13_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_13">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 11 - Administración de Ubuntu: usuarios, grupos y permisos
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../slides/no-disponible/">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_3_14" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../u12/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 12 - Redes de ordenadores
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_3_14" id="__nav_3_14_label" tabindex="">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_3_14_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_14">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 12 - Redes de ordenadores
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../u12/teoria/SI-U12.1.-Redes/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    SI U12.1. Redes
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../slides/no-disponible/">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_3_15" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../u13/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 13 - Configuración de sistemas operativos en red
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_3_15" id="__nav_3_15_label" tabindex="">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_3_15_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_15">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 13 - Configuración de sistemas operativos en red
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../slides/no-disponible/">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_3_16" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../u14/">
+<span class="md-ellipsis">
+    
+  
+    Unidad 14 - Sistemas operativos servidores
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_3_16" id="__nav_3_16_label" tabindex="">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_3_16_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_16">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 14 - Sistemas operativos servidores
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../slides/no-disponible/">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_3_17" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../A1/">
+<span class="md-ellipsis">
+    
+  
+    Anexo 1 - Docker
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_3_17" id="__nav_3_17_label" tabindex="">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_3_17_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_17">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Anexo 1 - Docker
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../A1/teoria/A1-1-Docker/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    A1.1 Docker
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../A1/teoria/A1-2-Docker-Compose/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    A1.2 Docker Compose
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../slides/no-disponible/">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_3_18" type="checkbox"/>
+<div class="md-nav__link md-nav__container">
+<a class="md-nav__link" href="../../../A2/">
+<span class="md-ellipsis">
+    
+  
+    Anexo 2 - Cloud computing
+  
+
+    
+  </span>
+</a>
+<label class="md-nav__link" for="__nav_3_18" id="__nav_3_18_label" tabindex="">
+<span class="md-nav__icon md-icon"></span>
+</label>
+</div>
+<nav aria-expanded="false" aria-labelledby="__nav_3_18_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_3_18">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Anexo 2 - Cloud computing
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../A2/teoria/A2-1-Cloud-computing/">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"></path></svg>
+<span class="md-ellipsis">
+    
+  
+    A2.1 Cloud computing
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../slides/no-disponible/">
+<span class="md-ellipsis">
+    
+  
+    Presentacion
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../blog/">
+<span class="md-ellipsis">
+    
+  
+    Blog
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../tags/">
+<span class="md-ellipsis">
+    
+  
+    Tags
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../../../about/">
+<span class="md-ellipsis">
+    
+  
+    Acerca de
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Contenidos" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Contenidos
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#81-maquinas-virtuales">
+<span class="md-ellipsis">
+      
+        8.1. Máquinas virtuales
+      
+    </span>
+</a>
+<nav aria-label="8.1. Máquinas virtuales" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#1-introduccion-a-la-virtualizacion">
+<span class="md-ellipsis">
+      
+        1. Introducción a la virtualización
+      
+    </span>
+</a>
+<nav aria-label="1. Introducción a la virtualización" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#11-que-es-virtualizar-y-para-que-sirve">
+<span class="md-ellipsis">
+      
+        1.1. Qué es virtualizar y para qué sirve
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#12-ventajas-e-inconvenientes">
+<span class="md-ellipsis">
+      
+        1.2. Ventajas e inconvenientes
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#13-conceptos-anfitrion-host-invitado-guest-e-hipervisor">
+<span class="md-ellipsis">
+      
+        1.3. Conceptos: anfitrión (host), invitado (guest) e hipervisor
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#2-tipos-de-virtualizacion">
+<span class="md-ellipsis">
+      
+        2. Tipos de virtualización
+      
+    </span>
+</a>
+<nav aria-label="2. Tipos de virtualización" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#21-hipervisores-tipo-1-bare-metal-vmware-esxi-proxmox-hyper-v">
+<span class="md-ellipsis">
+      
+        2.1. Hipervisores tipo 1 (bare metal): VMware ESXi, Proxmox, Hyper-V
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#22-hipervisores-tipo-2-alojados-virtualbox-vmware-workstation">
+<span class="md-ellipsis">
+      
+        2.2. Hipervisores tipo 2 (alojados): VirtualBox, VMware Workstation
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#23-virtualizacion-completa-paravirtualizacion-y-contenedores-comparativa">
+<span class="md-ellipsis">
+      
+        2.3. Virtualización completa, paravirtualización y contenedores (comparativa)
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#3-requisitos-de-hardware">
+<span class="md-ellipsis">
+      
+        3. Requisitos de hardware
+      
+    </span>
+</a>
+<nav aria-label="3. Requisitos de hardware" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#31-soporte-de-virtualizacion-en-la-cpu-intel-vt-x-amd-v-y-activarlo-en-la-uefi">
+<span class="md-ellipsis">
+      
+        3.1. Soporte de virtualización en la CPU (Intel VT-x, AMD-V) y activarlo en la UEFI
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#32-reparto-de-ram-cpu-y-disco-entre-anfitrion-e-invitados">
+<span class="md-ellipsis">
+      
+        3.2. Reparto de RAM, CPU y disco entre anfitrión e invitados
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#4-instalacion-de-virtualbox">
+<span class="md-ellipsis">
+      
+        4. Instalación de VirtualBox
+      
+    </span>
+</a>
+<nav aria-label="4. Instalación de VirtualBox" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#41-descarga-e-instalacion">
+<span class="md-ellipsis">
+      
+        4.1. Descarga e instalación
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#42-extension-pack-y-guest-additions">
+<span class="md-ellipsis">
+      
+        4.2. Extension Pack y Guest Additions
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#5-creacion-de-una-maquina-virtual">
+<span class="md-ellipsis">
+      
+        5. Creación de una máquina virtual
+      
+    </span>
+</a>
+<nav aria-label="5. Creación de una máquina virtual" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#51-configurar-memoria-procesadores-y-disco-virtual">
+<span class="md-ellipsis">
+      
+        5.1. Configurar memoria, procesadores y disco virtual
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#52-formatos-de-disco-vdi-vmdk-vhd-reserva-dinamica-o-fija">
+<span class="md-ellipsis">
+      
+        5.2. Formatos de disco (VDI, VMDK, VHD), reserva dinámica o fija
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#53-instalar-un-sistema-operativo-desde-una-iso">
+<span class="md-ellipsis">
+      
+        5.3. Instalar un sistema operativo desde una ISO
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#6-configuracion-de-red">
+<span class="md-ellipsis">
+      
+        6. Configuración de red
+      
+    </span>
+</a>
+<nav aria-label="6. Configuración de red" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#61-nat-red-nat-adaptador-puente-red-interna-y-solo-anfitrion">
+<span class="md-ellipsis">
+      
+        6.1. NAT, red NAT, adaptador puente, red interna y solo anfitrión
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#62-redireccion-de-puertos">
+<span class="md-ellipsis">
+      
+        6.2. Redirección de puertos
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#63-comunicar-varias-maquinas-virtuales-entre-si">
+<span class="md-ellipsis">
+      
+        6.3. Comunicar varias máquinas virtuales entre sí
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#7-gestion-de-maquinas-virtuales">
+<span class="md-ellipsis">
+      
+        7. Gestión de máquinas virtuales
+      
+    </span>
+</a>
+<nav aria-label="7. Gestión de máquinas virtuales" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#71-instantaneas-snapshots">
+<span class="md-ellipsis">
+      
+        7.1. Instantáneas (snapshots)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#72-clonacion">
+<span class="md-ellipsis">
+      
+        7.2. Clonación
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#73-exportar-e-importar-ovaovf">
+<span class="md-ellipsis">
+      
+        7.3. Exportar e importar (OVA/OVF)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#74-carpetas-compartidas-y-portapapeles">
+<span class="md-ellipsis">
+      
+        7.4. Carpetas compartidas y portapapeles
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#8-virtualizacion-en-el-desarrollo-web">
+<span class="md-ellipsis">
+      
+        8. Virtualización en el desarrollo web
+      
+    </span>
+</a>
+<nav aria-label="8. Virtualización en el desarrollo web" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#81-montar-un-servidor-de-pruebas-lamplemp-en-una-vm">
+<span class="md-ellipsis">
+      
+        8.1. Montar un servidor de pruebas (LAMP/LEMP) en una VM
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#82-acceso-por-ssh-desde-el-anfitrion">
+<span class="md-ellipsis">
+      
+        8.2. Acceso por SSH desde el anfitrión
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#83-introduccion-a-vagrant-opcional">
+<span class="md-ellipsis">
+      
+        8.3. Introducción a Vagrant (opcional)
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#9-practicas">
+<span class="md-ellipsis">
+      
+        9. Prácticas
+      
+    </span>
+</a>
+<nav aria-label="9. Prácticas" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#91-instalar-ubuntu-server-y-windows-en-virtualbox">
+<span class="md-ellipsis">
+      
+        9.1. Instalar Ubuntu Server y Windows en VirtualBox
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#92-red-entre-dos-maquinas-virtuales">
+<span class="md-ellipsis">
+      
+        9.2. Red entre dos máquinas virtuales
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#93-snapshots-y-recuperacion-ante-un-fallo">
+<span class="md-ellipsis">
+      
+        9.3. Snapshots y recuperación ante un fallo
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#10-resumen-final">
+<span class="md-ellipsis">
+      
+        10. Resumen final
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#11-referencias">
+<span class="md-ellipsis">
+      
+        11. Referencias
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset">
+<nav class="md-tags">
+<a class="md-tag md-tag-icon" href="../../../../tags/#tag:hipervisor">hipervisor</a>
+<a class="md-tag md-tag-icon" href="../../../../tags/#tag:maquinas-virtuales">maquinas virtuales</a>
+<a class="md-tag md-tag-icon" href="../../../../tags/#tag:vagrant">vagrant</a>
+<a class="md-tag md-tag-icon" href="../../../../tags/#tag:virtualbox">virtualbox</a>
+<a class="md-tag md-tag-icon" href="../../../../tags/#tag:virtualizacion">virtualizacion</a>
+</nav>
+<h1>SI U08.1. Máquinas virtuales</h1>
+<h2 id="81-maquinas-virtuales">8.1. Máquinas virtuales<a class="headerlink" href="#81-maquinas-virtuales" title="Permanent link">¶</a></h2>
+<p>Como desarrollador web necesitarás probar tu aplicación en un servidor Linux aunque trabajes en Windows o macOS, comprobar cómo se ve una web en otro sistema operativo o montar una base de datos sin ensuciar tu equipo. Las <strong>máquinas virtuales</strong> permiten hacer todo esto en un único ordenador: cada una se comporta como un equipo independiente, con su propio sistema operativo, su disco y su tarjeta de red. En esta unidad aprenderás cómo funciona la virtualización y a usar VirtualBox para crear tu propio laboratorio de pruebas.</p>
+<p><strong>Objetivos de aprendizaje</strong></p>
+<ul>
+<li>Explicar qué es la virtualización, para qué sirve y cuáles son sus ventajas e inconvenientes.</li>
+<li>Diferenciar los hipervisores de tipo 1 y de tipo 2, y la virtualización completa, la paravirtualización y los contenedores.</li>
+<li>Comprobar y activar el soporte de virtualización del procesador y repartir los recursos del equipo.</li>
+<li>Instalar VirtualBox, crear máquinas virtuales y configurar sus distintos modos de red.</li>
+<li>Gestionar máquinas virtuales con instantáneas, clones, exportaciones y carpetas compartidas.</li>
+<li>Montar un servidor de pruebas para desarrollo web y acceder a él por SSH.</li>
+</ul>
+<hr/>
+<h3 id="1-introduccion-a-la-virtualizacion">1. Introducción a la virtualización<a class="headerlink" href="#1-introduccion-a-la-virtualizacion" title="Permanent link">¶</a></h3>
+<h4 id="11-que-es-virtualizar-y-para-que-sirve">1.1. Qué es virtualizar y para qué sirve<a class="headerlink" href="#11-que-es-virtualizar-y-para-que-sirve" title="Permanent link">¶</a></h4>
+<blockquote>
+<p><strong>Virtualizar</strong> consiste en crear, mediante software, una versión simulada de un recurso físico (un ordenador completo, un disco, una red…). Una <strong>máquina virtual (VM)</strong> es un ordenador simulado que ejecuta su propio sistema operativo y sus aplicaciones como si fuera un equipo real.</p>
+</blockquote>
+<p>La máquina virtual «cree» que tiene un procesador, una memoria RAM, un disco y una tarjeta de red propios, pero en realidad todos esos recursos son una porción de los del equipo físico. El programa que hace posible este reparto se llama <strong>hipervisor</strong>.</p>
+<pre class="mermaid"><code>flowchart TD
+    subgraph Equipo físico
+        H[Hardware real&lt;br/&gt;CPU, RAM, disco, red]
+        HV[Hipervisor]
+        H --&gt; HV
+        HV --&gt; VM1[VM 1&lt;br/&gt;Ubuntu Server&lt;br/&gt;Apache + PHP]
+        HV --&gt; VM2[VM 2&lt;br/&gt;Windows 11&lt;br/&gt;pruebas de navegador]
+        HV --&gt; VM3[VM 3&lt;br/&gt;Debian&lt;br/&gt;base de datos]
+    end</code></pre>
+<p>La virtualización se usa en muchos ámbitos:</p>
+<ul>
+<li><strong>Desarrollo y pruebas:</strong> probar una aplicación en distintos sistemas operativos o versiones sin necesidad de varios ordenadores.</li>
+<li><strong>Formación:</strong> practicar la instalación y la administración de sistemas sin miedo a estropear el equipo.</li>
+<li><strong>Servidores y centros de datos:</strong> ejecutar muchos servidores en pocas máquinas físicas. La mayoría de los servidores en la nube (AWS, Azure, Google Cloud) son, en realidad, máquinas virtuales.</li>
+<li><strong>Compatibilidad:</strong> ejecutar programas antiguos que solo funcionan en sistemas operativos que ya no se instalan en equipos nuevos.</li>
+<li><strong>Seguridad:</strong> analizar software sospechoso en un entorno aislado.</li>
+</ul>
+<h4 id="12-ventajas-e-inconvenientes">1.2. Ventajas e inconvenientes<a class="headerlink" href="#12-ventajas-e-inconvenientes" title="Permanent link">¶</a></h4>
+<table>
+<thead>
+<tr>
+<th>Ventajas</th>
+<th>Inconvenientes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Aprovechamiento del hardware:</strong> varios sistemas comparten un mismo equipo y se reduce el número de máquinas físicas</td>
+<td><strong>Pérdida de rendimiento:</strong> la VM es algo más lenta que un equipo físico equivalente, sobre todo en gráficos y en disco</td>
+</tr>
+<tr>
+<td><strong>Aislamiento:</strong> un fallo o un virus en una VM no afecta al anfitrión ni al resto de VM</td>
+<td><strong>Consumo de recursos:</strong> cada VM necesita su propia RAM y su propio disco, y el anfitrión debe tener de sobra</td>
+</tr>
+<tr>
+<td><strong>Recuperación rápida:</strong> las instantáneas permiten volver atrás en segundos</td>
+<td><strong>Punto único de fallo:</strong> si el equipo físico se avería, caen todas las VM que aloja</td>
+</tr>
+<tr>
+<td><strong>Portabilidad:</strong> una VM es un conjunto de ficheros que se puede copiar, exportar y llevar a otro equipo</td>
+<td><strong>Licencias:</strong> cada sistema operativo invitado necesita su propia licencia si es de pago</td>
+</tr>
+<tr>
+<td><strong>Ahorro:</strong> menos equipos implica menos coste, menos consumo eléctrico y menos espacio</td>
+<td><strong>Hardware especial:</strong> algunos dispositivos (tarjetas gráficas, dongles USB) son difíciles de usar desde una VM</td>
+</tr>
+<tr>
+<td><strong>Entornos reproducibles:</strong> todo el equipo de desarrollo puede trabajar con la misma VM</td>
+<td><strong>Complejidad:</strong> hay que aprender a configurar redes virtuales, discos y recursos</td>
+</tr>
+</tbody>
+</table>
+<h4 id="13-conceptos-anfitrion-host-invitado-guest-e-hipervisor">1.3. Conceptos: anfitrión (host), invitado (guest) e hipervisor<a class="headerlink" href="#13-conceptos-anfitrion-host-invitado-guest-e-hipervisor" title="Permanent link">¶</a></h4>
+<p>Para hablar de virtualización se usan siempre tres términos:</p>
+<ul>
+<li><strong>Anfitrión (host):</strong> es el equipo físico y su sistema operativo, sobre el que se ejecutan las máquinas virtuales. Por ejemplo, tu portátil con Windows 11.</li>
+<li><strong>Invitado (guest):</strong> es el sistema operativo que se ejecuta dentro de la máquina virtual. Por ejemplo, un Ubuntu Server instalado en VirtualBox.</li>
+<li><strong>Hipervisor o monitor de máquinas virtuales (VMM):</strong> es el software que crea y ejecuta las máquinas virtuales, reparte los recursos del anfitrión entre ellas y las mantiene aisladas.</li>
+</ul>
+<blockquote>
+<p>El <strong>hipervisor</strong> es la capa que se sitúa entre el hardware y las máquinas virtuales. Cada vez que un invitado intenta usar el hardware, el hipervisor intercepta esa operación y la traduce a un acceso controlado sobre el hardware real.</p>
+</blockquote>
+<div class="admonition tip">
+<p class="admonition-title">Una forma sencilla de recordarlo</p>
+<p>El anfitrión es la casa, el hipervisor es quien organiza las habitaciones y los invitados son quienes ocupan cada una. Cada invitado tiene su habitación cerrada con llave, pero todos comparten la misma casa.</p>
+</div>
+<hr/>
+<h3 id="2-tipos-de-virtualizacion">2. Tipos de virtualización<a class="headerlink" href="#2-tipos-de-virtualizacion" title="Permanent link">¶</a></h3>
+<p>La clasificación más habitual de los hipervisores depende de <strong>dónde se instalan</strong>: directamente sobre el hardware o encima de un sistema operativo.</p>
+<pre class="mermaid"><code>flowchart LR
+    subgraph T1[Tipo 1: bare metal]
+        direction TB
+        A1[VM] --- A2[VM] --- A3[VM]
+        A4[Hipervisor]
+        A5[Hardware]
+        A1 &amp; A2 &amp; A3 --&gt; A4 --&gt; A5
+    end
+    subgraph T2[Tipo 2: alojado]
+        direction TB
+        B1[VM] --- B2[VM]
+        B3[Hipervisor]
+        B4[Sistema operativo anfitrión]
+        B5[Hardware]
+        B1 &amp; B2 --&gt; B3 --&gt; B4 --&gt; B5
+    end</code></pre>
+<h4 id="21-hipervisores-tipo-1-bare-metal-vmware-esxi-proxmox-hyper-v">2.1. Hipervisores tipo 1 (bare metal): VMware ESXi, Proxmox, Hyper-V<a class="headerlink" href="#21-hipervisores-tipo-1-bare-metal-vmware-esxi-proxmox-hyper-v" title="Permanent link">¶</a></h4>
+<p>Un hipervisor de <strong>tipo 1</strong>, también llamado <strong>nativo</strong> o <strong>bare metal</strong> («metal desnudo»), se instala directamente sobre el hardware, sin un sistema operativo de propósito general por debajo. Él mismo hace de sistema operativo mínimo dedicado solo a ejecutar VM.</p>
+<ul>
+<li><strong>Ventajas:</strong> mayor rendimiento, más estabilidad y más seguridad, porque hay menos capas entre las VM y el hardware.</li>
+<li><strong>Inconvenientes:</strong> el equipo queda dedicado a virtualizar y normalmente se administra de forma remota, desde un navegador o desde otro equipo.</li>
+<li><strong>Uso típico:</strong> servidores de empresa, centros de datos y proveedores de nube.</li>
+</ul>
+<p>Ejemplos destacados:</p>
+<table>
+<thead>
+<tr>
+<th>Hipervisor</th>
+<th>Fabricante</th>
+<th>Características</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>VMware ESXi</strong></td>
+<td>Broadcom (antes VMware)</td>
+<td>Muy extendido en empresas; se gestiona desde un cliente web o con vCenter para administrar muchos servidores a la vez</td>
+</tr>
+<tr>
+<td><strong>Proxmox VE</strong></td>
+<td>Proxmox Server Solutions</td>
+<td>Software libre basado en Debian; combina máquinas virtuales (KVM) y contenedores (LXC) y se administra desde una interfaz web</td>
+</tr>
+<tr>
+<td><strong>Microsoft Hyper-V</strong></td>
+<td>Microsoft</td>
+<td>Incluido en Windows Server y en las ediciones Pro, Education y Enterprise de Windows; es de tipo 1 aunque se active desde Windows</td>
+</tr>
+<tr>
+<td><strong>KVM</strong></td>
+<td>Comunidad Linux</td>
+<td>Módulo del propio núcleo Linux que lo convierte en hipervisor; es la base de Proxmox y de muchas nubes</td>
+</tr>
+<tr>
+<td><strong>Xen / XCP-ng</strong></td>
+<td>Comunidad Xen</td>
+<td>Pionero de la paravirtualización; muy usado en nubes públicas</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">¿Por qué Hyper-V es de tipo 1?</p>
+<p>Al activar Hyper-V, el hipervisor se carga primero, directamente sobre el hardware, y el propio Windows que estabas usando pasa a ejecutarse como una partición privilegiada encima de él. Por eso, aunque lo actives desde «Características de Windows», se considera un hipervisor de tipo 1.</p>
+</div>
+<h4 id="22-hipervisores-tipo-2-alojados-virtualbox-vmware-workstation">2.2. Hipervisores tipo 2 (alojados): VirtualBox, VMware Workstation<a class="headerlink" href="#22-hipervisores-tipo-2-alojados-virtualbox-vmware-workstation" title="Permanent link">¶</a></h4>
+<p>Un hipervisor de <strong>tipo 2</strong> o <strong>alojado</strong> (hosted) es una aplicación más que se instala sobre un sistema operativo anfitrión (Windows, Linux o macOS). Las VM se ejecutan como procesos de ese sistema.</p>
+<ul>
+<li><strong>Ventajas:</strong> fácil de instalar y de usar, y el equipo sigue sirviendo para el trabajo diario.</li>
+<li><strong>Inconvenientes:</strong> algo menos de rendimiento, porque el sistema operativo anfitrión también consume recursos y añade una capa más.</li>
+<li><strong>Uso típico:</strong> puestos de desarrollo, aulas y pruebas personales.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Hipervisor</th>
+<th>Licencia</th>
+<th>Anfitriones</th>
+<th>Características</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Oracle VirtualBox</strong></td>
+<td>Gratuito y de código abierto (GPL)</td>
+<td>Windows, Linux, macOS</td>
+<td>El más usado en formación; multiplataforma y con muchas opciones de red</td>
+</tr>
+<tr>
+<td><strong>VMware Workstation Pro</strong></td>
+<td>Gratuito desde 2024</td>
+<td>Windows, Linux</td>
+<td>Muy buen rendimiento y soporte de gráficos 3D</td>
+</tr>
+<tr>
+<td><strong>VMware Fusion</strong></td>
+<td>Gratuito desde 2024</td>
+<td>macOS</td>
+<td>Versión de VMware para Mac</td>
+</tr>
+<tr>
+<td><strong>Parallels Desktop</strong></td>
+<td>De pago</td>
+<td>macOS</td>
+<td>Muy integrado con macOS, especialmente en Mac con Apple Silicon</td>
+</tr>
+<tr>
+<td><strong>UTM / QEMU</strong></td>
+<td>Libre</td>
+<td>macOS, Linux</td>
+<td>Puede virtualizar y también emular otras arquitecturas</td>
+</tr>
+</tbody>
+</table>
+<p>En esta unidad trabajaremos con <strong>VirtualBox</strong> porque es gratuito, multiplataforma y suficiente para montar un laboratorio de desarrollo web.</p>
+<h4 id="23-virtualizacion-completa-paravirtualizacion-y-contenedores-comparativa">2.3. Virtualización completa, paravirtualización y contenedores (comparativa)<a class="headerlink" href="#23-virtualizacion-completa-paravirtualizacion-y-contenedores-comparativa" title="Permanent link">¶</a></h4>
+<p>Además de por el tipo de hipervisor, la virtualización se puede clasificar según <strong>cuánto sabe el invitado</strong> de que está virtualizado y <strong>qué se comparte</strong> con el anfitrión:</p>
+<ul>
+<li><strong>Virtualización completa:</strong> el hipervisor simula un hardware completo y el sistema invitado no necesita modificarse; no sabe que está en una VM. Con la ayuda de las extensiones del procesador (VT-x, AMD-V), su rendimiento es muy bueno. Es lo que hace VirtualBox por defecto.</li>
+<li><strong>Paravirtualización:</strong> el sistema invitado sabe que está virtualizado y, en lugar de usar hardware simulado, se comunica directamente con el hipervisor mediante controladores especiales. Es más eficiente en red y en disco. Hoy se combina con la virtualización completa: por ejemplo, los controladores <strong>VirtIO</strong> de KVM o el adaptador de red <em>virtio-net</em> de VirtualBox son paravirtualizados.</li>
+<li><strong>Contenedores:</strong> no hay hipervisor ni sistema operativo invitado. Todos los contenedores comparten el <strong>núcleo del anfitrión</strong> y cada uno solo incluye la aplicación y sus bibliotecas, aislados mediante funciones del núcleo (en Linux, <em>namespaces</em> y <em>cgroups</em>). Docker es el ejemplo más conocido y se estudia en el <a href="../../../A1/">Anexo 1</a>.</li>
+</ul>
+<pre class="mermaid"><code>flowchart TB
+    subgraph VM[Máquinas virtuales]
+        direction TB
+        V1[App A&lt;br/&gt;Bibliotecas&lt;br/&gt;SO invitado] --- V2[App B&lt;br/&gt;Bibliotecas&lt;br/&gt;SO invitado]
+        VH[Hipervisor]
+        VHW[Hardware]
+        V1 &amp; V2 --&gt; VH --&gt; VHW
+    end
+    subgraph CT[Contenedores]
+        direction TB
+        C1[App A&lt;br/&gt;Bibliotecas] --- C2[App B&lt;br/&gt;Bibliotecas]
+        CE[Motor de contenedores]
+        CK[SO anfitrión y su núcleo]
+        CHW[Hardware]
+        C1 &amp; C2 --&gt; CE --&gt; CK --&gt; CHW
+    end</code></pre>
+<table>
+<thead>
+<tr>
+<th>Característica</th>
+<th>Virtualización completa</th>
+<th>Paravirtualización</th>
+<th>Contenedores</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sistema operativo</strong></td>
+<td>Uno completo por VM, sin modificar</td>
+<td>Uno completo por VM, con controladores adaptados</td>
+<td>Comparten el núcleo del anfitrión</td>
+</tr>
+<tr>
+<td><strong>Aislamiento</strong></td>
+<td>Muy alto</td>
+<td>Muy alto</td>
+<td>Alto, pero menor que en una VM</td>
+</tr>
+<tr>
+<td><strong>Arranque</strong></td>
+<td>Minutos</td>
+<td>Minutos</td>
+<td>Segundos o menos</td>
+</tr>
+<tr>
+<td><strong>Tamaño</strong></td>
+<td>Varios GB</td>
+<td>Varios GB</td>
+<td>Desde pocos MB</td>
+</tr>
+<tr>
+<td><strong>Rendimiento</strong></td>
+<td>Bueno (muy bueno con VT-x/AMD-V)</td>
+<td>Muy bueno en red y disco</td>
+<td>Casi nativo</td>
+</tr>
+<tr>
+<td><strong>Sistemas distintos</strong></td>
+<td>Sí: Windows dentro de Linux, por ejemplo</td>
+<td>Sí</td>
+<td>No: un contenedor Linux necesita un núcleo Linux</td>
+</tr>
+<tr>
+<td><strong>Ejemplos</strong></td>
+<td>VirtualBox, VMware</td>
+<td>Xen, KVM con VirtIO</td>
+<td>Docker, Podman, LXC</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">¿Máquina virtual o contenedor?</p>
+<p>Usa una <strong>máquina virtual</strong> cuando necesites un sistema operativo completo y distinto del anfitrión, o practicar la administración del sistema (instalación, red, usuarios, servicios). Usa un <strong>contenedor</strong> cuando quieras empaquetar y desplegar una aplicación de forma ligera y repetible. En la práctica se combinan: es muy habitual ejecutar Docker dentro de una máquina virtual o de un servidor en la nube.</p>
+</div>
+<hr/>
+<h3 id="3-requisitos-de-hardware">3. Requisitos de hardware<a class="headerlink" href="#3-requisitos-de-hardware" title="Permanent link">¶</a></h3>
+<h4 id="31-soporte-de-virtualizacion-en-la-cpu-intel-vt-x-amd-v-y-activarlo-en-la-uefi">3.1. Soporte de virtualización en la CPU (Intel VT-x, AMD-V) y activarlo en la UEFI<a class="headerlink" href="#31-soporte-de-virtualizacion-en-la-cpu-intel-vt-x-amd-v-y-activarlo-en-la-uefi" title="Permanent link">¶</a></h4>
+<p>Los procesadores actuales incluyen instrucciones específicas que permiten al hipervisor ejecutar el código del invitado directamente en la CPU, de forma segura y rápida:</p>
+<ul>
+<li><strong>Intel VT-x</strong> (Intel Virtualization Technology) en procesadores Intel.</li>
+<li><strong>AMD-V</strong> (AMD Virtualization, también llamada <strong>SVM</strong>) en procesadores AMD.</li>
+<li><strong>Intel EPT</strong> y <strong>AMD RVI/NPT:</strong> aceleran la traducción de direcciones de memoria del invitado.</li>
+<li><strong>Intel VT-d</strong> y <strong>AMD-Vi (IOMMU):</strong> permiten asignar dispositivos físicos directamente a una VM; se usan sobre todo en servidores.</li>
+</ul>
+<p>Sin estas extensiones, la mayoría de hipervisores actuales no pueden ejecutar sistemas de 64 bits. En muchos equipos vienen <strong>desactivadas de fábrica</strong>, así que lo primero es comprobarlo.</p>
+<p><strong>Comprobar si la virtualización está activa</strong></p>
+<p>En <strong>Windows</strong>, abre el Administrador de tareas (<code>Ctrl + Mayús + Esc</code>), ve a <strong>Rendimiento &gt; CPU</strong> y busca la línea <strong>Virtualización: Habilitado</strong>. También puedes usar la terminal:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="n">systeminfo</span> <span class="p">|</span> <span class="n">findstr</span> <span class="p">/</span><span class="n">i</span> <span class="s2">"virtualiz"</span>
+</code></pre></div>
+<p>En <strong>Linux</strong>, el sistema muestra los indicadores <code>vmx</code> (Intel) o <code>svm</code> (AMD) si el procesador lo soporta:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a>lscpu<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>virtualiz
+<a href="#__codelineno-1-2" id="__codelineno-1-2" name="__codelineno-1-2"></a>grep<span class="w"> </span>-Ec<span class="w"> </span><span class="s1">'(vmx|svm)'</span><span class="w"> </span>/proc/cpuinfo
+</code></pre></div>
+<p>Si el segundo comando devuelve <code>0</code>, la virtualización no está disponible o está desactivada en el firmware.</p>
+<p><strong>Activarla en la UEFI</strong></p>
+<ol>
+<li>Reinicia el equipo y entra en la configuración de la UEFI (normalmente pulsando <code>Supr</code>, <code>F2</code>, <code>F10</code> o <code>F12</code> al arrancar; depende del fabricante).</li>
+<li>
+<p>Busca la opción en menús como <strong>Advanced</strong>, <strong>CPU Configuration</strong>, <strong>Chipset</strong> o <strong>Security</strong>. Según el fabricante se llama:</p>
+<ul>
+<li><strong>Intel Virtualization Technology</strong>, <strong>Intel VT-x</strong> o <strong>VMX</strong> en equipos Intel.</li>
+<li><strong>SVM Mode</strong>, <strong>AMD-V</strong> o <strong>AMD Virtualization</strong> en equipos AMD.</li>
+</ul>
+</li>
+<li>
+<p>Cambia su valor a <strong>Enabled</strong> (habilitado).</p>
+</li>
+<li>Guarda los cambios (normalmente con <code>F10</code>) y reinicia.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">VirtualBox y Hyper-V en Windows</p>
+<p>Si en Windows están activos <strong>Hyper-V</strong>, <strong>WSL 2</strong>, la <strong>Plataforma de máquina virtual</strong> o la <strong>seguridad basada en virtualización (VBS)</strong>, el procesador ya está ocupado por el hipervisor de Microsoft. VirtualBox seguirá funcionando, pero a través de Hyper-V y con menos rendimiento: lo verás porque aparece el icono de una <strong>tortuga verde</strong> en la barra de estado de la VM. Si notas mucha lentitud y no necesitas esas funciones, puedes desactivarlas en <strong>Activar o desactivar las características de Windows</strong>.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Equipos Mac con Apple Silicon</p>
+<p>Los Mac con procesador Apple (M1, M2, M3…) usan arquitectura <strong>ARM</strong>. En ellos solo se pueden virtualizar con buen rendimiento sistemas para ARM (por ejemplo, Ubuntu Server para ARM o Windows 11 para ARM). Las ISO de 64 bits para PC (x86-64) no arrancan, o lo hacen de forma muy lenta mediante emulación.</p>
+</div>
+<h4 id="32-reparto-de-ram-cpu-y-disco-entre-anfitrion-e-invitados">3.2. Reparto de RAM, CPU y disco entre anfitrión e invitados<a class="headerlink" href="#32-reparto-de-ram-cpu-y-disco-entre-anfitrion-e-invitados" title="Permanent link">¶</a></h4>
+<p>Los recursos del equipo físico se reparten entre el anfitrión y todas las VM que estén <strong>encendidas a la vez</strong>. Si se asignan demasiados recursos a los invitados, el anfitrión se vuelve lento y, con él, todas las VM.</p>
+<p><strong>Memoria RAM</strong></p>
+<ul>
+<li>La RAM asignada a una VM se reserva mientras está encendida y el anfitrión deja de poder usarla.</li>
+<li>Deja siempre al anfitrión suficiente memoria para su propio sistema y sus programas (navegador, editor, etc.). Una buena regla es no asignar a las VM, en total, más de la <strong>mitad</strong> de la RAM física.</li>
+<li>Un servidor Linux sin entorno gráfico funciona con mucha menos memoria que un sistema de escritorio como Windows 11.</li>
+</ul>
+<p><strong>Procesador (CPU)</strong></p>
+<ul>
+<li>A cada VM se le asignan <strong>procesadores virtuales (vCPU)</strong>, que se corresponden con hilos del procesador físico.</li>
+<li>No asignes nunca a una sola VM todos los núcleos del anfitrión. VirtualBox marca en rojo la zona de valores peligrosos en el control deslizante.</li>
+<li>Más vCPU no siempre es más rápido: si el anfitrión está saturado, la VM puede ir peor. Empieza con pocas y aumenta solo si hace falta.</li>
+</ul>
+<p><strong>Disco</strong></p>
+<ul>
+<li>Cada VM se guarda en uno o varios <strong>ficheros de disco virtual</strong> dentro del disco del anfitrión.</li>
+<li>Es muy recomendable que el anfitrión tenga un <strong>SSD</strong>: las VM hacen muchas lecturas y escrituras pequeñas y en un disco mecánico van muy lentas.</li>
+<li>Ten en cuenta el espacio que ocupan las <strong>instantáneas</strong>, que crecen a medida que la VM cambia.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Tipo de invitado</th>
+<th>vCPU</th>
+<th>RAM orientativa</th>
+<th>Disco orientativo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linux servidor sin entorno gráfico</td>
+<td>1-2</td>
+<td>1-2 GB</td>
+<td>15-25 GB</td>
+</tr>
+<tr>
+<td>Linux de escritorio</td>
+<td>2</td>
+<td>4 GB</td>
+<td>25-30 GB</td>
+</tr>
+<tr>
+<td>Windows 10/11</td>
+<td>2-4</td>
+<td>4-8 GB</td>
+<td>64 GB o más</td>
+</tr>
+</tbody>
+</table>
+<p>Estos valores son orientativos y dependen del uso: consulta siempre los requisitos oficiales del sistema que vayas a instalar.</p>
+<pre class="mermaid"><code>flowchart LR
+    R[RAM física del equipo] --&gt; A[Anfitrión&lt;br/&gt;SO + programas]
+    R --&gt; V1[VM Ubuntu Server]
+    R --&gt; V2[VM Windows]
+    R --&gt; L[Margen libre&lt;br/&gt;para que nada se ralentice]</code></pre>
+<hr/>
+<h3 id="4-instalacion-de-virtualbox">4. Instalación de VirtualBox<a class="headerlink" href="#4-instalacion-de-virtualbox" title="Permanent link">¶</a></h3>
+<h4 id="41-descarga-e-instalacion">4.1. Descarga e instalación<a class="headerlink" href="#41-descarga-e-instalacion" title="Permanent link">¶</a></h4>
+<p>VirtualBox se descarga desde su web oficial, <a href="https://www.virtualbox.org/wiki/Downloads">virtualbox.org</a>. Allí hay un instalador para cada sistema anfitrión: Windows, macOS (Intel y Apple Silicon) y las principales distribuciones Linux.</p>
+<p><strong>En Windows</strong></p>
+<ol>
+<li>Descarga el instalador <strong>Windows hosts</strong> y ejecútalo como administrador.</li>
+<li>Acepta las opciones por defecto. Durante la instalación, la red del equipo se desconecta unos segundos porque se instalan los adaptadores de red virtuales.</li>
+<li>Si el instalador indica que faltan dependencias (por ejemplo, el paquete de <em>Microsoft Visual C++ Redistributable</em> o <em>Python</em> para las bibliotecas de programación), instálalas o continúa sin las bibliotecas de Python, que no son necesarias para el uso normal.</li>
+</ol>
+<p><strong>En Linux (Debian, Ubuntu y derivadas)</strong></p>
+<p>Puedes descargar el paquete <code>.deb</code> de la web oficial o instalar la versión de los repositorios de la distribución:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update
+<a href="#__codelineno-2-2" id="__codelineno-2-2" name="__codelineno-2-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>virtualbox
+</code></pre></div>
+<p>Después añade tu usuario al grupo <code>vboxusers</code> para poder usar dispositivos USB en las VM, y cierra y vuelve a abrir la sesión:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a>sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>vboxusers<span class="w"> </span><span class="nv">$USER</span>
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Secure Boot en Linux</p>
+<p>Si el anfitrión Linux tiene activado el <strong>Secure Boot</strong>, los módulos del núcleo de VirtualBox deben estar firmados. Durante la instalación es posible que se pida crear una contraseña y que, al reiniciar, aparezca una pantalla azul de <strong>MOK</strong> para registrar la clave. Si no se completa este paso, las VM no arrancarán.</p>
+</div>
+<p>Al terminar, abre <strong>VirtualBox Manager</strong> (el administrador de VirtualBox). Desde él se crean, configuran y arrancan todas las máquinas virtuales.</p>
+<h4 id="42-extension-pack-y-guest-additions">4.2. Extension Pack y Guest Additions<a class="headerlink" href="#42-extension-pack-y-guest-additions" title="Permanent link">¶</a></h4>
+<p>Hay dos complementos de VirtualBox que conviene no confundir: uno se instala en el <strong>anfitrión</strong> y el otro dentro de cada <strong>invitado</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Complemento</th>
+<th>Dónde se instala</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Extension Pack</strong></td>
+<td>En el anfitrión, una vez</td>
+<td>Añade soporte para USB 2.0 y 3.0, escritorio remoto de la VM (VRDP), cifrado de discos y arranque por red con tarjetas Intel</td>
+</tr>
+<tr>
+<td><strong>Guest Additions</strong></td>
+<td>Dentro de cada VM</td>
+<td>Controladores que mejoran la integración: ajuste automático de la resolución, puntero integrado, carpetas compartidas, portapapeles compartido y mejor rendimiento gráfico</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Instalar el Extension Pack</strong></p>
+<ol>
+<li>Descarga el <strong>Extension Pack</strong> de la misma página de descargas. Debe ser <strong>exactamente de la misma versión</strong> que tu VirtualBox (puedes verla en <strong>Ayuda &gt; Acerca de VirtualBox</strong>).</li>
+<li>En VirtualBox Manager, ve a <strong>Archivo &gt; Herramientas &gt; Administrador de extensiones</strong> (<em>Extension Pack Manager</em>) e instala el fichero descargado. También basta con hacer doble clic sobre él.</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Licencia del Extension Pack</p>
+<p>VirtualBox es software libre, pero el Extension Pack tiene una licencia distinta (<em>PUEL</em>) que permite usarlo gratis para uso personal y educativo. En una empresa, su uso puede requerir una licencia comercial.</p>
+</div>
+<p><strong>Instalar las Guest Additions en un invitado Linux</strong></p>
+<ol>
+<li>Con la VM encendida, ve al menú <strong>Dispositivos &gt; Insertar imagen de CD de las Guest Additions</strong>.</li>
+<li>
+<p>Instala en el invitado las herramientas necesarias para compilar los módulos:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update
+<a href="#__codelineno-4-2" id="__codelineno-4-2" name="__codelineno-4-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>build-essential<span class="w"> </span>dkms<span class="w"> </span>linux-headers-<span class="k">$(</span>uname<span class="w"> </span>-r<span class="k">)</span>
+</code></pre></div>
+</li>
+<li>
+<p>Monta el CD y ejecuta el instalador:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-5-1" id="__codelineno-5-1" name="__codelineno-5-1"></a>sudo<span class="w"> </span>mount<span class="w"> </span>/dev/cdrom<span class="w"> </span>/mnt
+<a href="#__codelineno-5-2" id="__codelineno-5-2" name="__codelineno-5-2"></a>sudo<span class="w"> </span>/mnt/VBoxLinuxAdditions.run
+<a href="#__codelineno-5-3" id="__codelineno-5-3" name="__codelineno-5-3"></a>sudo<span class="w"> </span>reboot
+</code></pre></div>
+</li>
+</ol>
+<p>En distribuciones como Ubuntu también existen paquetes en los repositorios (<code>virtualbox-guest-utils</code>), aunque pueden ir por detrás de la versión de VirtualBox instalada.</p>
+<p><strong>Instalar las Guest Additions en un invitado Windows</strong></p>
+<ol>
+<li>Ve a <strong>Dispositivos &gt; Insertar imagen de CD de las Guest Additions</strong>.</li>
+<li>Abre el explorador de archivos dentro de la VM, entra en la unidad de CD y ejecuta <code>VBoxWindowsAdditions.exe</code>.</li>
+<li>Sigue el asistente con las opciones por defecto y reinicia la VM.</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">¿Están instaladas?</p>
+<p>Si al cambiar el tamaño de la ventana de la VM la resolución se ajusta sola y el ratón entra y sale de la ventana sin tener que pulsar la <strong>tecla anfitrión</strong> (por defecto, <code>Ctrl</code> derecho en Windows y Linux, y <code>Cmd</code> izquierdo en macOS), las Guest Additions están funcionando.</p>
+</div>
+<hr/>
+<h3 id="5-creacion-de-una-maquina-virtual">5. Creación de una máquina virtual<a class="headerlink" href="#5-creacion-de-una-maquina-virtual" title="Permanent link">¶</a></h3>
+<p>Para crear una VM, pulsa <strong>Nueva</strong> en VirtualBox Manager. El asistente pide los datos básicos y después se pueden ajustar todos los detalles en <strong>Configuración</strong>.</p>
+<pre class="mermaid"><code>flowchart TD
+    A[Nueva] --&gt; B[Nombre, carpeta,&lt;br/&gt;ISO y tipo de SO]
+    B --&gt; C[Memoria RAM y vCPU]
+    C --&gt; D[Disco virtual:&lt;br/&gt;tamaño y formato]
+    D --&gt; E[Resumen y Terminar]
+    E --&gt; F[Ajustar Configuración:&lt;br/&gt;red, pantalla, almacenamiento]
+    F --&gt; G[Iniciar e instalar el SO]</code></pre>
+<h4 id="51-configurar-memoria-procesadores-y-disco-virtual">5.1. Configurar memoria, procesadores y disco virtual<a class="headerlink" href="#51-configurar-memoria-procesadores-y-disco-virtual" title="Permanent link">¶</a></h4>
+<p>En el primer paso del asistente se indican:</p>
+<ul>
+<li><strong>Nombre:</strong> un nombre descriptivo, por ejemplo <code>ubuntu-server-lamp</code>.</li>
+<li><strong>Carpeta:</strong> dónde se guardarán los ficheros de la VM. Asegúrate de que el disco tiene espacio suficiente.</li>
+<li><strong>Imagen ISO:</strong> el fichero de instalación del sistema operativo (se puede añadir más tarde).</li>
+<li><strong>Tipo y versión:</strong> el sistema operativo invitado. VirtualBox lo detecta a menudo a partir de la ISO y elige valores recomendados.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Instalación desatendida</p>
+<p>Si VirtualBox reconoce la ISO, propone una <strong>instalación desatendida</strong> (<em>Unattended installation</em>) que instala el sistema sin hacer preguntas. Es cómoda, pero en esta unidad conviene <strong>desmarcarla</strong> (opción <em>Omitir instalación desatendida</em>) para aprender a hacer la instalación paso a paso y elegir tú el usuario, el particionado y los servicios.</p>
+</div>
+<p>Después se configura el <strong>hardware</strong>:</p>
+<ul>
+<li><strong>Memoria base:</strong> la RAM de la VM, en MB. Sigue las recomendaciones del apartado 3.2.</li>
+<li><strong>Procesadores:</strong> número de vCPU.</li>
+<li><strong>Habilitar EFI:</strong> arranca la VM con firmware UEFI en lugar de BIOS. Es necesario para Windows 11 y recomendable en sistemas modernos.</li>
+</ul>
+<p>Y, por último, el <strong>disco duro virtual</strong>:</p>
+<ul>
+<li><strong>Crear un disco virtual ahora:</strong> lo habitual en una VM nueva.</li>
+<li><strong>Usar un disco existente:</strong> para aprovechar un disco ya creado o descargado.</li>
+<li><strong>No añadir disco:</strong> útil, por ejemplo, para arrancar un sistema <em>live</em> desde la ISO.</li>
+</ul>
+<p>Más tarde, en <strong>Configuración</strong>, se pueden ajustar otras opciones importantes:</p>
+<ul>
+<li><strong>Sistema &gt; Placa base:</strong> orden de arranque, EFI, chipset y TPM (Windows 11 necesita TPM 2.0).</li>
+<li><strong>Sistema &gt; Procesador:</strong> número de vCPU y opciones como <em>PAE/NX</em> o la virtualización anidada.</li>
+<li><strong>Pantalla:</strong> memoria de vídeo y aceleración 3D.</li>
+<li><strong>Almacenamiento:</strong> controladoras SATA, NVMe o IDE, discos y unidades ópticas con ISO.</li>
+<li><strong>Red:</strong> hasta cuatro adaptadores de red desde la interfaz gráfica (se estudia en el apartado 6).</li>
+</ul>
+<h4 id="52-formatos-de-disco-vdi-vmdk-vhd-reserva-dinamica-o-fija">5.2. Formatos de disco (VDI, VMDK, VHD), reserva dinámica o fija<a class="headerlink" href="#52-formatos-de-disco-vdi-vmdk-vhd-reserva-dinamica-o-fija" title="Permanent link">¶</a></h4>
+<p>Un disco virtual es un fichero del anfitrión que la VM ve como si fuera un disco físico. VirtualBox admite varios formatos:</p>
+<table>
+<thead>
+<tr>
+<th>Formato</th>
+<th>Origen</th>
+<th>Cuándo usarlo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>VDI</strong> (<em>VirtualBox Disk Image</em>)</td>
+<td>Formato propio de VirtualBox</td>
+<td>Opción por defecto; la mejor si solo vas a usar VirtualBox</td>
+</tr>
+<tr>
+<td><strong>VMDK</strong> (<em>Virtual Machine Disk</em>)</td>
+<td>VMware</td>
+<td>Para compartir discos con VMware o importar appliances; es el formato que se usa dentro de los OVA</td>
+</tr>
+<tr>
+<td><strong>VHD</strong> (<em>Virtual Hard Disk</em>)</td>
+<td>Microsoft</td>
+<td>Para intercambiar discos con Hyper-V o Windows (su versión moderna es VHDX)</td>
+</tr>
+</tbody>
+</table>
+<p>Además del formato, hay que elegir cómo se reserva el espacio en el disco del anfitrión:</p>
+<ul>
+<li><strong>Reserva dinámica</strong> (<em>dynamically allocated</em>): el fichero empieza ocupando muy poco y crece a medida que el invitado guarda datos, hasta el tamaño máximo indicado. Ahorra espacio, pero el fichero <strong>no se reduce solo</strong> al borrar datos dentro de la VM.</li>
+<li><strong>Tamaño fijo</strong> (<em>fixed size</em> o <em>pre-allocate full size</em>): el fichero ocupa desde el principio todo el tamaño indicado. Tarda más en crearse y ocupa más, pero ofrece un rendimiento algo mejor y estable, y evita quedarse sin espacio en el anfitrión de forma inesperada.</li>
+</ul>
+<pre class="mermaid"><code>flowchart LR
+    subgraph D[Reserva dinámica: disco de 50 GB]
+        D1[Ocupa 4 GB recién instalado] --&gt; D2[Ocupa 12 GB tras instalar programas] --&gt; D3[Máximo: 50 GB]
+    end
+    subgraph F[Tamaño fijo: disco de 50 GB]
+        F1[Ocupa 50 GB desde el primer momento]
+    end</code></pre>
+<div class="admonition tip">
+<p class="admonition-title">Recomendación para el aula</p>
+<p>Para VM de prácticas, usa <strong>VDI con reserva dinámica</strong>: ocupa menos en el disco del anfitrión y es más fácil de mover o exportar. Si un disco se queda pequeño, se puede ampliar desde <strong>Archivo &gt; Herramientas &gt; Administrador de medios virtuales</strong>, aunque después habrá que ampliar también la partición dentro del invitado.</p>
+</div>
+<h4 id="53-instalar-un-sistema-operativo-desde-una-iso">5.3. Instalar un sistema operativo desde una ISO<a class="headerlink" href="#53-instalar-un-sistema-operativo-desde-una-iso" title="Permanent link">¶</a></h4>
+<p>Una <strong>ISO</strong> es un fichero que contiene la imagen completa de un disco de instalación. Descárgala siempre de la <strong>web oficial</strong> del sistema operativo (por ejemplo, <a href="https://ubuntu.com/download/server">ubuntu.com/download/server</a>) y, si es posible, comprueba su suma de verificación (SHA256).</p>
+<p>Pasos generales:</p>
+<ol>
+<li>Selecciona la VM, ve a <strong>Configuración &gt; Almacenamiento</strong> y, en la unidad óptica, elige <strong>Seleccionar un archivo de disco</strong> para cargar la ISO (si no lo hiciste en el asistente).</li>
+<li>Comprueba en <strong>Sistema</strong> que el orden de arranque incluye la unidad óptica antes que el disco duro.</li>
+<li>Pulsa <strong>Iniciar</strong>. La VM arrancará desde la ISO y aparecerá el instalador del sistema operativo.</li>
+<li>Sigue el instalador como en un equipo físico: idioma, teclado, red, particionado del disco virtual, usuario y contraseña.</li>
+<li>Al terminar, <strong>expulsa la ISO</strong> (normalmente el instalador lo pide o lo hace solo) y reinicia para arrancar desde el disco virtual.</li>
+<li>Actualiza el sistema e instala las <strong>Guest Additions</strong> (apartado 4.2).</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">El particionado no afecta a tu equipo</p>
+<p>Cuando el instalador diga que va a <strong>borrar el disco</strong>, se refiere al disco <strong>virtual</strong>, que es un fichero vacío recién creado. Los datos de tu ordenador no corren ningún peligro.</p>
+</div>
+<p>El paso a paso completo de la instalación de Ubuntu Server y de Windows se trabaja en la práctica 9.1.</p>
+<hr/>
+<h3 id="6-configuracion-de-red">6. Configuración de red<a class="headerlink" href="#6-configuracion-de-red" title="Permanent link">¶</a></h3>
+<p>Cada VM puede tener hasta cuatro adaptadores de red configurables desde la interfaz gráfica, y cada uno puede trabajar en un <strong>modo de red</strong> distinto. Elegir bien el modo es clave: decide si la VM tiene Internet, si el anfitrión puede conectarse a ella y si las VM se ven entre sí.</p>
+<h4 id="61-nat-red-nat-adaptador-puente-red-interna-y-solo-anfitrion">6.1. NAT, red NAT, adaptador puente, red interna y solo anfitrión<a class="headerlink" href="#61-nat-red-nat-adaptador-puente-red-interna-y-solo-anfitrion" title="Permanent link">¶</a></h4>
+<p><strong>NAT</strong> (<em>Network Address Translation</em>)</p>
+<p>Es el modo por defecto. VirtualBox actúa como un pequeño router privado para cada VM: el invitado recibe una dirección privada (normalmente <code>10.0.2.15</code>) y sale a Internet usando la conexión del anfitrión.</p>
+<ul>
+<li>La VM tiene acceso a Internet sin configurar nada.</li>
+<li>Desde el anfitrión o desde la red local <strong>no se puede acceder</strong> directamente a la VM (salvo con redirección de puertos).</li>
+<li>Cada VM en modo NAT está en su propia red aislada, así que <strong>las VM no se ven entre sí</strong>, aunque todas tengan la misma IP.</li>
+</ul>
+<p><strong>Red NAT</strong> (<em>NAT Network</em>)</p>
+<p>Es como el modo NAT, pero varias VM comparten la misma red privada (por ejemplo, <code>10.0.2.0/24</code>) y el mismo router virtual.</p>
+<ul>
+<li>Las VM <strong>se ven entre sí</strong> y tienen acceso a Internet.</li>
+<li>El anfitrión sigue sin acceso directo a ellas (de nuevo, salvo con redirección de puertos).</li>
+<li>La red se crea en <strong>Archivo &gt; Herramientas &gt; Administrador de red &gt; Redes NAT</strong>.</li>
+</ul>
+<p><strong>Adaptador puente</strong> (<em>Bridged Adapter</em>)</p>
+<p>La VM se conecta directamente a la red física a través de la tarjeta de red del anfitrión, como si fuera un equipo más enchufado al mismo switch o conectado a la misma wifi.</p>
+<ul>
+<li>La VM recibe una IP del router de la red local (por DHCP), en el mismo rango que el anfitrión.</li>
+<li>La ven el anfitrión, las demás VM en puente y <strong>cualquier equipo de la red local</strong>.</li>
+<li>Es útil para simular un servidor real, pero expone la VM a toda la red. En algunas redes (wifi de empresas o centros educativos) puede no funcionar si se limita el número de equipos por punto de acceso.</li>
+</ul>
+<p><strong>Red interna</strong> (<em>Internal Network</em>)</p>
+<p>Crea una red privada <strong>solo entre las VM</strong> que usan el mismo nombre de red interna (por ejemplo, <code>intnet</code>).</p>
+<ul>
+<li>Las VM se ven entre sí.</li>
+<li><strong>No hay acceso a Internet ni al anfitrión.</strong></li>
+<li>No hay servidor DHCP por defecto, así que normalmente hay que asignar IP estáticas.</li>
+<li>Es ideal para simular redes aisladas o para practicar con un router o un cortafuegos virtual.</li>
+</ul>
+<p><strong>Solo anfitrión</strong> (<em>Host-only Adapter</em>)</p>
+<p>Crea una red privada entre el anfitrión y las VM. VirtualBox añade al anfitrión una tarjeta de red virtual (por defecto con la IP <code>192.168.56.1</code>) y un servidor DHCP para esa red.</p>
+<ul>
+<li>El anfitrión y las VM se ven entre sí.</li>
+<li><strong>No hay acceso a Internet</strong> por este adaptador.</li>
+<li>Es perfecto para el desarrollo web: el anfitrión accede a la VM por una IP fija (por ejemplo, <code>192.168.56.10</code>) para abrir la web o conectarse por SSH. Si además se necesita Internet en la VM, se combina con un segundo adaptador en NAT.</li>
+</ul>
+<pre class="mermaid"><code>flowchart TB
+    INT((Internet))
+    LAN[Red local&lt;br/&gt;router 192.168.1.1]
+    HOST[Anfitrión&lt;br/&gt;192.168.1.20&lt;br/&gt;vboxnet 192.168.56.1]
+    INT --- LAN --- HOST
+    HOST -. NAT .- VMA[VM A&lt;br/&gt;10.0.2.15]
+    LAN -- Puente --- VMB[VM B&lt;br/&gt;192.168.1.30]
+    HOST -- Solo anfitrión --- VMC[VM C&lt;br/&gt;192.168.56.10]
+    VMD[VM D&lt;br/&gt;10.10.10.1] -- Red interna intnet --- VME[VM E&lt;br/&gt;10.10.10.2]</code></pre>
+<table>
+<thead>
+<tr>
+<th>Modo</th>
+<th>VM → Internet</th>
+<th>VM ↔ VM</th>
+<th>Anfitrión → VM</th>
+<th>Red local → VM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NAT</strong></td>
+<td>Sí</td>
+<td>No</td>
+<td>Solo con redirección de puertos</td>
+<td>Solo con redirección de puertos</td>
+</tr>
+<tr>
+<td><strong>Red NAT</strong></td>
+<td>Sí</td>
+<td>Sí</td>
+<td>Solo con redirección de puertos</td>
+<td>Solo con redirección de puertos</td>
+</tr>
+<tr>
+<td><strong>Adaptador puente</strong></td>
+<td>Sí</td>
+<td>Sí</td>
+<td>Sí</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><strong>Red interna</strong></td>
+<td>No</td>
+<td>Sí (misma red)</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Solo anfitrión</strong></td>
+<td>No</td>
+<td>Sí</td>
+<td>Sí</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Combinación recomendada para desarrollo web</p>
+<ul>
+<li><strong>Adaptador 1 en NAT:</strong> la VM tiene Internet para instalar paquetes y actualizaciones.</li>
+<li><strong>Adaptador 2 en solo anfitrión:</strong> desde tu equipo accedes a la VM por una IP fija, sin exponerla a la red del aula o de casa.</li>
+</ul>
+</div>
+<h4 id="62-redireccion-de-puertos">6.2. Redirección de puertos<a class="headerlink" href="#62-redireccion-de-puertos" title="Permanent link">¶</a></h4>
+<p>En los modos <strong>NAT</strong> y <strong>red NAT</strong>, la VM está detrás de un router virtual y no se puede acceder a ella desde fuera. La <strong>redirección de puertos</strong> (<em>port forwarding</em>) soluciona esto: VirtualBox escucha en un puerto del anfitrión y reenvía el tráfico a un puerto de la VM.</p>
+<p>Por ejemplo, para acceder por SSH y por HTTP a una VM en NAT:</p>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Protocolo</th>
+<th>IP anfitrión</th>
+<th>Puerto anfitrión</th>
+<th>IP invitado</th>
+<th>Puerto invitado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ssh</td>
+<td>TCP</td>
+<td>127.0.0.1</td>
+<td>2222</td>
+<td>(vacío)</td>
+<td>22</td>
+</tr>
+<tr>
+<td>web</td>
+<td>TCP</td>
+<td>127.0.0.1</td>
+<td>8080</td>
+<td>(vacío)</td>
+<td>80</td>
+</tr>
+</tbody>
+</table>
+<p>Se configura en <strong>Configuración &gt; Red &gt; Adaptador 1 &gt; Avanzado &gt; Reenvío de puertos</strong>. Con las reglas anteriores:</p>
+<ul>
+<li><code>ssh -p 2222 usuario@127.0.0.1</code> abre una sesión SSH en la VM.</li>
+<li><code>http://localhost:8080</code> en el navegador del anfitrión muestra la web servida por Apache en la VM.</li>
+</ul>
+<p>También se puede hacer desde la terminal con <code>VBoxManage</code>, la herramienta de línea de comandos de VirtualBox (con la VM apagada):</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-6-1" id="__codelineno-6-1" name="__codelineno-6-1"></a>VBoxManage<span class="w"> </span>modifyvm<span class="w"> </span><span class="s2">"ubuntu-server-lamp"</span><span class="w"> </span>--natpf1<span class="w"> </span><span class="s2">"ssh,tcp,127.0.0.1,2222,,22"</span>
+<a href="#__codelineno-6-2" id="__codelineno-6-2" name="__codelineno-6-2"></a>VBoxManage<span class="w"> </span>modifyvm<span class="w"> </span><span class="s2">"ubuntu-server-lamp"</span><span class="w"> </span>--natpf1<span class="w"> </span><span class="s2">"web,tcp,127.0.0.1,8080,,80"</span>
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Puertos del anfitrión</p>
+<p>En el anfitrión, usa puertos superiores a <code>1024</code> (como <code>2222</code> u <code>8080</code>) para no necesitar permisos de administrador ni chocar con servicios que ya estén en uso. Si dejas vacía la IP del anfitrión o pones <code>0.0.0.0</code>, cualquier equipo de tu red podrá acceder a ese puerto; con <code>127.0.0.1</code> solo podrás hacerlo tú.</p>
+</div>
+<h4 id="63-comunicar-varias-maquinas-virtuales-entre-si">6.3. Comunicar varias máquinas virtuales entre sí<a class="headerlink" href="#63-comunicar-varias-maquinas-virtuales-entre-si" title="Permanent link">¶</a></h4>
+<p>Para que dos o más VM se comuniquen, deben estar conectadas a <strong>la misma red virtual</strong>. Las opciones son:</p>
+<ul>
+<li><strong>Red NAT:</strong> si además necesitan Internet y no hace falta acceder desde el anfitrión.</li>
+<li><strong>Solo anfitrión:</strong> si el anfitrión también tiene que acceder a ellas.</li>
+<li><strong>Red interna:</strong> si deben estar totalmente aisladas.</li>
+<li><strong>Adaptador puente:</strong> si deben comportarse como equipos de la red local.</li>
+</ul>
+<p>Un caso típico es separar el servidor web y el servidor de bases de datos en dos VM:</p>
+<pre class="mermaid"><code>flowchart LR
+    H[Anfitrión&lt;br/&gt;192.168.56.1] -- HTTP --&gt; W[VM web&lt;br/&gt;Apache + PHP&lt;br/&gt;192.168.56.10]
+    W -- MySQL 3306 --&gt; B[VM bd&lt;br/&gt;MariaDB&lt;br/&gt;192.168.56.11]</code></pre>
+<p>En un invitado Ubuntu Server, la IP estática del segundo adaptador se configura con <strong>Netplan</strong>. Primero se comprueba el nombre de las interfaces con <code>ip a</code> (en VirtualBox suelen ser <code>enp0s3</code> para el adaptador 1 y <code>enp0s8</code> para el adaptador 2) y se crea un fichero como <code>/etc/netplan/60-solo-anfitrion.yaml</code>:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-7-1" id="__codelineno-7-1" name="__codelineno-7-1"></a><span class="nt">network</span><span class="p">:</span>
+<a href="#__codelineno-7-2" id="__codelineno-7-2" name="__codelineno-7-2"></a><span class="w">  </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
+<a href="#__codelineno-7-3" id="__codelineno-7-3" name="__codelineno-7-3"></a><span class="w">  </span><span class="nt">ethernets</span><span class="p">:</span>
+<a href="#__codelineno-7-4" id="__codelineno-7-4" name="__codelineno-7-4"></a><span class="w">    </span><span class="nt">enp0s8</span><span class="p">:</span>
+<a href="#__codelineno-7-5" id="__codelineno-7-5" name="__codelineno-7-5"></a><span class="w">      </span><span class="nt">dhcp4</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<a href="#__codelineno-7-6" id="__codelineno-7-6" name="__codelineno-7-6"></a><span class="w">      </span><span class="nt">addresses</span><span class="p">:</span>
+<a href="#__codelineno-7-7" id="__codelineno-7-7" name="__codelineno-7-7"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">192.168.56.10/24</span>
+</code></pre></div>
+<p>Y se aplican los cambios:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-8-1" id="__codelineno-8-1" name="__codelineno-8-1"></a>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>/etc/netplan/60-solo-anfitrion.yaml
+<a href="#__codelineno-8-2" id="__codelineno-8-2" name="__codelineno-8-2"></a>sudo<span class="w"> </span>netplan<span class="w"> </span>apply
+<a href="#__codelineno-8-3" id="__codelineno-8-3" name="__codelineno-8-3"></a>ip<span class="w"> </span>a<span class="w"> </span>show<span class="w"> </span>enp0s8
+</code></pre></div>
+<p>Para comprobar la conexión, desde una VM se hace <code>ping</code> a la IP de la otra:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-9-1" id="__codelineno-9-1" name="__codelineno-9-1"></a>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="m">192</span>.168.56.11
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Si el ping no responde</p>
+<ul>
+<li>Comprueba que ambas VM usan el <strong>mismo modo de red</strong> y, en red interna o red NAT, el <strong>mismo nombre de red</strong>.</li>
+<li>Revisa que las IP estén en la <strong>misma subred</strong> (por ejemplo, ambas en <code>192.168.56.0/24</code>).</li>
+<li>En invitados Windows, el cortafuegos bloquea el <code>ping</code> (ICMP) por defecto en las redes públicas.</li>
+<li>Si has <strong>clonado</strong> una VM, asegúrate de que no tienen la misma dirección MAC ni la misma IP estática.</li>
+</ul>
+</div>
+<p>La práctica de red entre dos VM se desarrolla en la práctica 9.2.</p>
+<hr/>
+<h3 id="7-gestion-de-maquinas-virtuales">7. Gestión de máquinas virtuales<a class="headerlink" href="#7-gestion-de-maquinas-virtuales" title="Permanent link">¶</a></h3>
+<h4 id="71-instantaneas-snapshots">7.1. Instantáneas (snapshots)<a class="headerlink" href="#71-instantaneas-snapshots" title="Permanent link">¶</a></h4>
+<blockquote>
+<p>Una <strong>instantánea</strong> (<em>snapshot</em>) guarda el estado completo de una VM en un momento dado: el contenido de sus discos, su configuración y, si está encendida, también su memoria. Permite volver a ese estado en cualquier momento.</p>
+</blockquote>
+<p>Son muy útiles antes de hacer cambios arriesgados: actualizar el sistema, instalar un servicio nuevo o tocar la configuración de red.</p>
+<p>Funcionamiento interno: al tomar una instantánea, VirtualBox <strong>congela</strong> el disco actual y empieza a guardar los cambios posteriores en un <strong>disco diferencial</strong>. Al restaurar, descarta esos cambios y vuelve al disco congelado.</p>
+<pre class="mermaid"><code>flowchart LR
+    S0[Estado actual] --&gt; A[Snapshot 1&lt;br/&gt;Sistema recién instalado]
+    A --&gt; B[Snapshot 2&lt;br/&gt;LAMP instalado]
+    B --&gt; C[Estado actual&lt;br/&gt;probando cambios]
+    A --&gt; D[Rama alternativa&lt;br/&gt;tras restaurar Snapshot 1]</code></pre>
+<p>Se gestionan desde la vista <strong>Instantáneas</strong> de cada VM en VirtualBox Manager (botón con el icono de lista junto al nombre de la VM), o con <code>VBoxManage</code>:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-10-1" id="__codelineno-10-1" name="__codelineno-10-1"></a>VBoxManage<span class="w"> </span>snapshot<span class="w"> </span><span class="s2">"ubuntu-server-lamp"</span><span class="w"> </span>take<span class="w"> </span><span class="s2">"lamp-instalado"</span><span class="w"> </span>--description<span class="w"> </span><span class="s2">"Apache, MariaDB y PHP funcionando"</span>
+<a href="#__codelineno-10-2" id="__codelineno-10-2" name="__codelineno-10-2"></a>VBoxManage<span class="w"> </span>snapshot<span class="w"> </span><span class="s2">"ubuntu-server-lamp"</span><span class="w"> </span>list
+<a href="#__codelineno-10-3" id="__codelineno-10-3" name="__codelineno-10-3"></a>VBoxManage<span class="w"> </span>snapshot<span class="w"> </span><span class="s2">"ubuntu-server-lamp"</span><span class="w"> </span>restore<span class="w"> </span><span class="s2">"lamp-instalado"</span>
+<a href="#__codelineno-10-4" id="__codelineno-10-4" name="__codelineno-10-4"></a>VBoxManage<span class="w"> </span>snapshot<span class="w"> </span><span class="s2">"ubuntu-server-lamp"</span><span class="w"> </span>delete<span class="w"> </span><span class="s2">"lamp-instalado"</span>
+</code></pre></div>
+<p>Para restaurar una instantánea la VM debe estar <strong>apagada</strong> o con el estado guardado.</p>
+<div class="admonition warning">
+<p class="admonition-title">Una instantánea no es una copia de seguridad</p>
+<p>Las instantáneas dependen del disco original: si ese fichero se daña o se borra, se pierden también todas las instantáneas. Además, cuantas más se acumulan, más espacio ocupan y más se resiente el rendimiento. Úsalas como <strong>punto de retorno temporal</strong> y haz las copias de seguridad reales con la exportación (apartado 7.3) o copiando los datos importantes fuera de la VM.</p>
+</div>
+<h4 id="72-clonacion">7.2. Clonación<a class="headerlink" href="#72-clonacion" title="Permanent link">¶</a></h4>
+<p><strong>Clonar</strong> una VM crea una nueva máquina a partir de otra. Es la forma rápida de tener varias VM iguales sin repetir la instalación. Se hace con clic derecho sobre la VM, <strong>Clonar</strong>, y hay dos tipos:</p>
+<ul>
+<li><strong>Clon completo:</strong> copia todos los discos. La nueva VM es totalmente independiente de la original, pero ocupa el mismo espacio.</li>
+<li><strong>Clon enlazado:</strong> la nueva VM usa los discos de la original como base (a partir de una instantánea) y solo guarda sus propios cambios. Se crea al instante y ocupa muy poco, pero <strong>depende de la original</strong>: si se borra la original, el clon deja de funcionar.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Clon completo</th>
+<th>Clon enlazado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Independiente</td>
+<td>Depende de la VM original</td>
+</tr>
+<tr>
+<td>Ocupa lo mismo que la original</td>
+<td>Ocupa muy poco al principio</td>
+</tr>
+<tr>
+<td>Tarda en crearse</td>
+<td>Se crea en segundos</td>
+</tr>
+<tr>
+<td>Recomendado para copias duraderas</td>
+<td>Recomendado para pruebas rápidas en el mismo equipo</td>
+</tr>
+</tbody>
+</table>
+<p>Durante la clonación hay que fijarse en la <strong>política de direcciones MAC</strong>. Lo correcto, en general, es <strong>generar nuevas direcciones MAC para todos los adaptadores</strong>: si dos VM tienen la misma MAC en la misma red, habrá conflictos.</p>
+<div class="admonition tip">
+<p class="admonition-title">Después de clonar un Linux</p>
+<p>Aunque la MAC cambie, el clon conserva el mismo <strong>nombre de equipo</strong>, las mismas <strong>IP estáticas</strong> y el mismo identificador de máquina (<code>/etc/machine-id</code>). Cambia el nombre con <code>sudo hostnamectl set-hostname nuevo-nombre</code> y revisa la configuración de Netplan para que no haya dos equipos con la misma IP. Si los dos clones obtienen la misma IP por DHCP, regenera el identificador:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-11-1" id="__codelineno-11-1" name="__codelineno-11-1"></a>sudo<span class="w"> </span>rm<span class="w"> </span>/etc/machine-id
+<a href="#__codelineno-11-2" id="__codelineno-11-2" name="__codelineno-11-2"></a>sudo<span class="w"> </span>systemd-machine-id-setup
+<a href="#__codelineno-11-3" id="__codelineno-11-3" name="__codelineno-11-3"></a>sudo<span class="w"> </span>reboot
+</code></pre></div>
+</div>
+<h4 id="73-exportar-e-importar-ovaovf">7.3. Exportar e importar (OVA/OVF)<a class="headerlink" href="#73-exportar-e-importar-ovaovf" title="Permanent link">¶</a></h4>
+<p>Para llevar una VM a otro equipo, entregarla a un compañero o guardarla como copia de seguridad, se exporta en el formato estándar <strong>OVF</strong> (<em>Open Virtualization Format</em>):</p>
+<ul>
+<li><strong>OVF:</strong> un conjunto de ficheros: un <code>.ovf</code> (XML con la descripción del hardware), los discos (normalmente en <code>.vmdk</code>) y un fichero <code>.mf</code> con sumas de verificación.</li>
+<li><strong>OVA</strong> (<em>Open Virtualization Archive</em>): los mismos ficheros empaquetados en <strong>un único archivo</strong> <code>.ova</code>. Es el formato más cómodo para compartir.</li>
+</ul>
+<p>Al ser un estándar, una VM exportada desde VirtualBox se puede importar, en la mayoría de casos, en VMware y en otros hipervisores (a veces con pequeños ajustes).</p>
+<p><strong>Exportar:</strong> apaga la VM y ve a <strong>Archivo &gt; Exportar servicio virtualizado</strong>. Elige la VM, el formato (<em>Open Virtualization Format 1.0</em> o <em>2.0</em>), el fichero de destino y la política de MAC. Desde la terminal:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-12-1" id="__codelineno-12-1" name="__codelineno-12-1"></a>VBoxManage<span class="w"> </span><span class="nb">export</span><span class="w"> </span><span class="s2">"ubuntu-server-lamp"</span><span class="w"> </span>-o<span class="w"> </span>ubuntu-server-lamp.ova
+</code></pre></div>
+<p><strong>Importar:</strong> ve a <strong>Archivo &gt; Importar servicio virtualizado</strong>, selecciona el <code>.ova</code> y revisa la configuración propuesta (nombre, RAM, CPU, carpeta de destino y política de MAC) antes de pulsar <strong>Terminar</strong>. Desde la terminal:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-13-1" id="__codelineno-13-1" name="__codelineno-13-1"></a>VBoxManage<span class="w"> </span>import<span class="w"> </span>ubuntu-server-lamp.ova
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Appliances ya preparados</p>
+<p>Muchos proyectos distribuyen sus programas como <strong>appliance</strong>: una VM ya instalada y configurada en formato OVA. Basta con importarla para tener funcionando, por ejemplo, un servidor web o una aplicación de pruebas de seguridad. Descárgalos solo de fuentes oficiales.</p>
+</div>
+<h4 id="74-carpetas-compartidas-y-portapapeles">7.4. Carpetas compartidas y portapapeles<a class="headerlink" href="#74-carpetas-compartidas-y-portapapeles" title="Permanent link">¶</a></h4>
+<p>Requieren tener instaladas las <strong>Guest Additions</strong> en el invitado.</p>
+<p><strong>Portapapeles compartido y arrastrar y soltar</strong></p>
+<p>En <strong>Configuración &gt; General &gt; Avanzado</strong> se activan:</p>
+<ul>
+<li><strong>Compartir portapapeles:</strong> para copiar y pegar texto entre anfitrión e invitado. Puede ser <em>Anfitrión a invitado</em>, <em>Invitado a anfitrión</em> o <em>Bidireccional</em>.</li>
+<li><strong>Arrastrar y soltar:</strong> para arrastrar ficheros entre la ventana de la VM y el escritorio del anfitrión (funciona mejor en invitados con entorno gráfico).</li>
+</ul>
+<p><strong>Carpetas compartidas</strong></p>
+<p>Permiten que una carpeta del anfitrión sea accesible desde el invitado. Es muy práctico para editar el código con el editor del anfitrión y servirlo desde la VM.</p>
+<ol>
+<li>Ve a <strong>Configuración &gt; Carpetas compartidas</strong> y añade una nueva.</li>
+<li>
+<p>Indica la <strong>ruta de la carpeta</strong> en el anfitrión, un <strong>nombre</strong> (por ejemplo, <code>proyectos</code>) y marca:</p>
+<ul>
+<li><strong>Automontar:</strong> para que se monte sola al arrancar.</li>
+<li><strong>Punto de montaje:</strong> opcional; por ejemplo, <code>/home/usuario/proyectos</code> en Linux o una letra de unidad en Windows.</li>
+<li><strong>Hacer permanente:</strong> para que no se pierda al apagar la VM.</li>
+</ul>
+</li>
+<li>
+<p>En un invitado <strong>Linux</strong>, la carpeta se monta por defecto en <code>/media/sf_proyectos</code> y solo pueden usarla los miembros del grupo <code>vboxsf</code>:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-14-1" id="__codelineno-14-1" name="__codelineno-14-1"></a>sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>vboxsf<span class="w"> </span><span class="nv">$USER</span>
+<a href="#__codelineno-14-2" id="__codelineno-14-2" name="__codelineno-14-2"></a><span class="c1"># Cierra la sesión y vuelve a entrar</span>
+<a href="#__codelineno-14-3" id="__codelineno-14-3" name="__codelineno-14-3"></a>ls<span class="w"> </span>/media/sf_proyectos
+</code></pre></div>
+<p>También se puede montar a mano en cualquier ruta:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-15-1" id="__codelineno-15-1" name="__codelineno-15-1"></a>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/var/www/proyectos
+<a href="#__codelineno-15-2" id="__codelineno-15-2" name="__codelineno-15-2"></a>sudo<span class="w"> </span>mount<span class="w"> </span>-t<span class="w"> </span>vboxsf<span class="w"> </span>proyectos<span class="w"> </span>/var/www/proyectos
+</code></pre></div>
+</li>
+<li>
+<p>En un invitado <strong>Windows</strong>, la carpeta aparece como unidad de red en el explorador (<code>\\VBOXSVR\proyectos</code>).</p>
+</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Seguridad de las carpetas compartidas</p>
+<p>Todo lo que haya en una carpeta compartida es accesible desde la VM. No compartas carpetas con información personal y comparte solo lo imprescindible, sobre todo si la VM ejecuta software que no conoces.</p>
+</div>
+<hr/>
+<h3 id="8-virtualizacion-en-el-desarrollo-web">8. Virtualización en el desarrollo web<a class="headerlink" href="#8-virtualizacion-en-el-desarrollo-web" title="Permanent link">¶</a></h3>
+<h4 id="81-montar-un-servidor-de-pruebas-lamplemp-en-una-vm">8.1. Montar un servidor de pruebas (LAMP/LEMP) en una VM<a class="headerlink" href="#81-montar-un-servidor-de-pruebas-lamplemp-en-una-vm" title="Permanent link">¶</a></h4>
+<p>Las aplicaciones web se suelen desplegar en servidores Linux. Montar en una VM un servidor igual que el de producción te permite probar tu aplicación en un entorno realista y aprender a administrarlo.</p>
+<p>Las pilas más conocidas son:</p>
+<ul>
+<li><strong>LAMP:</strong> **L**inux + **A**pache + **M**ySQL o MariaDB + **P**HP.</li>
+<li><strong>LEMP:</strong> **L**inux + **N**ginx (se pronuncia <em>engine-x</em>, de ahí la «E») + **M**ySQL o MariaDB + **P**HP (a través de PHP-FPM).</li>
+</ul>
+<pre class="mermaid"><code>flowchart LR
+    N[Navegador del anfitrión] -- HTTP --&gt; WS[Servidor web&lt;br/&gt;Apache o Nginx]
+    WS -- ficheros .php --&gt; PHP[PHP&lt;br/&gt;mod_php o PHP-FPM]
+    PHP -- consultas SQL --&gt; DB[(MariaDB / MySQL)]
+    WS -- ficheros estáticos --&gt; F[/var/www/html/]</code></pre>
+<p><strong>Instalar LAMP en Ubuntu Server</strong></p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-16-1" id="__codelineno-16-1" name="__codelineno-16-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update
+<a href="#__codelineno-16-2" id="__codelineno-16-2" name="__codelineno-16-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>apache2<span class="w"> </span>mariadb-server<span class="w"> </span>php<span class="w"> </span>libapache2-mod-php<span class="w"> </span>php-mysql
+<a href="#__codelineno-16-3" id="__codelineno-16-3" name="__codelineno-16-3"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>apache2<span class="w"> </span>mariadb
+<a href="#__codelineno-16-4" id="__codelineno-16-4" name="__codelineno-16-4"></a>sudo<span class="w"> </span>mysql_secure_installation
+</code></pre></div>
+<p>Comprueba que PHP funciona creando un fichero de prueba:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-17-1" id="__codelineno-17-1" name="__codelineno-17-1"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"&lt;?php phpinfo();"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/var/www/html/info.php
+</code></pre></div>
+<p>Abre en el navegador del anfitrión <code>http://192.168.56.10/info.php</code> (si usas un adaptador solo anfitrión) o <code>http://localhost:8080/info.php</code> (si usas NAT con redirección de puertos). Cuando lo compruebes, <strong>borra el fichero</strong>, porque muestra información sensible del servidor:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-18-1" id="__codelineno-18-1" name="__codelineno-18-1"></a>sudo<span class="w"> </span>rm<span class="w"> </span>/var/www/html/info.php
+</code></pre></div>
+<p><strong>Instalar LEMP en Ubuntu Server</strong></p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-19-1" id="__codelineno-19-1" name="__codelineno-19-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update
+<a href="#__codelineno-19-2" id="__codelineno-19-2" name="__codelineno-19-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>nginx<span class="w"> </span>mariadb-server<span class="w"> </span>php-fpm<span class="w"> </span>php-mysql
+<a href="#__codelineno-19-3" id="__codelineno-19-3" name="__codelineno-19-3"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>nginx<span class="w"> </span>mariadb
+</code></pre></div>
+<p>En LEMP, Nginx no ejecuta PHP por sí mismo: hay que indicarle en la configuración del sitio (<code>/etc/nginx/sites-available/default</code>) que envíe los ficheros <code>.php</code> a PHP-FPM, descomentando el bloque <code>location ~ \.php$</code> y ajustando la ruta del <em>socket</em> a la versión de PHP instalada. Después se comprueba la sintaxis y se recarga:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-20-1" id="__codelineno-20-1" name="__codelineno-20-1"></a>sudo<span class="w"> </span>nginx<span class="w"> </span>-t
+<a href="#__codelineno-20-2" id="__codelineno-20-2" name="__codelineno-20-2"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>reload<span class="w"> </span>nginx
+</code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Haz una instantánea</p>
+<p>Cuando tengas el servidor funcionando, toma una instantánea (por ejemplo, <code>lamp-limpio</code>). Si más adelante rompes la configuración, podrás volver a un servidor que funciona en segundos.</p>
+</div>
+<h4 id="82-acceso-por-ssh-desde-el-anfitrion">8.2. Acceso por SSH desde el anfitrión<a class="headerlink" href="#82-acceso-por-ssh-desde-el-anfitrion" title="Permanent link">¶</a></h4>
+<p>En un servidor real no hay pantalla: se administra a distancia mediante <strong>SSH</strong> (<em>Secure Shell</em>). Trabajar así con tu VM es la mejor preparación, y además es más cómodo que la ventana de VirtualBox: puedes copiar y pegar, usar tu terminal habitual y abrir varias sesiones.</p>
+<ol>
+<li>
+<p>Instala y activa el servidor SSH en la VM (Ubuntu Server ofrece instalarlo durante la instalación):</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-21-1" id="__codelineno-21-1" name="__codelineno-21-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>openssh-server
+<a href="#__codelineno-21-2" id="__codelineno-21-2" name="__codelineno-21-2"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>ssh
+</code></pre></div>
+</li>
+<li>
+<p>Conéctate desde la terminal del anfitrión (en Windows, PowerShell ya incluye el cliente <code>ssh</code>):</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-22-1" id="__codelineno-22-1" name="__codelineno-22-1"></a><span class="c1"># Con adaptador solo anfitrión</span>
+<a href="#__codelineno-22-2" id="__codelineno-22-2" name="__codelineno-22-2"></a>ssh<span class="w"> </span>usuario@192.168.56.10
+<a href="#__codelineno-22-3" id="__codelineno-22-3" name="__codelineno-22-3"></a>
+<a href="#__codelineno-22-4" id="__codelineno-22-4" name="__codelineno-22-4"></a><span class="c1"># Con NAT y redirección del puerto 2222 al 22</span>
+<a href="#__codelineno-22-5" id="__codelineno-22-5" name="__codelineno-22-5"></a>ssh<span class="w"> </span>-p<span class="w"> </span><span class="m">2222</span><span class="w"> </span>usuario@127.0.0.1
+</code></pre></div>
+</li>
+<li>
+<p>Para no escribir la contraseña cada vez, crea un par de <strong>claves SSH</strong> en el anfitrión y copia la clave pública a la VM:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-23-1" id="__codelineno-23-1" name="__codelineno-23-1"></a>ssh-keygen<span class="w"> </span>-t<span class="w"> </span>ed25519
+<a href="#__codelineno-23-2" id="__codelineno-23-2" name="__codelineno-23-2"></a>ssh-copy-id<span class="w"> </span>usuario@192.168.56.10
+</code></pre></div>
+<p>En Windows, donde no existe <code>ssh-copy-id</code>, se puede copiar la clave con PowerShell:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-24-1" id="__codelineno-24-1" name="__codelineno-24-1"></a><span class="nb">type </span><span class="nv">$env:USERPROFILE</span><span class="p">\.</span><span class="n">ssh</span><span class="p">\</span><span class="n">id_ed25519</span><span class="p">.</span><span class="n">pub</span> <span class="p">|</span> <span class="n">ssh</span> <span class="n">usuario</span><span class="nv">@192</span><span class="p">.</span><span class="n">168</span><span class="p">.</span><span class="n">56</span><span class="p">.</span><span class="n">10</span> <span class="s2">"mkdir -p ~/.ssh &amp;&amp; cat &gt;&gt; ~/.ssh/authorized_keys"</span>
+</code></pre></div>
+</li>
+<li>
+<p>Para copiar ficheros entre el anfitrión y la VM se usa <code>scp</code>:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-25-1" id="__codelineno-25-1" name="__codelineno-25-1"></a>scp<span class="w"> </span>-r<span class="w"> </span>./mi-web<span class="w"> </span>usuario@192.168.56.10:/home/usuario/
+</code></pre></div>
+</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Editar el código de la VM desde tu editor</p>
+<p>La extensión <strong>Remote - SSH</strong> de Visual Studio Code permite abrir carpetas de la VM y editar los ficheros como si estuvieran en tu equipo, usando la terminal integrada sobre la propia VM. El uso avanzado de SSH (fichero <code>~/.ssh/config</code>, seguridad del servidor) se estudia en la UD07.</p>
+</div>
+<h4 id="83-introduccion-a-vagrant-opcional">8.3. Introducción a Vagrant (opcional)<a class="headerlink" href="#83-introduccion-a-vagrant-opcional" title="Permanent link">¶</a></h4>
+<p>Crear y configurar una VM a mano lleva tiempo y cada persona puede acabar con un entorno ligeramente distinto. <strong>Vagrant</strong>, de HashiCorp, automatiza este proceso: describe la VM en un fichero de texto llamado <code>Vagrantfile</code> y la crea con un solo comando, usando VirtualBox (u otro hipervisor) por debajo.</p>
+<blockquote>
+<p><strong>Vagrant</strong> es una herramienta para crear entornos de desarrollo virtualizados <strong>reproducibles</strong>: cualquier persona del equipo obtiene exactamente la misma VM a partir del mismo <code>Vagrantfile</code>.</p>
+</blockquote>
+<p>Conceptos básicos:</p>
+<ul>
+<li><strong>Box:</strong> una imagen base de VM ya preparada (por ejemplo, <code>bento/ubuntu-24.04</code>), que se descarga del catálogo público de Vagrant.</li>
+<li><strong>Vagrantfile:</strong> fichero, escrito en Ruby, que describe la VM: box, red, recursos, carpetas compartidas y aprovisionamiento.</li>
+<li><strong>Provider:</strong> el hipervisor que ejecuta la VM (VirtualBox por defecto).</li>
+<li><strong>Provisioning (aprovisionamiento):</strong> instrucciones que se ejecutan al crear la VM para instalar y configurar software automáticamente.</li>
+</ul>
+<p>Ejemplo de <code>Vagrantfile</code> que crea un servidor LAMP:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-26-1" id="__codelineno-26-1" name="__codelineno-26-1"></a><span class="no">Vagrant</span><span class="o">.</span><span class="n">configure</span><span class="p">(</span><span class="s2">"2"</span><span class="p">)</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="o">|</span><span class="n">config</span><span class="o">|</span>
+<a href="#__codelineno-26-2" id="__codelineno-26-2" name="__codelineno-26-2"></a><span class="w">  </span><span class="n">config</span><span class="o">.</span><span class="n">vm</span><span class="o">.</span><span class="n">box</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"bento/ubuntu-24.04"</span>
+<a href="#__codelineno-26-3" id="__codelineno-26-3" name="__codelineno-26-3"></a><span class="w">  </span><span class="n">config</span><span class="o">.</span><span class="n">vm</span><span class="o">.</span><span class="n">hostname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"lamp"</span>
+<a href="#__codelineno-26-4" id="__codelineno-26-4" name="__codelineno-26-4"></a><span class="w">  </span><span class="n">config</span><span class="o">.</span><span class="n">vm</span><span class="o">.</span><span class="n">network</span><span class="w"> </span><span class="s2">"private_network"</span><span class="p">,</span><span class="w"> </span><span class="ss">ip</span><span class="p">:</span><span class="w"> </span><span class="s2">"192.168.56.20"</span>
+<a href="#__codelineno-26-5" id="__codelineno-26-5" name="__codelineno-26-5"></a><span class="w">  </span><span class="n">config</span><span class="o">.</span><span class="n">vm</span><span class="o">.</span><span class="n">network</span><span class="w"> </span><span class="s2">"forwarded_port"</span><span class="p">,</span><span class="w"> </span><span class="ss">guest</span><span class="p">:</span><span class="w"> </span><span class="mi">80</span><span class="p">,</span><span class="w"> </span><span class="ss">host</span><span class="p">:</span><span class="w"> </span><span class="mi">8080</span>
+<a href="#__codelineno-26-6" id="__codelineno-26-6" name="__codelineno-26-6"></a><span class="w">  </span><span class="n">config</span><span class="o">.</span><span class="n">vm</span><span class="o">.</span><span class="n">synced_folder</span><span class="w"> </span><span class="s2">"./www"</span><span class="p">,</span><span class="w"> </span><span class="s2">"/var/www/html"</span>
+<a href="#__codelineno-26-7" id="__codelineno-26-7" name="__codelineno-26-7"></a>
+<a href="#__codelineno-26-8" id="__codelineno-26-8" name="__codelineno-26-8"></a><span class="w">  </span><span class="n">config</span><span class="o">.</span><span class="n">vm</span><span class="o">.</span><span class="n">provider</span><span class="w"> </span><span class="s2">"virtualbox"</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="o">|</span><span class="n">vb</span><span class="o">|</span>
+<a href="#__codelineno-26-9" id="__codelineno-26-9" name="__codelineno-26-9"></a><span class="w">    </span><span class="n">vb</span><span class="o">.</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"vagrant-lamp"</span>
+<a href="#__codelineno-26-10" id="__codelineno-26-10" name="__codelineno-26-10"></a><span class="w">    </span><span class="n">vb</span><span class="o">.</span><span class="n">memory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1024</span>
+<a href="#__codelineno-26-11" id="__codelineno-26-11" name="__codelineno-26-11"></a><span class="w">    </span><span class="n">vb</span><span class="o">.</span><span class="n">cpus</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<a href="#__codelineno-26-12" id="__codelineno-26-12" name="__codelineno-26-12"></a><span class="w">  </span><span class="k">end</span>
+<a href="#__codelineno-26-13" id="__codelineno-26-13" name="__codelineno-26-13"></a>
+<a href="#__codelineno-26-14" id="__codelineno-26-14" name="__codelineno-26-14"></a><span class="w">  </span><span class="n">config</span><span class="o">.</span><span class="n">vm</span><span class="o">.</span><span class="n">provision</span><span class="w"> </span><span class="s2">"shell"</span><span class="p">,</span><span class="w"> </span><span class="ss">inline</span><span class="p">:</span><span class="w"> </span><span class="o">&lt;&lt;-</span><span class="dl">SHELL</span>
+<a href="#__codelineno-26-15" id="__codelineno-26-15" name="__codelineno-26-15"></a><span class="sh">    apt-get update</span>
+<a href="#__codelineno-26-16" id="__codelineno-26-16" name="__codelineno-26-16"></a><span class="sh">    apt-get install -y apache2 mariadb-server php libapache2-mod-php php-mysql</span>
+<a href="#__codelineno-26-17" id="__codelineno-26-17" name="__codelineno-26-17"></a><span class="dl">  SHELL</span>
+<a href="#__codelineno-26-18" id="__codelineno-26-18" name="__codelineno-26-18"></a><span class="k">end</span>
+</code></pre></div>
+<p>Comandos principales:</p>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>vagrant init bento/ubuntu-24.04</code></td>
+<td>Crea un <code>Vagrantfile</code> básico en la carpeta actual</td>
+</tr>
+<tr>
+<td><code>vagrant up</code></td>
+<td>Descarga la box si hace falta, crea la VM y la aprovisiona</td>
+</tr>
+<tr>
+<td><code>vagrant ssh</code></td>
+<td>Abre una sesión SSH en la VM sin configurar nada</td>
+</tr>
+<tr>
+<td><code>vagrant halt</code></td>
+<td>Apaga la VM</td>
+</tr>
+<tr>
+<td><code>vagrant reload --provision</code></td>
+<td>Reinicia la VM aplicando los cambios del <code>Vagrantfile</code></td>
+</tr>
+<tr>
+<td><code>vagrant status</code></td>
+<td>Muestra el estado de la VM</td>
+</tr>
+<tr>
+<td><code>vagrant destroy</code></td>
+<td>Borra la VM (el <code>Vagrantfile</code> se conserva)</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid"><code>flowchart LR
+    V[Vagrantfile&lt;br/&gt;en el repositorio] -- vagrant up --&gt; B[Descarga la box]
+    B --&gt; C[Crea la VM&lt;br/&gt;en VirtualBox]
+    C --&gt; P[Aprovisiona:&lt;br/&gt;instala Apache, PHP...]
+    P --&gt; L[Servidor listo&lt;br/&gt;vagrant ssh]</code></pre>
+<div class="admonition note">
+<p class="admonition-title">Vagrant frente a Docker</p>
+<p>Vagrant crea <strong>máquinas virtuales completas</strong> y es útil cuando necesitas un sistema operativo entero (por ejemplo, para practicar la administración del servidor). Para empaquetar y desplegar solo la aplicación, hoy es más habitual usar <strong>contenedores</strong> con Docker y Docker Compose (<a href="../../../A1/">Anexo 1</a>).</p>
+</div>
+<hr/>
+<h3 id="9-practicas">9. Prácticas<a class="headerlink" href="#9-practicas" title="Permanent link">¶</a></h3>
+<h4 id="91-instalar-ubuntu-server-y-windows-en-virtualbox">9.1. Instalar Ubuntu Server y Windows en VirtualBox<a class="headerlink" href="#91-instalar-ubuntu-server-y-windows-en-virtualbox" title="Permanent link">¶</a></h4>
+<h4 id="92-red-entre-dos-maquinas-virtuales">9.2. Red entre dos máquinas virtuales<a class="headerlink" href="#92-red-entre-dos-maquinas-virtuales" title="Permanent link">¶</a></h4>
+<h4 id="93-snapshots-y-recuperacion-ante-un-fallo">9.3. Snapshots y recuperación ante un fallo<a class="headerlink" href="#93-snapshots-y-recuperacion-ante-un-fallo" title="Permanent link">¶</a></h4>
+<hr/>
+<h3 id="10-resumen-final">10. Resumen final<a class="headerlink" href="#10-resumen-final" title="Permanent link">¶</a></h3>
+<ul>
+<li>La virtualización permite ejecutar varios sistemas operativos aislados en un mismo equipo físico; el <strong>hipervisor</strong> reparte los recursos del <strong>anfitrión</strong> entre los <strong>invitados</strong>.</li>
+<li>Los hipervisores de <strong>tipo 1</strong> (ESXi, Proxmox, Hyper-V) se instalan sobre el hardware y se usan en servidores; los de <strong>tipo 2</strong> (VirtualBox, VMware Workstation) se instalan sobre un sistema operativo y se usan en puestos de trabajo. Los <strong>contenedores</strong> comparten el núcleo del anfitrión y son mucho más ligeros, pero no virtualizan un sistema completo.</li>
+<li>Para virtualizar hay que tener activas en la UEFI las extensiones <strong>Intel VT-x</strong> o <strong>AMD-V</strong> y repartir con cuidado la RAM, las vCPU y el disco, dejando siempre margen al anfitrión.</li>
+<li>En VirtualBox, una VM se define por su hardware virtual y sus discos (VDI, VMDK, VHD, dinámicos o fijos), y su conectividad depende del <strong>modo de red</strong>: NAT, red NAT, puente, red interna o solo anfitrión.</li>
+<li>Las <strong>instantáneas</strong>, los <strong>clones</strong> y la exportación <strong>OVA</strong> facilitan probar, replicar y compartir VM, y un servidor LAMP o LEMP en una VM, administrado por <strong>SSH</strong> o creado con <strong>Vagrant</strong>, es un entorno de pruebas realista para el desarrollo web.</li>
+</ul>
+<hr/>
+<h3 id="11-referencias">11. Referencias<a class="headerlink" href="#11-referencias" title="Permanent link">¶</a></h3>
+<ul>
+<li><a href="https://www.virtualbox.org/manual/">Manual de usuario de Oracle VirtualBox</a></li>
+<li><a href="https://www.virtualbox.org/wiki/Downloads">Descargas de VirtualBox</a></li>
+<li><a href="https://learn.microsoft.com/es-es/windows-server/virtualization/hyper-v/hyper-v-overview">Documentación de Microsoft sobre Hyper-V (en español)</a></li>
+<li><a href="https://pve.proxmox.com/pve-docs/">Documentación de Proxmox VE</a></li>
+<li><a href="https://netplan.readthedocs.io/">Documentación de Netplan</a></li>
+<li><a href="https://ubuntu.com/server/docs">Documentación oficial de Ubuntu Server</a></li>
+<li><a href="https://developer.hashicorp.com/vagrant/docs">Documentación de Vagrant</a></li>
+</ul>
+<p><strong>Fecha de actualización:</strong> 30/11/2026</p>
+<form class="md-feedback" hidden="" name="feedback">
+<fieldset>
+<legend class="md-feedback__title">
+        ¿Te ha sido útil la página?
+      </legend>
+<div class="md-feedback__inner">
+<div class="md-feedback__list">
+<button class="md-feedback__icon md-icon" data-md-value="1" title="Me ha sido de utilidad." type="submit">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 12a8 8 0 0 0-8-8 8 8 0 0 0-8 8 8 8 0 0 0 8 8 8 8 0 0 0 8-8m2 0a10 10 0 0 1-10 10A10 10 0 0 1 2 12 10 10 0 0 1 12 2a10 10 0 0 1 10 10M10 9.5c0 .8-.7 1.5-1.5 1.5S7 10.3 7 9.5 7.7 8 8.5 8s1.5.7 1.5 1.5m7 0c0 .8-.7 1.5-1.5 1.5S14 10.3 14 9.5 14.7 8 15.5 8s1.5.7 1.5 1.5m-5 7.73c-1.75 0-3.29-.73-4.19-1.81L9.23 14c.45.72 1.52 1.23 2.77 1.23s2.32-.51 2.77-1.23l1.42 1.42c-.9 1.08-2.44 1.81-4.19 1.81"></path></svg>
+</button>
+<button class="md-feedback__icon md-icon" data-md-value="0" title="La página podría mejorar." type="submit">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 12a8 8 0 0 0-8-8 8 8 0 0 0-8 8 8 8 0 0 0 8 8 8 8 0 0 0 8-8m2 0a10 10 0 0 1-10 10A10 10 0 0 1 2 12 10 10 0 0 1 12 2a10 10 0 0 1 10 10m-6.5-4c.8 0 1.5.7 1.5 1.5s-.7 1.5-1.5 1.5-1.5-.7-1.5-1.5.7-1.5 1.5-1.5M10 9.5c0 .8-.7 1.5-1.5 1.5S7 10.3 7 9.5 7.7 8 8.5 8s1.5.7 1.5 1.5m2 4.5c1.75 0 3.29.72 4.19 1.81l-1.42 1.42C14.32 16.5 13.25 16 12 16s-2.32.5-2.77 1.23l-1.42-1.42C8.71 14.72 10.25 14 12 14"></path></svg>
+</button>
+</div>
+<div class="md-feedback__note">
+<div data-md-value="1" hidden="">
+              
+              
+                
+              
+              
+              
+                
+                
+              
+              Gracias por tu feedback!
+            </div>
+<div data-md-value="0" hidden="">
+              
+              
+                
+              
+              
+              
+                
+                
+              
+              Gracias por tu feedback! Ayúdame a mejorarla usando este formulario. <a href="https://forms.gle/bBtzHfjb41unBb5o9" target="_blank">feedback form</a>.
+            </div>
+</div>
+</div>
+</fieldset>
+</form>
+</article>
+</div>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+<button class="md-top md-icon" data-md-component="top" hidden="" type="button">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Volver al principio
+</button>
+</main>
+<footer class="md-footer">
+<div class="md-footer-meta md-typeset">
+<div class="md-footer-meta__inner md-grid">
+<div class="md-copyright">
+<div class="md-copyright__highlight">
+      2026 Jose Manuel Gonzalez Castillo - Licencia CC BY-NC-SA
+    </div>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.tracking", "navigation.expand", "navigation.indexes", "navigation.top", "content.tooltips", "search.suggest", "search.highlight", "search.share", "content.code.annotate"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": {"etiqueta": "etiqueta"}, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": {"provider": "mike"}}</script>
+<script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+</body>
+</html>
