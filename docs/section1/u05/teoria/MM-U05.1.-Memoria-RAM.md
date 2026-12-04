@@ -110,6 +110,33 @@ Para mejorar la eficiencia, la RAM usa:
 
 En resumen, la RAM es rápida cuando **se accede a datos cercanos** (misma fila/banco) y más lenta cuando hay muchos saltos entre filas. Por eso el rendimiento real depende tanto de cómo el sistema operativo y los programas organizan los datos en memoria.
 
+#### Esquema: cómo se lee un dato
+
+Podemos imaginar un banco como una **estantería**: cada **fila** es un cajón, cada **columna** es una carpeta dentro del cajón y el **buffer de fila** es la mesa donde se deja el cajón abierto.
+
+```mermaid
+flowchart TD
+    A["1. La CPU pide un dato"] --> B["2. El controlador de memoria<br/>localiza banco, fila y columna"]
+    B --> C{"3. ¿Está ya abierta<br/>esa fila en el banco?"}
+    C -- "Sí (rápido)" --> F["5. Leer la columna<br/>en el buffer de fila"]
+    C -- "No, el banco está libre" --> E["4. Activar la fila:<br/>se copia al buffer (tRCD)"]
+    C -- "No, hay otra fila abierta (lento)" --> D["Cerrar la fila anterior<br/>(precarga, tRP)"]
+    D --> E
+    E --> F
+    F --> G["6. Enviar una ráfaga de datos<br/>consecutivos (tras la latencia CL)"]
+    G --> H["7. La CPU recibe los datos"]
+```
+
+| En la estantería | En la memoria RAM |
+|---|---|
+| Elegir una estantería | Seleccionar el **banco** |
+| Sacar un cajón y ponerlo en la mesa | **Activar la fila** |
+| Coger una carpeta del cajón abierto | **Leer la columna** |
+| Coger varias carpetas seguidas | **Ráfaga** (*burst*) |
+| Guardar el cajón para sacar otro | **Precarga** (cerrar la fila) |
+
+---
+
 ### 3.1. Tabla comparativa de generaciones DDR
 
 La siguiente tabla resume datos clave de **todas las generaciones DDR**. Los valores son **estándares o rangos habituales** (pueden variar por fabricante o plataforma).
