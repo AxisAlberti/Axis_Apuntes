@@ -232,6 +232,16 @@ Los módulos de RAM se fabrican en distintos formatos. En sobremesa se usan **DI
 </figure>
 
 <figure markdown="1">
+  ![Dos caras de un módulo DDR5 UDIMM de 16 GB junto a una regla: una cara con los chips de memoria y el circuito de alimentación, y la otra sin chips](assets/ram/ddr5_udimm_escala.jpg)
+  <figcaption>Módulo DDR5 UDIMM por sus dos caras, con una regla de 10 cm como escala. Se aprecia el circuito de alimentación (PMIC) en el centro. Fuente: Wikimedia Commons.</figcaption>
+</figure>
+
+<figure markdown="1">
+  ![Módulo de memoria DDR5 de formato SO-DIMM para portátil, con etiqueta negra y la muesca desplazada en los contactos](assets/ram/ddr5_sodimm_kingston.jpg)
+  <figcaption>Módulo DDR5 en formato SO-DIMM, el tamaño reducido que se usa en portátiles. Fuente: Wikimedia Commons.</figcaption>
+</figure>
+
+<figure markdown="1">
  ![](assets/ram/sodimm_modules.jpg)
  <figcaption>Ejemplos de módulos SO-DIMM. Fuente: Wikimedia Commons.</figcaption>
 </figure>
@@ -259,6 +269,11 @@ El siguiente esquema representa un módulo **DDR5 con registro y buffers de dato
 | **CLK** (reloj) | Señal que sincroniza todas las operaciones. |
 | **Memory Controller** (controlador de memoria) | Circuito que gestiona las lecturas y escrituras. No está en el módulo: normalmente va integrado en la CPU. |
 | **Contactos** (franja amarilla) | Pines que conectan el módulo con la ranura de la placa base. |
+
+<figure markdown="1">
+  ![Vista ampliada del circuito de gestión de alimentación de un módulo DDR5, con el chip central rodeado de condensadores y bobinas](assets/ram/ddr5_pmic.jpg)
+  <figcaption>Circuito de alimentación (PMIC) de un módulo DDR5: el chip central, con las bobinas y los condensadores que regulan el voltaje. Fuente: Wikimedia Commons.</figcaption>
+</figure>
 
 ---
 
@@ -623,6 +638,9 @@ Pasos típicos:
 - Módulo DIMM DDR4: <https://commons.wikimedia.org/wiki/File:RAM_Module_(SDRAM-DDR4).jpg> – Autor: ElooKoN. Licencia: CC BY-SA 4.0.
 - Módulo DDR5 UDIMM: <https://commons.wikimedia.org/wiki/File:DDR5_SDRAM_IMGP6295_smial_wp.jpg> – Autor: Smial. Licencia: Licencia Arte Libre (FAL).
 - Módulos SO-DIMM: <https://commons.wikimedia.org/wiki/File:Assorted_SO-DIMM_Modules.jpg> – Autor: Urban Versis 32. Licencia: CC BY-SA 4.0.
+- Módulo DDR5 UDIMM por sus dos caras: <https://commons.wikimedia.org/wiki/File:DDR5_SDRAM_(with_scale)_IMGP6298_smial_wp.jpg> – Autor: Smial. Licencia: Licencia Arte Libre (FAL).
+- Módulo DDR5 SO-DIMM: <https://commons.wikimedia.org/wiki/File:Kingston_FURY_Impact_DDR5_SO-DIMM_Laptop_Memory_32GB_Module_-_front_view.jpg> – Autor: ITEagle Europe - Sebastiaan Broekhoven. Licencia: CC BY-SA 4.0.
+- Circuito de alimentación (PMIC) de un módulo DDR5: <https://commons.wikimedia.org/wiki/File:PMIC_chip_from_Hynix_DDR5.jpg> – Autor: Bubba73. Licencia: CC BY-SA 4.0.
 - Muescas por tipo de módulo: <https://commons.wikimedia.org/wiki/File:DIMM_IMGP5807_ABCDEF_smial_wp.jpg> – Autor: smial. Licencia: Licencia Arte Libre (FAL).
 - Ranuras de doble canal: <https://commons.wikimedia.org/wiki/File:Dual_channel_slots.jpg> – Autor: Matrix87. Licencia: Dominio público.
 - Módulos RDIMM ECC: <https://commons.wikimedia.org/wiki/File:Samsung_8GB_DDR4-2400_ECC_Registered_RDIMM_M393A1G40EB1-CRC0Q_-_front_view.jpg> – Autor: ITEagle Europe - Sebastiaan Broekhoven. Licencia: CC BY-SA 4.0.
