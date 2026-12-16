@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1000" height="520" fill="#ffffff"/>
+  <text x="500" y="34" text-anchor="middle" font-size="24" font-weight="bold" fill="#222">Memoria asíncrona y memoria síncrona</text>
+  <rect x="30" y="60" width="450" height="430" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
+  <text x="255" y="92" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">Asíncrona</text>
+  <text x="255" y="116" text-anchor="middle" font-size="14" fill="#444">Responde a las señales de control cuando llegan</text>
+  <polyline points="60,200 130,200 130,160 250,160 250,200 440,200" fill="none" stroke="#d84315" stroke-width="3"/>
+  <text x="60" y="150" font-size="14" fill="#d84315">Señal de control</text>
+  <polyline points="60,300 190,300 190,260 330,260 330,300 440,300" fill="none" stroke="#1e88e5" stroke-width="3"/>
+  <text x="60" y="250" font-size="14" fill="#1e88e5">Dato de salida</text>
+  <line x1="130" y1="330" x2="330" y2="330" stroke="#444" stroke-width="2"/>
+  <text x="230" y="352" text-anchor="middle" font-size="14" fill="#444">Tiempo de espera propio de la memoria</text>
+  <text x="255" y="400" text-anchor="middle" font-size="14" fill="#333">La CPU debe esperar a que la memoria termine.</text>
+  <text x="255" y="424" text-anchor="middle" font-size="14" fill="#333">No hay reloj común que lo coordine.</text>
+  <text x="255" y="462" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">Ejemplos: DRAM FPM y EDO</text>
+  <rect x="520" y="60" width="450" height="430" rx="10" fill="#f1f8e9" stroke="#7cb342" stroke-width="2"/>
+  <text x="745" y="92" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">Síncrona</text>
+  <text x="745" y="116" text-anchor="middle" font-size="14" fill="#444">Todo se coordina con la señal de reloj del bus</text>
+  <polyline points="550,200 580,200 580,160 630,160 630,200 680,200 680,160 730,160 730,200 780,200 780,160 830,160 830,200 880,200 880,160 930,160 930,200 940,200" fill="none" stroke="#d84315" stroke-width="3"/>
+  <text x="550" y="150" font-size="14" fill="#d84315">Señal de reloj</text>
+  <polyline points="550,300 630,300 630,260 780,260 780,300 940,300" fill="none" stroke="#1e88e5" stroke-width="3"/>
+  <text x="550" y="250" font-size="14" fill="#1e88e5">Dato de salida</text>
+  <g stroke="#888" stroke-dasharray="4 4"><line x1="630" y1="140" x2="630" y2="320"/><line x1="780" y1="140" x2="780" y2="320"/></g>
+  <text x="705" y="350" text-anchor="middle" font-size="14" fill="#444">Los datos cambian en instantes marcados por el reloj</text>
+  <text x="745" y="400" text-anchor="middle" font-size="14" fill="#333">La CPU sabe en qué ciclo llegará el dato.</text>
+  <text x="745" y="424" text-anchor="middle" font-size="14" fill="#333">Permite encadenar peticiones y trabajar en ráfagas.</text>
+  <text x="745" y="462" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">Ejemplos: SDRAM y DDR1 a DDR5</text>
+</svg>

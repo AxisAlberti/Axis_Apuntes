@@ -1,9 +1,8 @@
 site/
 /scripts
 
-# Permitir versionado de cuestionarios GIFT
-!*.gift
-!**/*.gift
+# No subir cuestionarios GIFT
+*.gift
 /*.py
 *.py
 src/*.py

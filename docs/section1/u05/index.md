@@ -12,7 +12,7 @@ Esta unidad explica que es la memoria RAM, como funciona y que parametros import
 
 ## Enlace principal
 
-- [MM U05.1. Memoria RAM](teoria/MM-U05.1.-Memoria-RAM.md)
+- [MM U05. Memorias](teoria/MM-U05.-Memorias.md)
 
 ## Presentación
 

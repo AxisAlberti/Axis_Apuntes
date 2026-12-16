@@ -33,7 +33,7 @@ nav:
     - Presentacion: section1/u04/slides/U04-slides.html
   - Unidad 05 - Memoria RAM:
     - section1/u05/index.md
-    - MM U05.1. Memoria RAM: section1/u05/teoria/MM-U05.1.-Memoria-RAM.md
+    - MM U05. Memorias: section1/u05/teoria/MM-U05.-Memorias.md
     - Presentacion: section1/u05/slides/U05-slides.html
   - Unidad 06 - CMOS y UEFI:
     - section1/u06/index.md

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1000" height="520" fill="#ffffff"/>
+  <text x="500" y="36" text-anchor="middle" font-size="24" font-weight="bold" fill="#222">Clasificación de las memorias</text>
+  <g stroke="#666" stroke-width="2" fill="none">
+    <path d="M500 100 V120 H300 V140"/><path d="M500 120 H820 V140"/>
+    <path d="M300 200 V222 H115 V245"/><path d="M300 222 H430 V245"/>
+    <path d="M430 305 V325 H335 V345"/><path d="M430 325 H525 V345"/>
+    <path d="M820 200 V245"/>
+  </g>
+  <rect x="400" y="60" width="200" height="40" rx="8" fill="#37474f"/>
+  <text x="500" y="86" text-anchor="middle" font-size="18" font-weight="bold" fill="#fff">Memorias</text>
+  <rect x="190" y="140" width="220" height="60" rx="8" fill="#d84315"/>
+  <text x="300" y="166" text-anchor="middle" font-size="18" font-weight="bold" fill="#fff">Volátiles</text>
+  <text x="300" y="188" text-anchor="middle" font-size="13" fill="#fff">Pierden el contenido sin energía</text>
+  <rect x="710" y="140" width="220" height="60" rx="8" fill="#00897b"/>
+  <text x="820" y="166" text-anchor="middle" font-size="18" font-weight="bold" fill="#fff">No volátiles</text>
+  <text x="820" y="188" text-anchor="middle" font-size="13" fill="#fff">Conservan el contenido sin energía</text>
+  <rect x="20" y="245" width="190" height="60" rx="8" fill="#f9a825"/>
+  <text x="115" y="271" text-anchor="middle" font-size="17" font-weight="bold" fill="#222">Estáticas (SRAM)</text>
+  <text x="115" y="291" text-anchor="middle" font-size="13" fill="#222">No necesitan refresco</text>
+  <rect x="320" y="245" width="220" height="60" rx="8" fill="#7cb342"/>
+  <text x="430" y="271" text-anchor="middle" font-size="17" font-weight="bold" fill="#1b1b1b">Dinámicas (DRAM)</text>
+  <text x="430" y="291" text-anchor="middle" font-size="13" fill="#1b1b1b">Necesitan refresco</text>
+  <rect x="20" y="345" width="190" height="60" rx="8" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
+  <path d="M115 305 V345" stroke="#666" stroke-width="2"/>
+  <text x="115" y="371" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">Cachés L1, L2 y L3</text>
+  <text x="115" y="391" text-anchor="middle" font-size="13" fill="#444">Dentro del procesador</text>
+  <rect x="245" y="345" width="180" height="60" rx="8" fill="#f1f8e9" stroke="#7cb342" stroke-width="2"/>
+  <text x="335" y="371" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">Asíncronas</text>
+  <text x="335" y="391" text-anchor="middle" font-size="13" fill="#444">FPM y EDO (antiguas)</text>
+  <rect x="435" y="345" width="180" height="60" rx="8" fill="#f1f8e9" stroke="#7cb342" stroke-width="2"/>
+  <text x="525" y="371" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">Síncronas</text>
+  <text x="525" y="391" text-anchor="middle" font-size="13" fill="#444">SDRAM y DDR1 a DDR5</text>
+  <rect x="710" y="245" width="220" height="160" rx="8" fill="#e0f2f1" stroke="#00897b" stroke-width="2"/>
+  <text x="820" y="274" text-anchor="middle" font-size="16" font-weight="bold" fill="#222">Ejemplos</text>
+  <text x="820" y="302" text-anchor="middle" font-size="14" fill="#333">ROM, PROM, EPROM, EEPROM</text>
+  <text x="820" y="326" text-anchor="middle" font-size="14" fill="#333">Memoria flash (NOR y NAND)</text>
+  <text x="820" y="350" text-anchor="middle" font-size="14" fill="#333">SSD y unidades NVMe</text>
+  <text x="820" y="374" text-anchor="middle" font-size="14" fill="#333">Firmware BIOS/UEFI</text>
+  <text x="500" y="452" text-anchor="middle" font-size="15" fill="#444">La RAM del equipo es DRAM síncrona: es volátil, dinámica y síncrona.</text>
+  <text x="500" y="478" text-anchor="middle" font-size="15" fill="#444">La caché de la CPU es SRAM: es volátil y estática.</text>
+</svg>
