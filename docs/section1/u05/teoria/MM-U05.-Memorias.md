@@ -632,6 +632,18 @@ Pasos típicos:
 
 ---
 
+## 19. Recursos
+
+Búsquedas de vídeos en YouTube sobre las diferencias entre M.2, SSD, NVMe y SATA. Antes de usar un vídeo, comprueba que explique que **M.2 es el formato y el conector**, **NVMe es el protocolo sobre PCIe**, **SATA es otra interfaz (con el protocolo AHCI)** y que **un SSD M.2 puede ser SATA o NVMe**.
+
+- Búsqueda general: <https://www.youtube.com/results?search_query=SSD+M.2+SATA+vs+NVMe+diferencias+explicado>
+- Hardware 360: <https://www.youtube.com/results?search_query=SSD+SATA+vs+NVMe+vs+M.2+%C2%BFcu%C3%A1l+es+la+diferencia+Hardware+360>
+- Dekraken: <https://www.youtube.com/results?search_query=SSD+M.2+NVMe+vs+SATA+%C2%BFcu%C3%A1l+es+la+diferencia+Dekraken>
+- Tecnología Fácil: <https://www.youtube.com/results?search_query=SSD+M.2+NVMe+vs+SATA+Tecnolog%C3%ADa+F%C3%A1cil>
+- Nate Gentile: <https://www.youtube.com/results?search_query=M.2+SATA+NVMe+diferencias+Nate+Gentile>
+
+---
+
 ## Fuentes de las imágenes
 
 - Ranuras DIMM en una placa base: <https://commons.wikimedia.org/wiki/File:Four_SDRAM_DIMM_slots_on_a_computer_motherboard.jpg> – Autor: Project Kei. Licencia: CC BY-SA 4.0.
