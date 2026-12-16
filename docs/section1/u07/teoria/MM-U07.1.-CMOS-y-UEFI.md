@@ -1,19 +1,19 @@
 ---
-title: "UD 06 - 6.1 CMOS y UEFI"
+title: "UD 07 - 7.1 CMOS y UEFI"
 description: "CMOS y UEFI"
 summary: "CMOS y UEFI"
 authors:
     - Jose Manuel Gonzalez Castillo
 date: 2025-10-01
 icon: "material/file-document-outline"
-permalink: /mm/u06/6-1-cmos-y-uefi
+permalink: /mm/u07/7-1-cmos-y-uefi
 categories:
     - "MON"
 tags:
     - "cmos"
 ---
 
-## TEMA 6. CMOS
+## TEMA 7. CMOS
 
 
 ## 1. Introducción a la memoria CMOS
@@ -232,3 +232,5 @@ La memoria CMOS, aunque pequeña y resistente, puede presentar ciertos problemas
 **RECOMENDABLE DIRÍA CASI OBLIGATORIO RESETEAR CMOS CUANDO SE MANIPULE ALGÚN COMPONENTE**
 
 ---
+
+**Fecha de actualización:** 16/12/2026

@@ -1,19 +1,19 @@
 ---
-title: "UD 07 - 7.1 Almacenamiento"
+title: "UD 06 - 6.1 Almacenamiento"
 description: "Almacenamiento"
 summary: "Almacenamiento"
 authors:
     - Jose Manuel Gonzalez Castillo
 date: 2025-10-01
 icon: "material/file-document-outline"
-permalink: /mm/u07/7-1-almacenamiento
+permalink: /mm/u06/6-1-almacenamiento
 categories:
     - "MON"
 tags:
     - "almacenamiento"
 ---
 
-## TEMA 7. DISPOSITIVOS ALMACENAMIENTO
+## TEMA 6. DISPOSITIVOS ALMACENAMIENTO
 
 
 
@@ -669,3 +669,5 @@ La **memoria persistente** (PMem) es una tecnología que une la velocidad de la 
 - [SSD NVMe M.2 PCIe - Transferencias rápidas - Crucial](https://www.crucial.es/ssd-nvme-m2-pcie)
 
 ---
+
+**Fecha de actualización:** 16/12/2026

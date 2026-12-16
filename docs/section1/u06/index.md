@@ -1,21 +1,21 @@
-# Unidad 06 - CMOS y UEFI
+# Unidad 06 - Almacenamiento
 
 ## Resumen de la unidad
 
-En esta unidad se estudian la memoria CMOS y el firmware (BIOS/UEFI), su relacion y su papel durante el arranque del equipo. Tambien se abordan ajustes comunes y situaciones de mantenimiento.
+Esta unidad cubre las tecnologias de almacenamiento mas usadas (HDD, SSD y variantes), sus interfaces y sus diferencias clave. El objetivo es tomar buenas decisiones de montaje y mejora.
 
 ## Que aprenderas
 
-- Diferenciar CMOS, BIOS y UEFI
-- Entender que configuraciones se guardan y por que
-- Aplicar acciones basicas de diagnostico y reseteo
+- Comparar HDD, SSD SATA y SSD NVMe
+- Entender interfaces y formatos fisicos
+- Evaluar rendimiento, capacidad y coste
 
 ## Enlace principal
 
-- [MM U06.1. CMOS y UEFI](teoria/MM-U06.1.-CMOS-y-UEFI.md)
+- [MM U06.1. Almacenamiento](teoria/MM-U06.1.-Almacenamiento.md)
 
 ## Presentación
 
-- [U06 - CMOS y UEFI](slides/U06-slides.html)
+- [U06 - Almacenamiento](slides/U06-slides.html)
 
-**Fecha de actualización:** 30/04/2026
+**Fecha de actualización:** 16/12/2026

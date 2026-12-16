@@ -35,13 +35,13 @@ nav:
     - section1/u05/index.md
     - MM U05. Memorias: section1/u05/teoria/MM-U05.-Memorias.md
     - Presentacion: section1/u05/slides/U05-slides.html
-  - Unidad 06 - CMOS y UEFI:
+  - Unidad 06 - Almacenamiento:
     - section1/u06/index.md
-    - MM U06.1. CMOS y UEFI: section1/u06/teoria/MM-U06.1.-CMOS-y-UEFI.md
+    - MM U06.1. Almacenamiento: section1/u06/teoria/MM-U06.1.-Almacenamiento.md
     - Presentacion: section1/u06/slides/U06-slides.html
-  - Unidad 07 - Almacenamiento:
+  - Unidad 07 - CMOS y UEFI:
     - section1/u07/index.md
-    - MM U07.1. Almacenamiento: section1/u07/teoria/MM-U07.1.-Almacenamiento.md
+    - MM U07.1. CMOS y UEFI: section1/u07/teoria/MM-U07.1.-CMOS-y-UEFI.md
     - Presentacion: section1/u07/slides/U07-slides.html
   - Unidad 08 - Microprocesadores:
     - section1/u08/index.md

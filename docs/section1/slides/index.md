@@ -8,8 +8,8 @@ Presentaciones HTML disponibles para las unidades y anexos de Montaje y Mantenim
 - [U03 - Chipset](../u03/slides/U03-slides.html)
 - [U04 - Buses de entrada/salida (E/S)](../u04/slides/U04-slides.html)
 - [U05 - Memoria RAM](../u05/slides/U05-slides.html)
-- [U06 - CMOS y UEFI](../u06/slides/U06-slides.html)
-- [U07 - Almacenamiento](../u07/slides/U07-slides.html)
+- [U06 - Almacenamiento](../u06/slides/U06-slides.html)
+- [U07 - CMOS y UEFI](../u07/slides/U07-slides.html)
 - [U08 - Microprocesadores](../u08/slides/U08-slides.html)
 - [U09 - Tarjetas gráficas](../u09/slides/U09-slides.html)
 - [U10 - Mantenimiento de equipos informáticos](../u10/slides/U10-slides.html)
@@ -25,4 +25,4 @@ Presentaciones HTML disponibles para las unidades y anexos de Montaje y Mantenim
 - [A6 - BIOS, UEFI y proceso de encendido](../A6/slides/A6-slides.html)
 - [A7 - Intel vs AMD](../A7/slides/A7-slides.html)
 
-**Fecha de actualización:** 10/11/2026
+**Fecha de actualización:** 16/12/2026

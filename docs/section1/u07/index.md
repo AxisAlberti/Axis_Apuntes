@@ -1,21 +1,21 @@
-# Unidad 07 - Almacenamiento
+# Unidad 07 - CMOS y UEFI
 
 ## Resumen de la unidad
 
-Esta unidad cubre las tecnologias de almacenamiento mas usadas (HDD, SSD y variantes), sus interfaces y sus diferencias clave. El objetivo es tomar buenas decisiones de montaje y mejora.
+En esta unidad se estudian la memoria CMOS y el firmware (BIOS/UEFI), su relacion y su papel durante el arranque del equipo. Tambien se abordan ajustes comunes y situaciones de mantenimiento.
 
 ## Que aprenderas
 
-- Comparar HDD, SSD SATA y SSD NVMe
-- Entender interfaces y formatos fisicos
-- Evaluar rendimiento, capacidad y coste
+- Diferenciar CMOS, BIOS y UEFI
+- Entender que configuraciones se guardan y por que
+- Aplicar acciones basicas de diagnostico y reseteo
 
 ## Enlace principal
 
-- [MM U07.1. Almacenamiento](teoria/MM-U07.1.-Almacenamiento.md)
+- [MM U07.1. CMOS y UEFI](teoria/MM-U07.1.-CMOS-y-UEFI.md)
 
 ## Presentación
 
-- [U07 - Almacenamiento](slides/U07-slides.html)
+- [U07 - CMOS y UEFI](slides/U07-slides.html)
 
-**Fecha de actualización:** 30/04/2026
+**Fecha de actualización:** 16/12/2026
