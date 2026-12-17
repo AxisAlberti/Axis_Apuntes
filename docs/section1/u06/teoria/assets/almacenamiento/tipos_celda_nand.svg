@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" font-family="Helvetica, Arial, sans-serif">
+<rect width="1000" height="640" fill="#fff"/>
+<text x="500" y="34" text-anchor="middle" font-size="24" font-weight="bold" fill="#222">Niveles de carga de una celda NAND según su tipo</text>
+<rect x="20" y="60" width="960" height="115" rx="8" fill="#fafafa" stroke="#ddd"/>
+<text x="40" y="98" font-size="26" font-weight="bold" fill="#2e7d32">SLC</text>
+<text x="40" y="122" font-size="14" fill="#333">1 bit por celda</text>
+<text x="40" y="142" font-size="14" fill="#333">2 niveles de carga</text>
+<line x1="240" y1="138" x2="960" y2="138" stroke="#555" stroke-width="2"/>
+<path d="M393.5,138 C413.9,138 410.5,86 427.5,86 S441.1,138 461.5,138 Z" fill="#2e7d32" fill-opacity="0.75" stroke="#2e7d32"/>
+<text x="427.5" y="155" text-anchor="middle" font-size="13" fill="#222">1</text>
+<path d="M748.5,138 C768.9,138 765.5,86 782.5,86 S796.1,138 816.5,138 Z" fill="#2e7d32" fill-opacity="0.75" stroke="#2e7d32"/>
+<text x="782.5" y="155" text-anchor="middle" font-size="13" fill="#222">0</text>
+<rect x="20" y="185" width="960" height="115" rx="8" fill="#fafafa" stroke="#ddd"/>
+<text x="40" y="223" font-size="26" font-weight="bold" fill="#f9a825">MLC</text>
+<text x="40" y="247" font-size="14" fill="#333">2 bits por celda</text>
+<text x="40" y="267" font-size="14" fill="#333">4 niveles de carga</text>
+<line x1="240" y1="263" x2="960" y2="263" stroke="#555" stroke-width="2"/>
+<path d="M304.8,263 C325.1,263 321.8,211 338.8,211 S352.4,263 372.8,263 Z" fill="#f9a825" fill-opacity="0.75" stroke="#f9a825"/>
+<text x="338.8" y="280" text-anchor="middle" font-size="13" fill="#222">11</text>
+<path d="M482.2,263 C502.6,263 499.2,211 516.2,211 S529.9,263 550.2,263 Z" fill="#f9a825" fill-opacity="0.75" stroke="#f9a825"/>
+<text x="516.2" y="280" text-anchor="middle" font-size="13" fill="#222">10</text>
+<path d="M659.8,263 C680.1,263 676.8,211 693.8,211 S707.4,263 727.8,263 Z" fill="#f9a825" fill-opacity="0.75" stroke="#f9a825"/>
+<text x="693.8" y="280" text-anchor="middle" font-size="13" fill="#222">00</text>
+<path d="M837.2,263 C857.6,263 854.2,211 871.2,211 S884.9,263 905.2,263 Z" fill="#f9a825" fill-opacity="0.75" stroke="#f9a825"/>
+<text x="871.2" y="280" text-anchor="middle" font-size="13" fill="#222">01</text>
+<rect x="20" y="310" width="960" height="115" rx="8" fill="#fafafa" stroke="#ddd"/>
+<text x="40" y="348" font-size="26" font-weight="bold" fill="#ef6c00">TLC</text>
+<text x="40" y="372" font-size="14" fill="#333">3 bits por celda</text>
+<text x="40" y="392" font-size="14" fill="#333">8 niveles de carga</text>
+<line x1="240" y1="388" x2="960" y2="388" stroke="#555" stroke-width="2"/>
+<path d="M260.6,388 C280.9,388 277.5,336 294.4,336 S307.9,388 328.1,388 Z" fill="#ef6c00" fill-opacity="0.75" stroke="#ef6c00"/>
+<text x="294.4" y="405" text-anchor="middle" font-size="13" fill="#222">111</text>
+<path d="M349.4,388 C369.6,388 366.3,336 383.1,336 S396.6,388 416.9,388 Z" fill="#ef6c00" fill-opacity="0.75" stroke="#ef6c00"/>
+<text x="383.1" y="405" text-anchor="middle" font-size="13" fill="#222">110</text>
+<path d="M438.1,388 C458.4,388 455.0,336 471.9,336 S485.4,388 505.6,388 Z" fill="#ef6c00" fill-opacity="0.75" stroke="#ef6c00"/>
+<text x="471.9" y="405" text-anchor="middle" font-size="13" fill="#222">100</text>
+<path d="M526.9,388 C547.1,388 543.8,336 560.6,336 S574.1,388 594.4,388 Z" fill="#ef6c00" fill-opacity="0.75" stroke="#ef6c00"/>
+<text x="560.6" y="405" text-anchor="middle" font-size="13" fill="#222">101</text>
+<path d="M615.6,388 C635.9,388 632.5,336 649.4,336 S662.9,388 683.1,388 Z" fill="#ef6c00" fill-opacity="0.75" stroke="#ef6c00"/>
+<text x="649.4" y="405" text-anchor="middle" font-size="13" fill="#222">001</text>
+<path d="M704.4,388 C724.6,388 721.3,336 738.1,336 S751.6,388 771.9,388 Z" fill="#ef6c00" fill-opacity="0.75" stroke="#ef6c00"/>
+<text x="738.1" y="405" text-anchor="middle" font-size="13" fill="#222">000</text>
+<path d="M793.1,388 C813.4,388 810.0,336 826.9,336 S840.4,388 860.6,388 Z" fill="#ef6c00" fill-opacity="0.75" stroke="#ef6c00"/>
+<text x="826.9" y="405" text-anchor="middle" font-size="13" fill="#222">010</text>
+<path d="M881.9,388 C902.1,388 898.8,336 915.6,336 S929.1,388 949.4,388 Z" fill="#ef6c00" fill-opacity="0.75" stroke="#ef6c00"/>
+<text x="915.6" y="405" text-anchor="middle" font-size="13" fill="#222">011</text>
+<rect x="20" y="435" width="960" height="115" rx="8" fill="#fafafa" stroke="#ddd"/>
+<text x="40" y="473" font-size="26" font-weight="bold" fill="#c62828">QLC</text>
+<text x="40" y="497" font-size="14" fill="#333">4 bits por celda</text>
+<text x="40" y="517" font-size="14" fill="#333">16 niveles de carga</text>
+<line x1="240" y1="513" x2="960" y2="513" stroke="#555" stroke-width="2"/>
+<path d="M255.3,513 C265.4,513 263.8,461 272.2,461 S278.9,513 289.1,513 Z" fill="#c62828" fill-opacity="0.75" stroke="#c62828"/>
+<text x="272.2" y="530" text-anchor="middle" font-size="10" fill="#222">1111</text>
+<path d="M299.7,513 C309.8,513 308.1,461 316.6,461 S323.3,513 333.4,513 Z" fill="#c62828" fill-opacity="0.75" stroke="#c62828"/>
+<text x="316.6" y="530" text-anchor="middle" font-size="10" fill="#222">1110</text>
+<path d="M344.1,513 C354.2,513 352.5,461 360.9,461 S367.7,513 377.8,513 Z" fill="#c62828" fill-opacity="0.75" stroke="#c62828"/>
+<text x="360.9" y="530" text-anchor="middle" font-size="10" fill="#222">1100</text>
+<path d="M388.4,513 C398.6,513 396.9,461 405.3,461 S412.1,513 422.2,513 Z" fill="#c62828" fill-opacity="0.75" stroke="#c62828"/>
+<text x="405.3" y="530" text-anchor="middle" font-size="10" fill="#222">1101</text>
+<path d="M432.8,513 C442.9,513 441.3,461 449.7,461 S456.4,513 466.6,513 Z" fill="#c62828" fill-opacity="0.75" stroke="#c62828"/>
+<text x="449.7" y="530" text-anchor="middle" font-size="10" fill="#222">1001</text>
+<path d="M477.2,513 C487.3,513 485.6,461 494.1,461 S500.8,513 510.9,513 Z" fill="#c62828" fill-opacity="0.75" stroke="#c62828"/>
+<text x="494.1" y="530" text-anchor="middle" font-size="10" fill="#222">1000</text>
+<path d="M521.6,513 C531.7,513 530.0,461 538.4,461 S545.2,513 555.3,513 Z" fill="#c62828" fill-opacity="0.75" stroke="#c62828"/>
+<text x="538.4" y="530" text-anchor="middle" font-size="10" fill="#222">1010</text>
+<path d="M566.0,513 C576.1,513 574.4,461 582.8,461 S589.6,513 599.7,513 Z" fill="#c62828" fill-opacity="0.75" stroke="#c62828"/>
+<text x="582.8" y="530" text-anchor="middle" font-size="10" fill="#222">1011</text>
+<path d="M610.3,513 C620.4,513 618.8,461 627.2,461 S633.9,513 644.0,513 Z" fill="#c62828" fill-opacity="0.75" stroke="#c62828"/>
+<text x="627.2" y="530" text-anchor="middle" font-size="10" fill="#222">0011</text>
+<path d="M654.7,513 C664.8,513 663.1,461 671.6,461 S678.3,513 688.4,513 Z" fill="#c62828" fill-opacity="0.75" stroke="#c62828"/>
+<text x="671.6" y="530" text-anchor="middle" font-size="10" fill="#222">0010</text>
+<path d="M699.1,513 C709.2,513 707.5,461 715.9,461 S722.7,513 732.8,513 Z" fill="#c62828" fill-opacity="0.75" stroke="#c62828"/>
+<text x="715.9" y="530" text-anchor="middle" font-size="10" fill="#222">0000</text>
+<path d="M743.5,513 C753.6,513 751.9,461 760.3,461 S767.1,513 777.2,513 Z" fill="#c62828" fill-opacity="0.75" stroke="#c62828"/>
+<text x="760.3" y="530" text-anchor="middle" font-size="10" fill="#222">0001</text>
+<path d="M787.8,513 C797.9,513 796.3,461 804.7,461 S811.4,513 821.5,513 Z" fill="#c62828" fill-opacity="0.75" stroke="#c62828"/>
+<text x="804.7" y="530" text-anchor="middle" font-size="10" fill="#222">0101</text>
+<path d="M832.2,513 C842.3,513 840.6,461 849.1,461 S855.8,513 865.9,513 Z" fill="#c62828" fill-opacity="0.75" stroke="#c62828"/>
+<text x="849.1" y="530" text-anchor="middle" font-size="10" fill="#222">0100</text>
+<path d="M876.6,513 C886.7,513 885.0,461 893.4,461 S900.2,513 910.3,513 Z" fill="#c62828" fill-opacity="0.75" stroke="#c62828"/>
+<text x="893.4" y="530" text-anchor="middle" font-size="10" fill="#222">0110</text>
+<path d="M921.0,513 C931.1,513 929.4,461 937.8,461 S944.6,513 954.7,513 Z" fill="#c62828" fill-opacity="0.75" stroke="#c62828"/>
+<text x="937.8" y="530" text-anchor="middle" font-size="10" fill="#222">0111</text>
+<text x="620" y="578" text-anchor="middle" font-size="14" fill="#444">Eje: tensión umbral de la celda. Bajo cada pico, el valor binario que representa.</text>
+<text x="500" y="610" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">Más niveles = más capacidad por celda, pero menos margen entre ellos: más lentitud, más errores y menos ciclos de escritura.</text>
+</svg>

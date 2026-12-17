@@ -334,17 +334,18 @@ Un **HDD** almacena datos usando **magnetismo** sobre **platos** que **giran** a
 # Cronología de la evolución de las memorias ROM a vNAND (NVMe)
 
 ## Años 1950-1960: Inicios de la Memoria ROM
-- **1956:** Primeras memorias ROM (Read Only Memory)
+- **Años 50-60:** Primeras memorias ROM (Read Only Memory)
   - Usadas para almacenar instrucciones básicas de arranque.
   - Solo lectura, programadas de fábrica, no modificables.
-
-## Años 1970: Aparición de PROM, EPROM y EEPROM
-- **1971:** **PROM** (Programmable ROM)
+- **1956:** **PROM** (Programmable ROM), concebida por Wen Tsing Chow
   - Programable una única vez por el usuario.
-- **1972:** **EPROM** (Erasable Programmable ROM)
+
+## Años 1970: Aparición de EPROM y EEPROM
+- **1971:** **EPROM** (Erasable Programmable ROM), inventada por Dov Frohman en Intel
   - Puede borrarse con luz ultravioleta y reprogramarse varias veces.
-- **1978:** **EEPROM** (Electrically Erasable Programmable ROM)
+- **Años 70:** **EEPROM** (Electrically Erasable Programmable ROM)
   - Permite borrado y reprogramación eléctricamente, más flexible.
+  - Hubo prototipos en 1972 y la patente de la EEPROM de puerta flotante es de 1977. Los primeros productos comerciales se sitúan entre 1978 y 1980, según la fuente.
 
 ## Años 1980-1990: Primeras memorias Flash
 - **1984:** Invento de la memoria **Flash** (Toshiba)
@@ -352,10 +353,11 @@ Un **HDD** almacena datos usando **magnetismo** sobre **platos** que **giran** a
 - **Finales de los 80:** Desarrollo de memorias **NOR** y **NAND Flash**
   - **Flash NOR** para código de ejecución rápido.
   - **Flash NAND** para almacenamiento de datos masivo (base para USB y SSD).
+- **1991:** Primeras unidades de estado sólido con memoria flash (SanDisk), aún muy caras y de poca capacidad.
 
 ## Años 2000: Expansión de SSD y NAND
-- **2003:** Primeras SSD comerciales basadas en **NAND Flash**
-  - Rápidas, sin partes móviles, resistente a golpes y vibraciones.
+- **Mediados de los 2000:** Las SSD basadas en **NAND Flash** llegan al mercado de consumo
+  - Rápidas, sin partes móviles, resistentes a golpes y vibraciones.
   - Empiezan a popularizarse en servidores y PCs.
 
 ## Años 2010: Llega la 3D NAND y la vNAND
@@ -365,7 +367,8 @@ Un **HDD** almacena datos usando **magnetismo** sobre **platos** que **giran** a
 - **2014-2017:** SSDs con 3D NAND/vNAND accesibles en mercado masivo.
 
 ## Presente: NVMe y almacenamiento ultra-rápido
-- **2016 en adelante:** Explosión de NVMe
+- **2011:** Se publica la versión 1.0 de la especificación **NVMe** (1 de marzo).
+- **Mediados de la década de 2010 en adelante:** Explosión de las unidades NVMe
   - Memorias **vNAND** y **3D NAND** aprovechando el protocolo NVMe (Non-Volatile Memory Express).
   - Conexión directa a PCIe, superando SATA en velocidad y latencia.
   - Implantación en estaciones de trabajo, portátiles y servidores modernos.
@@ -405,6 +408,27 @@ Existen varios tipos de celdas según la cantidad de bits almacenados:
 > [Diferencia entre SLC, MLC, TLC y NAND 3D en unidades flash USB, SSD y tarjetas de memoria](https://www.kingston.com/es/blog/pc-performance/difference-between-slc-mlc-tlc-3d-nand "Documentación oficial")
 
 
+### Comparativa de los tipos de celda
+
+Cada celda guarda varios bits distinguiendo distintos **niveles de carga**. Cuantos más bits por celda, más niveles hay que diferenciar dentro del mismo rango de tensión, así que cada nivel queda más cerca del siguiente.
+
+<figure markdown="1">
+  ![Gráfico con los niveles de carga de una celda SLC (2 niveles), MLC (4), TLC (8) y QLC (16), cada uno con el valor binario que representa](assets/almacenamiento/tipos_celda_nand.svg)
+  <figcaption>Niveles de carga de una celda NAND según su tipo. Esquema propio.</figcaption>
+</figure>
+
+| | **SLC** | **MLC** | **TLC** | **QLC** |
+|---|---|---|---|---|
+| **Bits por celda** | 1 | 2 | 3 | 4 |
+| **Niveles de carga** | 2 | 4 | 8 | 16 |
+| **Ciclos de escritura (orden de magnitud)** | 50.000 – 100.000 | 3.000 – 10.000 | 1.000 – 3.000 | Unos 1.000 o menos |
+| **Velocidad de escritura** | Muy alta | Alta | Media | Baja |
+| **Coste por GB** | Muy alto | Alto | Medio | Bajo |
+| **Capacidad por chip** | Menor | Media | Alta | La mayor |
+| **Uso típico** | Servidores y entornos industriales | Equipos profesionales (en desuso) | La mayoría de SSD de consumo | SSD de gran capacidad y poca escritura |
+
+> Los ciclos de escritura son aproximados y dependen del fabricante y de la generación de la memoria. Está en desarrollo la celda **PLC** (5 bits por celda, 32 niveles), que lleva esta idea todavía más lejos.
+
 ### Funcionamiento: Escritura y lectura en las celdas
 
 - **Lectura:**  
@@ -420,6 +444,15 @@ La escritura implica aplicar voltajes precisos para establecer la carga eléctri
 </div>
 
 ---
+
+### Partes internas de un SSD
+
+Un SSD no es solo un conjunto de chips de memoria. El **controlador** es el componente que reparte las escrituras, corrige errores y traduce las direcciones que pide el sistema operativo a las posiciones reales de la memoria. Los chips NAND se conectan al controlador por varios **canales** que trabajan en paralelo, y por eso un SSD con más chips suele ser más rápido.
+
+<figure markdown="1">
+  ![Diagrama de un SSD con la interfaz, el controlador con sus funciones, la memoria DRAM opcional y cuatro canales de chips NAND](assets/almacenamiento/ssd_interior.svg)
+  <figcaption>Partes internas de un SSD. Esquema propio.</figcaption>
+</figure>
 
 ### Tabla comparativa: SSD vs HDD
 
@@ -463,7 +496,7 @@ Las memorias flash son dispositivos de almacenamiento no volátil basados en tec
 ### Historia y evolución
 
 - **1984:** Invento de la memoria flash (Toshiba), primero utilizada en tarjetas y pequeños módulos.
-- **Finales de los 90:** Popularización de los **pendrives USB** (llamados también unidades flash USB o "memorias USB"), que combinan memoria flash NAND con un controlador y conectividad USB.
+- **Año 2000:** Aparecen en el mercado los **pendrives USB** (llamados también unidades flash USB o "memorias USB"), que combinan memoria flash NAND con un controlador y conectividad USB.
 - **Siglo XXI:** Incremento exponencial de capacidad y velocidad; aparición de USB 3.0, 3.1 y 3.2, permitiendo transferencias comparables a unidades SSD externas.
 
 ### Tabla comparativa: Memoria flash/USB vs. otras tecnologías
@@ -523,8 +556,8 @@ En discos grabables (CD-R, DVD±R, HD DVD-R, BD-R), el láser modifica la capa p
 |----------------|--------------|----------------|------------------|-----------------------|
 | **Capacidad**  | 700 MB       | 4.7 GB (1 capa)| 15-30 GB         | 25 GB (1 capa), 50 GB (2), 100 GB (triple) |
 | **Diámetro**   | 12 cm        | 12 cm          | 12 cm            | 12 cm                 |
-| **Longitud de onda láser** | 780 nm (rojo) | 650 nm (rojo)     | 405 nm (azul)         | 405 nm (azul-violeta)|
-| **Velocidad de lectura/escritura** | 150 KB/s - 7.2 MB/s | 1.3 MB/s - 16 MB/s    | ~36 MB/s              | 36 MB/s (1x), hasta 128 MB/s (4x) |
+| **Longitud de onda láser** | 780 nm (infrarrojo) | 650 nm (rojo)     | 405 nm (azul)         | 405 nm (azul-violeta)|
+| **Velocidad de lectura/escritura** | 150 KB/s - 7.2 MB/s | 1.3 MB/s - 16 MB/s    | ~4,5 MB/s (1x)        | 4,5 MB/s (1x), hasta unos 18 MB/s (4x) |
 | **Tipos**      | CD-ROM, CD-R, CD-RW | DVD-ROM, DVD±R, DVD±RW, DVD-RAM | HD DVD-ROM, HD DVD-R, HD DVD-RW | BD-ROM, BD-R, BD-RE           |
 | **Durabilidad**| Alta (si tratan bien)| Alta, sensible a rayaduras | Alta, sensible      | Alta, sensible a rayaduras     |
 | **Portabilidad**| Muy alta     | Muy alta       | Muy alta          | Muy alta                |
@@ -557,17 +590,21 @@ En discos grabables (CD-R, DVD±R, HD DVD-R, BD-R), el láser modifica la capa p
 
 ### 3.1. Almacenamiento basado en memoria persistente (PMem)
 
-La **memoria persistente** (PMem) es una tecnología que une la velocidad de la RAM con la capacidad de guardar datos tras apagado, como ocurre en discos duros. Esto se logra gracias a módulos de memoria especiales (ej. Intel Optane), capaces de acceder a la información de forma muy rápida, casi igual que la RAM tradicional, pero manteniéndola incluso si el sistema se apaga.  
-**Ventajas**:
+La **memoria persistente** (PMem) es una tecnología que une la velocidad de la RAM con la capacidad de guardar datos tras apagado, como ocurre en discos duros. Se logró con módulos especiales como **Intel Optane**, que accedían a la información casi tan rápido como la RAM tradicional pero la mantenían incluso sin energía.  
+
+> **Tecnología descatalogada:** Intel abandonó el negocio de Optane en 2022, por lo que ya no se desarrolla ni se recomienda para equipos nuevos. Hoy se estudia como ejemplo de memoria persistente y como antecedente de otras propuestas, como la **memoria CXL**, que amplía la capacidad de memoria de los servidores mediante el bus CXL.
+
+**Ventajas que ofrecía**:
 - Lectura/escritura ultrarrápidas.
 - Menor latencia respecto a SSD tradicionales.
 - Persistencia ante interrupción de energía.
+
 **Aplicaciones**:
 - Servidores con alta carga de trabajo.
 - Bases de datos transaccionales.
 - Virtualización, permitiendo migración rápida de máquinas sin perder datos.
 
-*Ejemplo práctico*: Un servidor con PMem puede restaurar el estado de una base de datos tras un reinicio en segundos, evitando largos procesos de recuperación.
+*Ejemplo práctico*: Un servidor con PMem podía restaurar el estado de una base de datos tras un reinicio en segundos, evitando largos procesos de recuperación.
 
 ### 3.2. Unidades NVMe, NVMe over Fabrics y tecnologías asociadas
 
@@ -575,6 +612,11 @@ La **memoria persistente** (PMem) es una tecnología que une la velocidad de la 
 
 - **NVMe (Non-Volatile Memory Express)** es un protocolo de comunicación optimizado específicamente para unidades de estado sólido (SSD) modernas. Aprovecha la alta velocidad del bus PCI Express (PCIe) para transferir datos mucho más rápido que los antiguos protocolos para discos duros como SATA o SAS.
 - NVMe soporta múltiples colas de comandos (hasta 64,000 por cola) y operaciones simultáneas, lo que mejora la eficiencia en entornos multitarea, virtualización y uso intensivo de datos.
+
+<figure markdown="1">
+  ![Diagrama comparando el camino de los datos de un SSD SATA, que pasa por el chipset y el cable SATA, con el de un SSD NVMe, que usa líneas PCIe directas](assets/almacenamiento/ruta_sata_vs_nvme.svg)
+  <figcaption>Camino de los datos de un SSD SATA y de un SSD NVMe. Esquema propio.</figcaption>
+</figure>
 
 #### b) Protocolo PCIe (Peripheral Component Interconnect Express)
 
@@ -586,9 +628,17 @@ La **memoria persistente** (PMem) es una tecnología que une la velocidad de la 
 
 - Las memorias flash tradicionales (NAND plano) tenían limitaciones físicas al miniaturizar, ya que todas las celdas se disponían sobre una sola superficie.
 - **V-NAND** o **Vertical NAND** (también llamada **3D NAND**) soluciona este problema apilando las celdas de memoria en múltiples capas verticales, formando una especie de rascacielos de celdas.
-    - En 2025 se comercializan chips con más de 200 capas, lo que permite aumentar drásticamente la capacidad y la durabilidad sin aumentar el tamaño físico del chip.
+    - En 2025 se comercializan chips con más de 200 capas y algunos fabricantes ya alcanzan las 300, lo que permite aumentar drásticamente la capacidad y la durabilidad sin aumentar el tamaño físico del chip.
     - Esto reduce el coste por GB y mejora la eficiencia energética y la longevidad del dispositivo (menos desgaste por escritura).
 - La disposición en 3D también permite mejorar el paralelismo interno de los discos, ya que varios canales pueden operar de manera independiente entre capas.
+
+<figure markdown="1">
+  ![Comparación entre NAND plana, con una sola capa de celdas, y 3D NAND, con celdas apiladas en capas atravesadas por canales verticales](assets/almacenamiento/nand_2d_vs_3d.svg)
+  <figcaption>NAND plana frente a 3D NAND. Esquema propio.</figcaption>
+</figure>
+
+- En la 3D NAND las celdas son más grandes que las de las últimas NAND planas, por lo que cada una soporta más ciclos de escritura. Gracias a esto, los fabricantes pudieron ofrecer unidades **TLC** y **QLC** fiables.
+- Muchos fabricantes sustituyen la puerta flotante por una capa de **trampa de carga** (*charge trap*) que también retiene los electrones, pero resulta más fácil de apilar.
 
 #### d) Concepto de bancos de almacenamiento 3D
 
@@ -618,6 +668,35 @@ La **memoria persistente** (PMem) es una tecnología que une la velocidad de la 
     - Menor latencia de acceso.
     - Mejor soporte para cargas de trabajo concurrentes y virtualización.
 - **SAS** (Serial Attached SCSI) sigue siendo útil en entornos empresariales, pero NVMe ofrece mejor rendimiento y menor consumo en la mayoría de escenarios.
+
+#### Tipos de celda en las unidades NVMe
+
+- La mayoría de los SSD NVMe de consumo usan **TLC**, que equilibra precio, capacidad y duración. Los modelos de gran capacidad y bajo precio usan **QLC**, y la **SLC** queda para entornos profesionales.
+- Para compensar la lentitud de escritura de TLC y QLC, muchos SSD dedican una parte de sus celdas a funcionar **como si fueran SLC**, guardando solo 1 bit por celda. Esa **caché SLC** absorbe las escrituras rápidas.
+- Cuando la caché SLC se llena, por ejemplo al copiar un archivo muy grande, la velocidad de escritura **cae de golpe** hasta la velocidad real de la celda TLC o QLC. Por eso la velocidad anunciada no siempre se mantiene en escrituras largas.
+
+#### Formatos físicos de las unidades NVMe
+
+Las unidades NVMe se fabrican en varios formatos:
+
+- **M.2:** el más habitual en portátiles y sobremesas. La longitud va en el nombre: **2230**, **2242**, **2260**, **2280** o **22110** (22 mm de ancho y esa longitud en milímetros).
+- **Tarjeta PCIe:** se inserta en una ranura PCIe de la placa base. Es común en servidores y estaciones de trabajo.
+- **U.2:** formato de 2,5 pulgadas que se conecta con cable. Se usa en servidores.
+
+<figure markdown="1">
+  ![Dos SSD sostenidos en una mano: uno en formato mSATA, a la izquierda, y otro en formato M.2, a la derecha, más estrecho y con el conector en uno de sus extremos](assets/almacenamiento/m2_vs_msata.jpg)
+  <figcaption>Un SSD mSATA (izquierda) y uno M.2 (derecha). Fuente: Wikimedia Commons.</figcaption>
+</figure>
+
+<figure markdown="1">
+  ![SSD NVMe en formato M.2 2230 con una tarjeta microSD encima para comparar el tamaño](assets/almacenamiento/m2_2230_microsd.jpg)
+  <figcaption>SSD NVMe M.2 2230 con una tarjeta microSD encima como referencia de tamaño. Fuente: Wikimedia Commons.</figcaption>
+</figure>
+
+<figure markdown="1">
+  ![SSD NVMe en formato de tarjeta PCIe con un gran disipador negro y un soporte metálico](assets/almacenamiento/nvme_tarjeta_pcie.jpg)
+  <figcaption>SSD NVMe en formato de tarjeta PCIe con disipador. Fuente: Wikimedia Commons.</figcaption>
+</figure>
 
 #### f) NVMe over Fabrics (NVMe-oF)
 
@@ -667,6 +746,16 @@ La **memoria persistente** (PMem) es una tecnología que une la velocidad de la 
 - [¿Qué es la 3D NAND y cómo funciona? - Pure Storage](https://www.purestorage.com/es/knowledge/what-is-3d-nand.html)
 - [PCI express, qué es y por qué es lo mejor para los SSD - PCComponentes](https://www.pccomponentes.com/ssd-pci-express-que-es-y-por-que-es-lo-mejor-para-los-ssd) 
 - [SSD NVMe M.2 PCIe - Transferencias rápidas - Crucial](https://www.crucial.es/ssd-nvme-m2-pcie)
+
+---
+
+## Fuentes de las imágenes
+
+- Un SSD mSATA y uno M.2: <https://commons.wikimedia.org/wiki/File:M.2_and_mSATA_SSDs_comparison.jpg> – Autor: Anand Lal Shimpi (anandtech.com). Licencia: CC BY-SA 4.0.
+- SSD NVMe M.2 2230 con una tarjeta microSD: <https://commons.wikimedia.org/wiki/File:M.2_2230_M-key_SSD_in_comparison_with_Micro-SD_card.jpg> – Autor: Phiarc. Licencia: CC BY-SA 4.0.
+- SSD NVMe en tarjeta PCIe: <https://commons.wikimedia.org/wiki/File:HGST_SN150_NVMe_flash_SSD,_PCI-E_add-in_card.jpg> – Autor: Dmitry Nosachev. Licencia: CC BY-SA 4.0.
+- Niveles de carga de una celda NAND, NAND plana frente a 3D NAND, camino de los datos SATA y NVMe, y partes internas de un SSD: esquemas propios.
+- Corte físico de un HDD, magnetización longitudinal y perpendicular, pistas y sectores de un HDD, celda SLC, acciones de una celda NAND, disco óptico y arquitectura 3D NAND: imágenes ya incluidas en el repositorio; no constan la fuente original, el autor ni la licencia.
 
 ---
 
