@@ -13,8 +13,6 @@ tags:
     - "almacenamiento"
 ---
 
-## UNIDAD 6. DISPOSITIVOS ALMACENAMIENTO
-
 
 
 

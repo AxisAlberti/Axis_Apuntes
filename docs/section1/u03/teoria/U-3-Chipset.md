@@ -13,8 +13,6 @@ tags:
     - "chipset"
 ---
 
-## UD 03. CHIPSET
-
 
 ---
 

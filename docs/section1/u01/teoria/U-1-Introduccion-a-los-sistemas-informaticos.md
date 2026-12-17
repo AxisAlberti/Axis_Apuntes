@@ -13,8 +13,6 @@ tags:
     - "introduccion"
 ---
 
-## UNIDAD 1. INTRODUCCIÓN
-
 ## Objetivos de aprendizaje
 
 - Identificar los componentes basicos de un sistema informatico.

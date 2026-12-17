@@ -14,8 +14,6 @@ tags:
     - "conexiones"
 ---
 
-## UD 04. BUSES DE ENTRADA/SALIDA (E/S)
-
 ## Objetivos de aprendizaje
 
 - Explicar qué es un bus, sus parámetros (ancho, velocidad, ancho de banda) y sus topologías.

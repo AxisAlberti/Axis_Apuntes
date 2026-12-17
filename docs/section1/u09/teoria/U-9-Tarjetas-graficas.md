@@ -14,8 +14,6 @@ tags:
     - "tarjeta-grafica"
 ---
 
-## UNIDAD 9. TARJETAS GRÁFICAS
-
 ---
 
 # Objetivos de aprendizaje

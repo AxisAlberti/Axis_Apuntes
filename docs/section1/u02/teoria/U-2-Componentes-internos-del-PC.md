@@ -13,8 +13,6 @@ tags:
     - "componentes"
 ---
 
-## UD 02. COMPONENTES INTERNOS
-
 
 ## Objetivos de aprendizaje
 

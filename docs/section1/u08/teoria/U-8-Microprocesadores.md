@@ -13,8 +13,6 @@ tags:
     - "microprocesadores"
 ---
 
-## UNIDAD 8. MICROPROCESADOR
-
 ### Consulta también  [Guia Eleccion](../../A4/teoria/A4-Guia-para-elegir-procesador.md).
 ### Nomenclatura procesadores  [Sufijos](../../A5/teoria/A5-Nomenclatura-de-procesadores.md).
 ### Arquitectura [Arquitectura](../../A1/teoria/A1-Arquitecturas-de-procesadores.md)

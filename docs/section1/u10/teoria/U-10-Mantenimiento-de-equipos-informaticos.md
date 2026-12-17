@@ -15,8 +15,6 @@ tags:
     - "cmos"
 ---
 
-## UNIDAD 10. MANTENIMIENTO DE EQUIPOS INFORMATICOS
-
 ---
 
 # Objetivos de aprendizaje

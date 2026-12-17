@@ -13,8 +13,6 @@ tags:
     - "cmos"
 ---
 
-## UNIDAD 7. CMOS
-
 
 ## 1. Introducción a la memoria CMOS
 #  Vocabulario

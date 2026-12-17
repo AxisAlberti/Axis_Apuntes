@@ -18,8 +18,6 @@ tags:
     - "NVMe"
 ---
 
-## UNIDAD 5. MEMORIAS
-
 En este tema se estudian las **memorias** de un equipo informático: las cachés del procesador, la **RAM**, las memorias de solo lectura (**ROM**) y sus derivadas, la memoria **flash** y la evolución que llevó de la ROM a las unidades **NVMe**. La RAM se desarrolla con más detalle porque es el componente que un técnico instala y sustituye con más frecuencia.
 
 ---
