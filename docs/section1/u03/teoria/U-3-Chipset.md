@@ -13,6 +13,7 @@ tags:
     - "chipset"
 ---
 
+En esta unidad se estudia el chipset, el conjunto de circuitos de la placa base que conecta la CPU con la memoria, el almacenamiento y los periféricos. Verás su evolución del Northbridge/Southbridge al PCH, su arquitectura, la compatibilidad de sockets y CPU, y las conexiones de PCI Express, almacenamiento, USB, redes y audio.
 
 ---
 
@@ -302,4 +303,4 @@ CPU ==PCIe 4.0 x4==> Promontory 21 (chip 1) ==PCIe 4.0 x4==> Promontory 21 (chip
 
 ---
 
-**Fecha de actualización:** 01/12/2026
+**Fecha de actualización:** 17/12/2026

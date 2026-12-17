@@ -15,7 +15,7 @@ tags:
     - software
 ---
 
-## 6.3. Utilidades para el mantenimiento
+Esta unidad recopila las utilidades de software que se usan en un taller para mantener equipos: diagnóstico y monitorización, copias de seguridad y arranque, particionado y recuperación, seguridad, redes y herramientas del sistema en Windows y Linux. Aprenderás cuándo usar cada una y con qué criterios elegirlas.
 
 En un taller real, el software de mantenimiento es tan importante como las herramientas fisicas. Esta unidad recopila utilidades actuales, tanto libres como con licencia, y explica cuando usarlas y como instalarlas de forma segura.
 
@@ -572,4 +572,4 @@ A la hora de elegir software, se recomienda:
 !!! note "Origen del contenido"
     Tema adaptado del módulo Montaje y Mantenimiento de Equipos (U11).
 
-**Fecha de actualización:** 30/11/2026
+**Fecha de actualización:** 17/12/2026

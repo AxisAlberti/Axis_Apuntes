@@ -17,7 +17,7 @@ tags:
     - "vagrant"
 ---
 
-## 8.1. Máquinas virtuales
+Esta unidad explica la virtualización y las máquinas virtuales. Verás los tipos de virtualización, los requisitos de hardware, cómo instalar VirtualBox y crear y configurar una máquina virtual (incluida la red), cómo gestionarlas y su utilidad en el desarrollo web.
 
 Como desarrollador web necesitarás probar tu aplicación en un servidor Linux aunque trabajes en Windows o macOS, comprobar cómo se ve una web en otro sistema operativo o montar una base de datos sin ensuciar tu equipo. Las **máquinas virtuales** permiten hacer todo esto en un único ordenador: cada una se comporta como un equipo independiente, con su propio sistema operativo, su disco y su tarjeta de red. En esta unidad aprenderás cómo funciona la virtualización y a usar VirtualBox para crear tu propio laboratorio de pruebas.
 
@@ -939,4 +939,4 @@ flowchart LR
 - [Documentación oficial de Ubuntu Server](https://ubuntu.com/server/docs)
 - [Documentación de Vagrant](https://developer.hashicorp.com/vagrant/docs)
 
-**Fecha de actualización:** 30/11/2026
+**Fecha de actualización:** 17/12/2026

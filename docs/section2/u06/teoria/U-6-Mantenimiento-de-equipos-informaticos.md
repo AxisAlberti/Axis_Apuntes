@@ -16,7 +16,9 @@ tags:
     - "cmos"
 ---
 
-## 6.2. Mantenimiento de equipos informáticos
+# U6 - Mantenimiento de equipos informáticos
+
+Esta unidad presenta el mantenimiento de equipos informáticos: sus tipos (preventivo, predictivo y correctivo) y las tareas habituales. Verás el papel de la BIOS, el UEFI y la CMOS, la limpieza y el control térmico, la comprobación de cables, la sustitución de pasta térmica, el diagnóstico de fallos frecuentes y las buenas prácticas.
 
 ---
 
@@ -201,4 +203,4 @@ El tecnico debe relacionar sintoma y causa probable antes de sustituir piezas.
 !!! note "Origen del contenido"
     Tema adaptado del módulo Montaje y Mantenimiento de Equipos (U10).
 
-**Fecha de actualización:** 30/11/2026
+**Fecha de actualización:** 17/12/2026

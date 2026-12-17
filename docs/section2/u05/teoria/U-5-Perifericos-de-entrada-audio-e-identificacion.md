@@ -17,7 +17,7 @@ tags:
     - identificacion
 ---
 
-## 5.2. Periféricos de entrada, audio e identificación
+Esta unidad trata de los periféricos de entrada, audio e identificación: teclado, ratón, escáneres, micrófonos, auriculares y altavoces, lectores de tarjetas y DNIe, códigos, RFID, NFC y biometría. Verás cómo funcionan, cómo se instalan y qué criterios seguir para elegirlos.
 
 Los periféricos amplían las posibilidades de un equipo informático. Algunos permiten introducir datos, otros reproducen sonido, otros capturan documentos y otros identifican personas, tarjetas o productos. En mantenimiento informático interesa conocerlos porque muchos problemas del usuario no están dentro de la torre, sino en los dispositivos que usa a diario.
 
@@ -604,4 +604,4 @@ En un centro educativo es útil definir un pequeño protocolo: etiquetar perifé
 !!! note "Origen del contenido"
     Tema adaptado del módulo Montaje y Mantenimiento de Equipos (U14).
 
-**Fecha de actualización:** 30/11/2026
+**Fecha de actualización:** 17/12/2026

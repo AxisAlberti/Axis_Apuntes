@@ -17,7 +17,7 @@ tags:
     - "wsl"
 ---
 
-## 9.1. Sistema operativo Windows
+Esta unidad estudia Windows como sistema operativo: su instalación y configuración inicial, la administración desde la interfaz gráfica, el sistema de archivos, los usuarios y la seguridad. Incluye una introducción a PowerShell, con objetos, administración y scripting, y el uso de Windows para el desarrollo web.
 
 Windows es el sistema operativo de escritorio más extendido del mundo y es muy probable que sea el que uses a diario para programar. Aunque la mayoría de las aplicaciones web acaban desplegadas en servidores Linux, un desarrollador web necesita saber instalar Windows, administrarlo, protegerlo y, sobre todo, **automatizar tareas con PowerShell**, la consola y el lenguaje de scripting de Microsoft. En esta unidad recorrerás Windows desde su arquitectura interna hasta su uso como estación de trabajo para el desarrollo web, con WSL2, Git, Node.js o IIS.
 
@@ -1287,4 +1287,4 @@ Enter-PSSession -HostName 192.168.56.10 -UserName alumno
 - [Documentación de IIS](https://learn.microsoft.com/es-es/iis/)
 - [Configurar un entorno de desarrollo en Windows](https://learn.microsoft.com/es-es/windows/dev-environment/)
 
-**Fecha de actualización:** 30/11/2026
+**Fecha de actualización:** 17/12/2026

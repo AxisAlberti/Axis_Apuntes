@@ -13,8 +13,9 @@ tags:
     - "terminal"
 ---
 
-# Módulo: Sistemas Informáticos
-## Terminal Sistemas Linux
+# U10 - Terminal
+
+Esta unidad presenta la terminal de Linux, la herramienta con la que se comunica con el sistema escribiendo comandos. Verás qué es y por qué usarla, los tipos de terminales, los comandos básicos de navegación y sus opciones avanzadas, y después el sistema de archivos, los permisos, la búsqueda y la gestión de software.
 
 ---
 
@@ -1974,4 +1975,4 @@ apt depends python3-pip
 
 ---
 
-**Fecha de actualización:** 30/11/2026
+**Fecha de actualización:** 17/12/2026

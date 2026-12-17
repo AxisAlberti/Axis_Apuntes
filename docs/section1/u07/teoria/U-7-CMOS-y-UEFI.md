@@ -13,6 +13,9 @@ tags:
     - "cmos"
 ---
 
+# U7 - CMOS y UEFI
+
+Esta unidad trata de la memoria CMOS, donde la placa base guarda su configuración, y de su relación con la BIOS y el UEFI. Verás dónde está y cómo se alimenta (la pila CR2032), qué datos guarda, cómo se resetea y qué problemas y cuidados requiere.
 
 ## 1. Introducción a la memoria CMOS
 #  Vocabulario

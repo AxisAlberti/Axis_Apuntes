@@ -13,6 +13,9 @@ tags:
     - "componentes"
 ---
 
+# U2 - Componentes internos del PC
+
+En esta unidad se presentan los componentes internos de un PC, con la placa base como elemento central. Se estudian su función, los factores de forma, la caja, los conectores, el socket, el chipset, las ranuras de RAM y la comunicación interna, con criterios para elegir y montar con compatibilidad.
 
 ## Objetivos de aprendizaje
 
@@ -900,4 +903,4 @@ El técnico debe aplicar siempre **protocolos ESD**, realizar **pruebas en banco
 
 
 
-**Fecha de actualización:** 01/12/2026
+**Fecha de actualización:** 17/12/2026

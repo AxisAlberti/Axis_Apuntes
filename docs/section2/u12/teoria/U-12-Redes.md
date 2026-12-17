@@ -13,7 +13,9 @@ tags:
     - "redes"
 ---
 
-# REDES
+# U12 - Redes
+
+Esta unidad introduce las redes de ordenadores: sus conceptos y tipos, los medios y el hardware de red, los modelos OSI y TCP/IP y el direccionamiento IPv4. También se aprende a calcular subredes a partir de las necesidades de hosts.
 
 ## Índice
 
@@ -871,4 +873,4 @@ Queda una **cuarta subred disponible** (192.168.0.192/26) que no se usa en este 
 - El tamaño de cada subred (hosts) viene dado por \(2^{\text{bits de host}} - 2\).  
 - Aunque se necesiten 3 subredes, matemáticamente solo se puede llegar ahí con 4, y se ignora una.
 
-**Fecha de actualización:** 30/11/2026
+**Fecha de actualización:** 17/12/2026

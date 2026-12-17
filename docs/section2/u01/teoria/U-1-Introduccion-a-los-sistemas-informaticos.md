@@ -13,7 +13,9 @@ tags:
     - "introduccion"
 ---
 
-## 1.1. Introducción a los sistemas informáticos
+# U1 - Introducción a los sistemas informáticos
+
+Esta unidad ofrece una visión global de un sistema informático: sus componentes, cómo se relacionan y qué papel cumple cada uno. Se explica el funcionamiento del PC con la máquina de Von Neumann (CPU, memoria, entrada/salida y buses), la diferencia entre el software del sistema y de aplicación y los tipos de buses. Sirve de mapa para el resto del módulo.
 
 ## Objetivos de aprendizaje
 
@@ -218,4 +220,4 @@ Además, los buses permiten la expansión y actualización de sistemas mediante 
 !!! note "Origen del contenido"
     Tema adaptado del módulo Montaje y Mantenimiento de Equipos (U01).
 
-**Fecha de actualización:** 30/11/2026
+**Fecha de actualización:** 17/12/2026

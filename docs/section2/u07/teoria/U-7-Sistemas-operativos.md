@@ -17,7 +17,7 @@ tags:
     - "ssh"
 ---
 
-## 7.1. Sistemas operativos
+Esta unidad presenta los sistemas operativos: qué papel cumplen entre el hardware y los programas y cuáles son sus componentes. Verás la gestión de procesos, memoria y archivos, los usuarios y la seguridad, la instalación y virtualización, la línea de comandos y su uso en el desarrollo web.
 
 Cada programa que escribes se ejecuta encima de un sistema operativo. Cuando tu aplicación abre un fichero, reserva memoria, crea un hilo o escucha en un puerto de red, en realidad le está pidiendo ese trabajo al sistema operativo. Entender cómo funciona te permite programar mejor, diagnosticar errores que «no son del código» y desplegar tus aplicaciones en servidores reales.
 
@@ -865,4 +865,4 @@ A partir de ese momento basta con `ssh servidor-web`. VS Code, con la extensión
 - [Proyecto OpenSSH](https://www.openssh.com/)
 - [Páginas del manual de Linux (man7.org)](https://man7.org/linux/man-pages/)
 
-**Fecha de actualización:** 30/11/2026
+**Fecha de actualización:** 17/12/2026

@@ -15,6 +15,10 @@ tags:
     - "cmos"
 ---
 
+# U10 - Mantenimiento de equipos informaticos
+
+Esta unidad presenta el mantenimiento de equipos informáticos: sus tipos (preventivo, predictivo y correctivo) y las tareas habituales. Verás el papel de la BIOS, el UEFI y la CMOS, la limpieza y el control térmico, la comprobación de cables, la sustitución de pasta térmica, el diagnóstico de fallos frecuentes y las buenas prácticas.
+
 ---
 
 # Objetivos de aprendizaje

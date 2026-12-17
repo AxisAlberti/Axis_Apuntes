@@ -13,8 +13,9 @@ tags:
     - "cmos"
 ---
 
-## 2.4. CMOS y UEFI
+# U2 - CMOS y UEFI
 
+Esta unidad trata de la memoria CMOS, donde la placa base guarda su configuración, y de su relación con la BIOS y el UEFI. Verás dónde está y cómo se alimenta (la pila CR2032), qué datos guarda, cómo se resetea y qué problemas y cuidados requiere.
 
 ## 1. Introducción a la memoria CMOS
 #  Vocabulario
@@ -236,4 +237,4 @@ La memoria CMOS, aunque pequeña y resistente, puede presentar ciertos problemas
 !!! note "Origen del contenido"
     Tema adaptado del módulo Montaje y Mantenimiento de Equipos (U06).
 
-**Fecha de actualización:** 16/12/2026
+**Fecha de actualización:** 17/12/2026

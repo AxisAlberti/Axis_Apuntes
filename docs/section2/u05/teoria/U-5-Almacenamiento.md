@@ -13,13 +13,9 @@ tags:
     - "almacenamiento"
 ---
 
-## 5.1. Almacenamiento
+# U5 - Almacenamiento
 
-
-
-
-
-
+En esta unidad se estudia cómo guardan los datos los dispositivos de almacenamiento: discos duros (HDD), unidades de estado sólido (SSD), memorias flash y soportes ópticos. Verás también su evolución desde la ROM hasta las unidades NVMe y las tecnologías más recientes.
 
 ---
 
@@ -673,4 +669,4 @@ La **memoria persistente** (PMem) es una tecnología que une la velocidad de la 
 !!! note "Origen del contenido"
     Tema adaptado del módulo Montaje y Mantenimiento de Equipos (U07).
 
-**Fecha de actualización:** 16/12/2026
+**Fecha de actualización:** 17/12/2026

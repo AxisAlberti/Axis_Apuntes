@@ -13,6 +13,10 @@ tags:
     - "microprocesadores"
 ---
 
+# U8 - Microprocesadores
+
+En esta unidad se estudia el microprocesador: qué es, en qué se diferencia de la GPU y cómo funciona por dentro (prefetch, fetch, decodificación, ejecución y escritura). También se ven la ALU, la caché, los núcleos e hilos, la integración de controladoras, la virtualización, la seguridad y la gestión de energía y temperatura.
+
 ### Consulta también  [Guia Eleccion](../../A4/teoria/A4-Guia-para-elegir-procesador.md).
 ### Nomenclatura procesadores  [Sufijos](../../A5/teoria/A5-Nomenclatura-de-procesadores.md).
 ### Arquitectura [Arquitectura](../../A1/teoria/A1-Arquitecturas-de-procesadores.md)

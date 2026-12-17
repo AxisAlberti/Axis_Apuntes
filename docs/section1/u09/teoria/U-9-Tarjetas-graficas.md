@@ -14,6 +14,10 @@ tags:
     - "tarjeta-grafica"
 ---
 
+# U9 - Tarjetas gráficas
+
+En esta unidad se estudia la tarjeta gráfica: sus componentes principales (GPU, VRAM, alimentación, refrigeración), cómo funciona el renderizado y qué papel tienen la memoria de vídeo y el ancho de banda. También se ven las interfaces y estándares de vídeo (HDMI, DisplayPort), las APIs gráficas y los drivers, y el panorama actual de fabricantes.
+
 ---
 
 # Objetivos de aprendizaje

@@ -17,7 +17,7 @@ tags:
     - identificacion
 ---
 
-## 14.1. Periféricos de entrada, audio e identificación
+Esta unidad trata de los periféricos de entrada, audio e identificación: teclado, ratón, escáneres, micrófonos, auriculares y altavoces, lectores de tarjetas y DNIe, códigos, RFID, NFC y biometría. Verás cómo funcionan, cómo se instalan y qué criterios seguir para elegirlos.
 
 Los periféricos amplían las posibilidades de un equipo informático. Algunos permiten introducir datos, otros reproducen sonido, otros capturan documentos y otros identifican personas, tarjetas o productos. En mantenimiento informático interesa conocerlos porque muchos problemas del usuario no están dentro de la torre, sino en los dispositivos que usa a diario.
 
@@ -601,4 +601,4 @@ En un centro educativo es útil definir un pequeño protocolo: etiquetar perifé
 - [Fingerprint scanner](https://commons.wikimedia.org/wiki/File:Fingerprint_scanner.svg). Autor: j4p4n / Openclipart. Licencia: CC0.
 - [Synaptics Clear ID optical fingerprint sensor](https://commons.wikimedia.org/wiki/File:Synaptics_Clear_ID_optical_fingerprint_sensor.png). Autor: Synaptics. Licencia: CC BY-SA 4.0.
 
-**Fecha de actualización:** 30/04/2026
+**Fecha de actualización:** 17/12/2026

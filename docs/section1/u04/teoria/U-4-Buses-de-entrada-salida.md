@@ -14,6 +14,8 @@ tags:
     - "conexiones"
 ---
 
+Esta unidad explica qué es un bus y cómo se comunican la CPU, la memoria, el chipset y los periféricos. Se repasan los buses entre CPU, memoria y chipset, PCI Express, los buses de almacenamiento, los conectores de vídeo, los buses de gestión y arranque, y los conectores físicos del chasis.
+
 ## Objetivos de aprendizaje
 
 - Explicar qué es un bus, sus parámetros (ancho, velocidad, ancho de banda) y sus topologías.
@@ -804,4 +806,4 @@ Las fotografías y esquemas proceden de Wikimedia Commons y se usan respetando l
 - [A Guide to DisplayPort 2.0 (TFTCentral)](https://tftcentral.co.uk/articles/a-guide-to-displayport-2-0-certifications-standards-cables-and-areas-of-confusion-and-concern): velocidades y certificación de DisplayPort 2.x.
 - [Introducción al USB-C y DP Alt Mode (BenQ)](https://www.benq.eu/es-es/knowledge-center/knowledge/usb-c-introduction-what-is-dp-alt-mode.html): vídeo por USB-C frente a Thunderbolt.
 
-**Fecha de actualización:** 23/11/2026
+**Fecha de actualización:** 17/12/2026

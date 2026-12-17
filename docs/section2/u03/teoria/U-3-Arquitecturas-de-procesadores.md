@@ -13,7 +13,9 @@ tags:
     - "arquitecturas"
 ---
 
-# Arquitecturas de procesadores: SISC, CISC y RISC
+# U3 - Arquitecturas de procesadores
+
+Esta unidad compara las arquitecturas de procesadores según su conjunto de instrucciones: SISC, CISC y RISC. Verás las características de cada una, sus diferencias y cuál es la situación actual.
 
 ## Introducción
 
@@ -189,4 +191,4 @@ En la práctica actual:
 !!! note "Origen del contenido"
     Tema adaptado del módulo Montaje y Mantenimiento de Equipos (A1).
 
-**Fecha de actualización:** 30/11/2026
+**Fecha de actualización:** 17/12/2026

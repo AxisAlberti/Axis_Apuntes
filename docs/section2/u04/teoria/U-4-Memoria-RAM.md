@@ -13,7 +13,7 @@ tags:
     - "memoria"
 ---
 
-## 4.1. Memoria RAM
+Esta unidad trata de la memoria RAM, la memoria principal del equipo. Verás su vocabulario, los módulos y formatos físicos, cómo trabaja por dentro, las generaciones DDR y su compatibilidad, el rendimiento (canales y perfiles), SPD, ECC, la jerarquía de memoria y cómo instalarla y diagnosticarla.
 
 ---
 
@@ -230,4 +230,4 @@ Pasos típicos:
 !!! note "Origen del contenido"
     Tema adaptado del módulo Montaje y Mantenimiento de Equipos (U05).
 
-**Fecha de actualización:** 30/11/2026
+**Fecha de actualización:** 17/12/2026

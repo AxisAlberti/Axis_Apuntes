@@ -16,7 +16,7 @@ tags:
     - margarita
 ---
 
-## 12.1. Impresoras
+Esta unidad estudia las impresoras, periféricos de salida que pasan la información digital al papel u otros soportes. Verás las tecnologías de agujas, margarita, inyección de tinta, láser, térmicas y de sublimación, y cómo compararlas para elegir la adecuada.
 
 Las impresoras son perifericos de salida que transforman la informacion digital en texto o imagen sobre papel u otros soportes. Aunque hoy predominan las impresoras de inyeccion, laser o termicas, las tecnologias de impacto siguen siendo importantes para entender la evolucion del hardware y para reconocer equipos que todavia aparecen en almacenes, talleres, administraciones o entornos industriales.
 
@@ -524,4 +524,4 @@ Conocer estas tecnologias ayuda a elegir el equipo adecuado y a comprender mejor
 - [Wikimedia Commons. RGB dye sublimation panels](https://commons.wikimedia.org/wiki/File:RGB_dye_sublimation_panels.jpg)
 - [Wikimedia Commons. Fabric Printing machine](https://commons.wikimedia.org/wiki/File:Fabric_Printing_machine.jpg)
 
-**Fecha de actualización:** 07/04/2026
+**Fecha de actualización:** 17/12/2026

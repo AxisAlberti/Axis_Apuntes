@@ -16,7 +16,7 @@ tags:
     - "coma flotante"
 ---
 
-## 0.1. Sistemas de numeración
+En esta unidad se estudia cómo representan los ordenadores la información mediante números. Verás los sistemas binario, octal y hexadecimal, cómo convertir entre ellos, la representación de números negativos y con decimales (coma fija y coma flotante, IEEE 754) y la aritmética binaria básica.
 
 Los sistemas de numeración permiten representar cantidades usando símbolos y reglas. En informática son especialmente importantes porque los ordenadores almacenan y procesan información mediante bits, pero las personas solemos trabajar en decimal y también usamos bases compactas como octal y hexadecimal.
 
@@ -816,4 +816,4 @@ Los sistemas de numeración aparecen continuamente en informática:
 - [Binary to Hexadecimal or Decimal](https://commons.wikimedia.org/wiki/File:Binary_to_Hexadecimal_or_Decimal.jpg). Fuente: Wikimedia Commons.
 - [IEEE 754 single precision](https://commons.wikimedia.org/wiki/File:IEEE_754_single_precision.svg). Fuente: Wikimedia Commons.
 
-**Fecha de actualización:** 30/04/2026
+**Fecha de actualización:** 17/12/2026

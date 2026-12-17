@@ -15,7 +15,9 @@ tags:
     - "tarjeta-grafica"
 ---
 
-## 2.3. Tarjetas gráficas
+# U2 - Tarjetas gráficas
+
+En esta unidad se estudia la tarjeta gráfica: sus componentes principales (GPU, VRAM, alimentación, refrigeración), cómo funciona el renderizado y qué papel tienen la memoria de vídeo y el ancho de banda. También se ven las interfaces y estándares de vídeo (HDMI, DisplayPort), las APIs gráficas y los drivers, y el panorama actual de fabricantes.
 
 ---
 
@@ -438,4 +440,4 @@ La ranura **PCIe** puede aportar una potencia limitada. Las tarjetas que superan
 !!! note "Origen del contenido"
     Tema adaptado del módulo Montaje y Mantenimiento de Equipos (U09).
 
-**Fecha de actualización:** 30/11/2026
+**Fecha de actualización:** 17/12/2026

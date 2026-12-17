@@ -13,6 +13,10 @@ tags:
     - "introduccion"
 ---
 
+# U1 - Introduccion a los sistemas informaticos
+
+Esta unidad ofrece una visión global de un sistema informático: sus componentes, cómo se relacionan y qué papel cumple cada uno. Se explica el funcionamiento del PC con la máquina de Von Neumann (CPU, memoria, entrada/salida y buses), la diferencia entre el software del sistema y de aplicación y los tipos de buses. Sirve de mapa para el resto del módulo.
+
 ## Objetivos de aprendizaje
 
 - Identificar los componentes basicos de un sistema informatico.

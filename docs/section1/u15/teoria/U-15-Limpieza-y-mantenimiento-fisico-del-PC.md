@@ -14,7 +14,7 @@ tags:
     - "mantenimiento"
 ---
 
-## 15.1. Limpieza y mantenimiento físico del PC
+Esta unidad explica cómo limpiar y mantener físicamente un PC para evitar el sobrecalentamiento y las averías. Verás las herramientas y productos de limpieza, la limpieza general y por ultrasonidos, el cuidado de los ventiladores y la comprobación final antes de volver a poner el equipo en marcha.
 
 En esta unidad aprenderás a limpiar un equipo de forma segura y eficaz, sin dañar sus componentes. La limpieza física alarga la vida útil del PC, mantiene las temperaturas bajo control y reduce el ruido causado por el polvo y los ventiladores desgastados.
 
@@ -432,4 +432,4 @@ Las fotografías proceden de Wikimedia Commons y se usan respetando la atribuci�
 | `maquina_ultrasonidos.png` | [Máquinas de limpieza por ultrasonidos IBERKLEEN](https://commons.wikimedia.org/wiki/File:M%C3%A1quinas_de_limpieza_por_ultrasonidos_IBERKLEEN.png) | Eph2024 | CC0 |
 | `tipos_pasta_termica.svg`, `patrones_aplicacion_pasta.svg` | Esquemas propios basados en las fuentes citadas | Autor del curso | — |
 
-**Fecha de actualización:** 12/11/2026
+**Fecha de actualización:** 17/12/2026

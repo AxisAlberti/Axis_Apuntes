@@ -13,7 +13,9 @@ tags:
     - "prevencion"
 ---
 
-# Prevención de Riesgos Laborales en Montaje y Mantenimiento de Equipos Informáticos
+# U6 - Prevención de riesgos laborales
+
+Esta unidad introduce la prevención de riesgos laborales en el taller informático. Verás la normativa aplicable, cómo identificar y evaluar riesgos, las causas más frecuentes de accidentes, las medidas preventivas y los equipos de protección, la actuación ante emergencias y la gestión de residuos.
 
 En el taller de informática se abren carcasas, se manipulan fuentes de alimentación, se usan destornilladores, cúteres, soldadores y productos químicos, y se mueven equipos pesados. Todo eso tiene riesgos que se pueden prever y controlar. En este tema verás qué riesgos aparecen en el montaje y mantenimiento de equipos, cómo se valoran, qué medidas y equipos de protección se usan y cómo se gestionan los residuos para proteger el medio ambiente.
 
@@ -684,4 +686,4 @@ La gestión preventiva debe revisarse y adaptarse a medida que cambian los riesg
 !!! note "Origen del contenido"
     Tema adaptado del módulo Montaje y Mantenimiento de Equipos (A3).
 
-**Fecha de actualización:** 30/11/2026
+**Fecha de actualización:** 17/12/2026

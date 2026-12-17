@@ -14,7 +14,7 @@ tags:
     - "mantenimiento"
 ---
 
-## 6.4. Limpieza y mantenimiento físico del PC
+Esta unidad explica cómo limpiar y mantener físicamente un PC para evitar el sobrecalentamiento y las averías. Verás las herramientas y productos de limpieza, la limpieza general y por ultrasonidos, el cuidado de los ventiladores y la comprobación final antes de volver a poner el equipo en marcha.
 
 En esta unidad aprenderás a limpiar un equipo de forma segura y eficaz, sin dañar sus componentes. La limpieza física alarga la vida útil del PC, mantiene las temperaturas bajo control y reduce el ruido causado por el polvo y los ventiladores desgastados.
 
@@ -435,4 +435,4 @@ Las fotografías proceden de Wikimedia Commons y se usan respetando la atribuci�
 !!! note "Origen del contenido"
     Tema adaptado del módulo Montaje y Mantenimiento de Equipos (U15).
 
-**Fecha de actualización:** 30/11/2026
+**Fecha de actualización:** 17/12/2026

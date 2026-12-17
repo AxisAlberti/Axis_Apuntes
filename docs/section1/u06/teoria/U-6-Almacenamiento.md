@@ -13,11 +13,9 @@ tags:
     - "almacenamiento"
 ---
 
+# U6 - Almacenamiento
 
-
-
-
-
+En esta unidad se estudia cómo guardan los datos los dispositivos de almacenamiento: discos duros (HDD), unidades de estado sólido (SSD), memorias flash y soportes ópticos. Verás también sus interfaces (SATA, NVMe, PCIe), el montaje, el particionado y los sistemas de archivos, RAID y las copias de seguridad, y el mantenimiento y diagnóstico.
 
 ---
 

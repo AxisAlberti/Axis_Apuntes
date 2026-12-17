@@ -17,7 +17,7 @@ tags:
     - tactil
 ---
 
-## 5.3. Pantallas y monitores
+Esta unidad estudia las pantallas y monitores, periféricos de salida que muestran las imágenes del equipo. Verás los conceptos básicos, el color y la calidad de imagen, el refresco y la respuesta, las tecnologías de pantalla y táctiles, y los criterios para elegir un monitor y mantenerlo.
 
 Las pantallas y monitores son periféricos de salida que convierten la información digital del equipo en imágenes visibles. En un ordenador de sobremesa, un portátil, una tableta o un terminal táctil, la pantalla condiciona de forma directa la comodidad de trabajo, la precisión visual, el consumo energético y la experiencia de uso.
 
@@ -486,4 +486,4 @@ Para alargar la vida útil de una pantalla conviene:
 !!! note "Origen del contenido"
     Tema adaptado del módulo Montaje y Mantenimiento de Equipos (U13).
 
-**Fecha de actualización:** 30/11/2026
+**Fecha de actualización:** 17/12/2026

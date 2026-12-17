@@ -16,7 +16,7 @@ tags:
     - margarita
 ---
 
-## 5.4. Impresoras
+Esta unidad estudia las impresoras, periféricos de salida que pasan la información digital al papel u otros soportes. Verás las tecnologías de agujas, margarita, inyección de tinta, láser, térmicas y de sublimación, y cómo compararlas para elegir la adecuada.
 
 Las impresoras son perifericos de salida que transforman la informacion digital en texto o imagen sobre papel u otros soportes. Aunque hoy predominan las impresoras de inyeccion, laser o termicas, las tecnologias de impacto siguen siendo importantes para entender la evolucion del hardware y para reconocer equipos que todavia aparecen en almacenes, talleres, administraciones o entornos industriales.
 
@@ -527,4 +527,4 @@ Conocer estas tecnologias ayuda a elegir el equipo adecuado y a comprender mejor
 !!! note "Origen del contenido"
     Tema adaptado del módulo Montaje y Mantenimiento de Equipos (U12).
 
-**Fecha de actualización:** 30/11/2026
+**Fecha de actualización:** 17/12/2026

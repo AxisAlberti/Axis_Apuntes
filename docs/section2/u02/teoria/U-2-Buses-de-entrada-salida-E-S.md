@@ -14,7 +14,7 @@ tags:
     - "conexiones"
 ---
 
-## 2.2. Buses de entrada/salida (E/S)
+Esta unidad explica qué es un bus y cómo se comunican la CPU, la memoria, el chipset y los periféricos. Se repasan los buses entre CPU, memoria y chipset, PCI Express, los buses de almacenamiento, los conectores de vídeo, los buses de gestión y arranque, y los conectores físicos del chasis.
 
 ## Objetivos de aprendizaje
 
@@ -809,4 +809,4 @@ Las fotografías y esquemas proceden de Wikimedia Commons y se usan respetando l
 !!! note "Origen del contenido"
     Tema adaptado del módulo Montaje y Mantenimiento de Equipos (U04).
 
-**Fecha de actualización:** 30/11/2026
+**Fecha de actualización:** 17/12/2026

@@ -13,7 +13,9 @@ tags:
     - "microprocesadores"
 ---
 
-## 3.1. Microprocesadores
+# U3 - Microprocesadores
+
+En esta unidad se estudia el microprocesador: qué es, en qué se diferencia de la GPU y cómo funciona por dentro (prefetch, fetch, decodificación, ejecución y escritura). También se ven la ALU, la caché, los núcleos e hilos, la integración de controladoras, la virtualización, la seguridad y la gestión de energía y temperatura.
 
 ### Consulta también  [Guia Eleccion](../../../section1/A4/teoria/A4-Guia-para-elegir-procesador.md).
 ### Nomenclatura procesadores  [Sufijos](../../../section1/A5/teoria/A5-Nomenclatura-de-procesadores.md).
@@ -557,4 +559,4 @@ El microprocesador moderno es un sistema extremadamente complejo que integra cá
 !!! note "Origen del contenido"
     Tema adaptado del módulo Montaje y Mantenimiento de Equipos (U08).
 
-**Fecha de actualización:** 30/11/2026
+**Fecha de actualización:** 17/12/2026
