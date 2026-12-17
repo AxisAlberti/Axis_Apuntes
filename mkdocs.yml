@@ -258,6 +258,9 @@ theme:
       etiqueta: octicons/tag-24
 extra_css:
 - stylesheets/extra.css
+extra_javascript:
+- javascripts/quiz-aleatorio.js
+- javascripts/iconos-nav.js
 markdown_extensions:
 - toc:
     permalink: true
@@ -301,7 +304,8 @@ markdown_extensions:
 - pymdownx.blocks.caption
 plugins:
 - search
-- mkdocs_quiz
+- mkdocs_quiz:
+    shuffle_answers: true
 - mermaid2
 
 - tags:

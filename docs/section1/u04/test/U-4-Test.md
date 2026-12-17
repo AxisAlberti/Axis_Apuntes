@@ -318,6 +318,306 @@ Suelen estar serigrafiados con su nombre.
 La placa detecta el jack y enruta el audio.
 </quiz>
 
+<quiz>
+¿Qué función cumple un bus dentro de la placa base?
+- [ ] Almacenar de forma permanente los archivos
+- [ ] Generar la corriente eléctrica
+- [x] Permitir el intercambio de información entre los componentes del sistema
+- [ ] Refrigerar los componentes
+
+Transporta datos, direcciones y señales de control.
+</quiz>
+
+<quiz>
+¿Qué marca el ritmo de las transferencias en un bus síncrono?
+- [ ] El color del cable
+- [ ] El nombre del fabricante
+- [ ] La temperatura del chasis
+- [x] La señal de reloj
+
+Sincroniza el envío y la recepción de datos.
+</quiz>
+
+<quiz>
+¿Qué diferencia hay entre un bus y un puerto?
+- [x] El bus es el canal de comunicación y el puerto es el punto de conexión físico o lógico
+- [ ] Son siempre lo mismo
+- [ ] El puerto es un tipo de memoria
+- [ ] El bus es un programa
+
+Un puerto USB conecta dispositivos al bus USB.
+</quiz>
+
+<quiz>
+¿Qué conector suele ser compatible con dispositivos USB 2.0 y USB 3.0 de tipo A?
+- [ ] El conector VGA
+- [x] El conector USB-A, con retrocompatibilidad
+- [ ] El conector EPS
+- [ ] El conector DIMM
+
+Un dispositivo más antiguo funciona a su velocidad máxima.
+</quiz>
+
+<quiz>
+¿Qué suele indicar el color azul en un puerto USB-A?
+- [ ] Que no transmite datos
+- [ ] Que solo sirve para vídeo
+- [x] Que es un puerto USB 3.x, más rápido que el USB 2.0
+- [ ] Que es un puerto de red
+
+Es una convención habitual aunque no obligatoria.
+</quiz>
+
+<quiz>
+¿Qué significa que USB permita conexión en caliente?
+- [ ] Que los dispositivos se calientan mucho
+- [ ] Que solo funcionan con el equipo apagado
+- [ ] Que necesitan un ventilador
+- [x] Que se pueden conectar y desconectar dispositivos con el equipo encendido
+
+El sistema los detecta automáticamente.
+</quiz>
+
+<quiz>
+¿Por qué se recomienda expulsar de forma segura una unidad USB de almacenamiento?
+- [x] Para que el sistema termine de escribir los datos pendientes y evitar pérdida o corrupción
+- [ ] Para que el puerto no se oxide
+- [ ] Para cambiar el color del puerto
+- [ ] Para apagar la placa
+
+Así se protege la información.
+</quiz>
+
+<quiz>
+¿Qué puede proporcionar un puerto USB además de datos?
+- [ ] Memoria RAM
+- [x] Alimentación eléctrica para cargar o alimentar dispositivos
+- [ ] Refrigeración
+- [ ] Sistema operativo
+
+La potencia varía según el estándar.
+</quiz>
+
+<quiz>
+¿Qué cable es preferible para obtener buena calidad digital de vídeo y audio en un monitor moderno?
+- [ ] VGA
+- [ ] Un cable SATA
+- [x] HDMI o DisplayPort
+- [ ] Un cable de red
+
+Son conexiones digitales que transportan imagen y sonido.
+</quiz>
+
+<quiz>
+¿Qué caracteriza al conector DVI?
+- [ ] Transmite solo audio
+- [ ] Es un conector de alimentación
+- [ ] Es un bus de memoria
+- [x] Transmite vídeo, sin audio, en versión digital, analógica o mixta
+
+Precedió al uso extendido de HDMI.
+</quiz>
+
+<quiz>
+¿Qué relación tiene Mini DisplayPort con DisplayPort?
+- [x] Es una versión reducida del conector con el mismo funcionamiento
+- [ ] Es una memoria
+- [ ] Es un cable de red
+- [ ] Es un bus del chipset
+
+Es habitual en portátiles y gráficas compactas.
+</quiz>
+
+<quiz>
+¿Qué permite Thunderbolt a través de un conector USB-C?
+- [ ] Solo cargar baterías
+- [x] Combinar datos de alta velocidad, vídeo y alimentación en un único cable
+- [ ] Sustituir a la RAM
+- [ ] Refrigerar el equipo
+
+Es útil para docks y pantallas.
+</quiz>
+
+<quiz>
+¿Qué conector se emplea en una conexión Ethernet por cable de par trenzado?
+- [ ] HDMI
+- [ ] SATA
+- [x] RJ-45
+- [ ] EPS
+
+Es el conector estándar de redes cableadas.
+</quiz>
+
+<quiz>
+¿Qué conector analógico se usa habitualmente para auriculares en el panel de un PC?
+- [ ] DIMM
+- [ ] RJ-45
+- [ ] M.2
+- [x] Jack de 3,5 mm
+
+Se identifica por colores según su función.
+</quiz>
+
+<quiz>
+¿Para qué sirve un bus de expansión?
+- [x] Para añadir tarjetas que amplían las capacidades del equipo
+- [ ] Para alimentar la CPU
+- [ ] Para guardar la BIOS
+- [ ] Para refrigerar la caja
+
+PCIe es el bus de expansión actual.
+</quiz>
+
+<quiz>
+¿Qué es una interrupción en un sistema informático?
+- [ ] Un fallo eléctrico siempre
+- [x] Una señal que avisa a la CPU de que un dispositivo requiere atención
+- [ ] Un tipo de cable
+- [ ] Un formato de disco
+
+Permite responder a eventos sin vigilar constantemente.
+</quiz>
+
+<quiz>
+¿Qué permite el acceso directo a memoria (DMA)?
+- [ ] Que la CPU se apague
+- [ ] Que el disco use pasta térmica
+- [x] Que un dispositivo transfiera datos a la RAM sin que pase cada dato por la CPU
+- [ ] Que se mezclen módulos DDR3 y DDR5
+
+Libera al procesador de esa tarea.
+</quiz>
+
+<quiz>
+¿Qué hace un controlador de E/S?
+- [ ] Guarda copias de seguridad
+- [ ] Refrigera los chips
+- [ ] Aumenta la RAM
+- [x] Gestiona la comunicación entre un tipo de periférico y el sistema
+
+Traduce las señales de un dispositivo para la CPU.
+</quiz>
+
+<quiz>
+¿Qué característica tiene un puerto serie clásico?
+- [x] Transmite los bits uno a uno y se usa en equipos antiguos o industriales
+- [ ] Transmite todos los bits a la vez por muchas líneas
+- [ ] Solo sirve para vídeo
+- [ ] Es un tipo de RAM
+
+Hoy es poco frecuente en PC domésticos.
+</quiz>
+
+<quiz>
+¿Para qué se empleaba el puerto paralelo en los PC antiguos?
+- [ ] Para conectar auriculares
+- [x] Para conectar principalmente impresoras
+- [ ] Para conectar la fuente
+- [ ] Para conectar memorias RAM
+
+Transmitía varios bits a la vez.
+</quiz>
+
+<quiz>
+¿Qué dispositivos conectaba el puerto PS/2?
+- [ ] Monitores
+- [ ] Discos duros
+- [x] Teclado y ratón
+- [ ] Impresoras de red
+
+Ha sido sustituido por USB en la mayoría de equipos.
+</quiz>
+
+<quiz>
+¿Qué conecta el cable del panel frontal de la caja a la placa?
+- [ ] Solo la RAM
+- [ ] Solo la CPU
+- [ ] El disco duro
+- [x] Botones, LED y puertos del frontal
+
+Debe seguir el diagrama del manual.
+</quiz>
+
+<quiz>
+¿Qué debe tenerse en cuenta al conectar los LED del frontal?
+- [x] La polaridad, positivo y negativo, según el manual
+- [ ] El color del chasis
+- [ ] El tamaño del monitor
+- [ ] La velocidad del disco
+
+Si se invierten no se encenderá el LED.
+</quiz>
+
+<quiz>
+¿Qué problema tiene una señal analógica de vídeo frente a una digital?
+- [ ] No puede transportar imagen
+- [x] Es más sensible a interferencias y pierde calidad con cables largos o altas resoluciones
+- [ ] Necesita siempre un láser
+- [ ] Solo funciona con SATA
+
+Por eso la señal digital se ha impuesto.
+</quiz>
+
+<quiz>
+¿Qué debe comprobarse al usar un adaptador entre dos tipos de conector de vídeo?
+- [ ] Que tenga el mismo color que el monitor
+- [ ] Que pese poco
+- [x] Que el adaptador sea compatible con la señal de origen y el destino
+- [ ] Que sea de metal
+
+Algunos requieren un conversor activo.
+</quiz>
+
+<quiz>
+¿Por qué un cable USB de mala calidad puede dar problemas?
+- [ ] Porque cambia la RAM
+- [ ] Porque borra el sistema operativo
+- [ ] Porque el puerto cambia de color
+- [x] Puede limitar la velocidad o la carga y provocar desconexiones
+
+El cable también forma parte del enlace.
+</quiz>
+
+<quiz>
+¿Qué se puede probar si un dispositivo USB no se detecta?
+- [x] Cambiar de puerto y de cable y revisar los controladores
+- [ ] Quitar la fuente
+- [ ] Cambiar la RAM sin más
+- [ ] Aumentar el brillo del monitor
+
+Ayuda a localizar la causa.
+</quiz>
+
+<quiz>
+¿Cómo se consigue aumentar el ancho de banda de un bus?
+- [ ] Cambiando el color del cable
+- [x] Aumentando su ancho, su frecuencia o el número de transferencias por ciclo
+- [ ] Reduciendo el número de líneas
+- [ ] Apagando el equipo
+
+Son los parámetros que determinan el caudal.
+</quiz>
+
+<quiz>
+¿Qué puede transportar un cable HDMI?
+- [ ] Solo datos de red
+- [ ] Solo corriente de alimentación
+- [x] Vídeo y audio digitales
+- [ ] Solo datos de disco
+
+Se usa en monitores y televisores.
+</quiz>
+
+<quiz>
+¿Qué ventaja tiene el conector USB-C?
+- [ ] Solo puede insertarse de una forma
+- [ ] Solo sirve para vídeo
+- [ ] Solo funciona con SATA
+- [x] Es reversible, por lo que se puede insertar en cualquier orientación
+
+No existe lado incorrecto.
+</quiz>
+
 <!-- mkdocs-quiz results -->
 
 **Fecha de actualización:** 17/12/2026

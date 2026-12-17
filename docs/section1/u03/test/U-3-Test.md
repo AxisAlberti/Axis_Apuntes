@@ -318,6 +318,306 @@ Se configura desde el UEFI.
 Conviene saber qué ranuras van a la CPU y cuáles dependen del chipset.
 </quiz>
 
+<quiz>
+¿Dónde se encuentra físicamente el chipset en una placa base moderna?
+- [ ] Dentro de la fuente de alimentación
+- [ ] Dentro del monitor
+- [x] En un chip de la placa, normalmente bajo un disipador, separado de la CPU
+- [ ] En el cable de red
+
+Es el chip que ofrece conectividad adicional.
+</quiz>
+
+<quiz>
+¿Se puede cambiar el chipset de una placa base como se cambia la CPU?
+- [ ] Sí, se inserta en un socket propio
+- [ ] Sí, mediante una ranura PCIe
+- [ ] Sí, cambiando la pila
+- [x] No, va soldado a la placa, por lo que la elección se hace al comprar la placa
+
+El chipset es parte inseparable de la placa.
+</quiz>
+
+<quiz>
+¿Por qué los fabricantes ofrecen varios chipsets para un mismo socket?
+- [x] Para segmentar el mercado según conectividad, expansión y opciones de ajuste
+- [ ] Para que el socket cambie de forma
+- [ ] Para eliminar el uso de memoria
+- [ ] Para evitar conectar discos
+
+Hay modelos básicos, medios y avanzados.
+</quiz>
+
+<quiz>
+¿Qué suele condicionar el chipset respecto al overclock?
+- [ ] El color de los LED
+- [x] Si la placa permite ajustar parámetros de CPU y memoria
+- [ ] El tamaño del monitor
+- [ ] La marca del teclado
+
+Algunos chipsets básicos limitan esas opciones.
+</quiz>
+
+<quiz>
+¿Quién gestiona normalmente la mayor parte de los puertos USB de una placa?
+- [ ] El disco duro
+- [ ] La fuente de alimentación
+- [x] El chipset, con algunos puertos controlados por la CPU
+- [ ] El monitor
+
+El reparto depende de la plataforma.
+</quiz>
+
+<quiz>
+¿Qué componente suele ofrecer los puertos SATA de la placa?
+- [ ] La tarjeta gráfica
+- [ ] El módulo de RAM
+- [ ] El ventilador
+- [x] El chipset
+
+Integra el controlador SATA.
+</quiz>
+
+<quiz>
+¿Qué aporta un controlador Ethernet integrado a la placa?
+- [x] Conexión a una red cableada sin necesidad de tarjeta adicional
+- [ ] Mayor capacidad de disco
+- [ ] Imagen en el monitor
+- [ ] Refrigeración extra
+
+Forma parte de las prestaciones de la placa.
+</quiz>
+
+<quiz>
+¿Qué debe comprobarse para usar Wi-Fi en una placa que lo integra?
+- [ ] Que tenga más puertos USB
+- [x] Que lleve el módulo inalámbrico instalado y las antenas conectadas
+- [ ] Que tenga más ventiladores
+- [ ] Que use memoria DDR3
+
+Algunas placas solo traen la ranura para el módulo.
+</quiz>
+
+<quiz>
+¿Qué tecnología permite conectar de forma inalámbrica periféricos como auriculares o ratones?
+- [ ] SATA
+- [ ] DIMM
+- [x] Bluetooth
+- [ ] VRM
+
+Suele ir integrado con el módulo Wi-Fi.
+</quiz>
+
+<quiz>
+¿Para qué sirve un módulo TPM?
+- [ ] Para aumentar la memoria
+- [ ] Para refrigerar la CPU
+- [ ] Para reproducir sonido
+- [x] Para almacenar claves y funciones de seguridad criptográficas en hardware
+
+Lo exigen algunos sistemas operativos modernos.
+</quiz>
+
+<quiz>
+¿Qué es el fTPM?
+- [x] Una implementación del TPM basada en el firmware del procesador
+- [ ] Un cable de alimentación
+- [ ] Una marca de memoria
+- [ ] Un tipo de ventilador
+
+Evita añadir un módulo físico.
+</quiz>
+
+<quiz>
+¿Qué precaución se debe tomar al actualizar el UEFI de una placa?
+- [ ] Apagar el equipo durante el proceso
+- [x] No interrumpir la actualización y asegurar una alimentación estable
+- [ ] Retirar la CPU
+- [ ] Desconectar el monitor
+
+Un corte puede dejar la placa inservible.
+</quiz>
+
+<quiz>
+¿Qué es el microcódigo de una CPU?
+- [ ] Un tipo de refrigerante
+- [ ] Un cable especial
+- [x] Un conjunto de instrucciones internas que el firmware puede actualizar para corregir errores o añadir soporte
+- [ ] Un conector de audio
+
+Se distribuye en las actualizaciones de UEFI.
+</quiz>
+
+<quiz>
+¿Qué ocurre si una CPU tiene un socket distinto al de la placa?
+- [ ] Funciona con un adaptador universal
+- [ ] Solo funciona a menos velocidad
+- [ ] Se adapta automáticamente
+- [x] No encaja ni funciona, aunque se intente forzar
+
+El socket debe coincidir.
+</quiz>
+
+<quiz>
+¿Qué son las líneas PCIe de una plataforma?
+- [x] Los carriles de comunicación disponibles para conectar tarjetas y unidades
+- [ ] Los cables de alimentación
+- [ ] Los conectores de audio
+- [ ] Las patillas del ventilador
+
+Se reparten entre CPU y chipset.
+</quiz>
+
+<quiz>
+¿Qué puede ocurrir al instalar varios dispositivos PCIe y M.2 en una placa?
+- [ ] Que aumente la RAM
+- [x] Que algunas ranuras compartan líneas y se reduzca el ancho o se desactiven puertos
+- [ ] Que se borre la BIOS
+- [ ] Que todos funcionen siempre a máxima velocidad
+
+El manual indica las combinaciones válidas.
+</quiz>
+
+<quiz>
+¿Qué limitación puede tener un SSD M.2 conectado al chipset?
+- [ ] No puede almacenar datos
+- [ ] Solo funciona con DDR
+- [x] Compartir el enlace con la CPU junto a otros dispositivos del chipset
+- [ ] No se detecta nunca
+
+Puede saturarse con mucho tráfico simultáneo.
+</quiz>
+
+<quiz>
+¿Qué componente gestiona hoy el acceso a la RAM en la mayoría de plataformas?
+- [ ] El chipset
+- [ ] El disco duro
+- [ ] El ratón
+- [x] El controlador de memoria integrado en la CPU
+
+Sustituyó al Northbridge externo.
+</quiz>
+
+<quiz>
+¿Dónde se encuentra hoy el procesador gráfico integrado de muchos equipos?
+- [x] Dentro de la CPU
+- [ ] Dentro del disco duro
+- [ ] Dentro de la fuente
+- [ ] Dentro del teclado
+
+Reemplazó a los gráficos integrados en el Northbridge.
+</quiz>
+
+<quiz>
+¿Qué relación hay entre el chipset y el audio integrado?
+- [ ] El chipset es el altavoz
+- [x] El chipset comunica el códec de audio con el resto del sistema
+- [ ] El audio no usa ningún chip
+- [ ] El audio depende de la fuente
+
+El códec convierte la señal digital en analógica.
+</quiz>
+
+<quiz>
+¿Qué dato conserva gracias a la pila el sistema aunque se desconecte el equipo?
+- [ ] Los documentos del usuario
+- [ ] La imagen de pantalla
+- [x] La hora y la configuración del firmware
+- [ ] El historial del navegador
+
+Forman parte del reloj de tiempo real y la CMOS.
+</quiz>
+
+<quiz>
+¿Qué indica la serie de un chipset Intel, como Z, B o H?
+- [ ] El color de la placa
+- [ ] El idioma del firmware
+- [ ] La marca de la RAM
+- [x] La gama y las prestaciones del chipset dentro de una misma generación
+
+Las series Z ofrecen más opciones de ajuste.
+</quiz>
+
+<quiz>
+¿Qué identifica la letra del chipset en la nomenclatura AMD, como X o B?
+- [x] El segmento de gama y las prestaciones de la placa
+- [ ] El tipo de refrigeración
+- [ ] El tamaño de la caja
+- [ ] La velocidad del disco
+
+X suele ser gama alta y B gama media.
+</quiz>
+
+<quiz>
+¿Por qué el ancho de banda hacia la CPU es importante en el chipset?
+- [ ] Porque determina el color de la placa
+- [x] Porque todos los dispositivos conectados al chipset comparten ese enlace
+- [ ] Porque aumenta la capacidad del disco
+- [ ] Porque sustituye a la RAM
+
+Puede ser un límite con muchos dispositivos rápidos.
+</quiz>
+
+<quiz>
+¿Qué es un conector USB interno de la placa?
+- [ ] Un puerto para la fuente
+- [ ] Una ranura de RAM
+- [x] Una cabecera para conectar los puertos USB del frontal de la caja
+- [ ] Un conector de red
+
+Se identifica por el manual.
+</quiz>
+
+<quiz>
+¿Para qué se pueden usar las ranuras PCIe x1?
+- [ ] Solo para gráficas de alta gama
+- [ ] Para instalar la CPU
+- [ ] Para memoria RAM
+- [x] Para tarjetas de baja demanda, como red, sonido o controladoras adicionales
+
+No requieren gran ancho de banda.
+</quiz>
+
+<quiz>
+¿Qué debe valorar un técnico para elegir una placa para un equipo de oficina?
+- [x] Que ofrezca la conectividad necesaria, buena compatibilidad y un precio ajustado
+- [ ] El máximo número de LED RGB
+- [ ] Que tenga el chipset más caro siempre
+- [ ] Que no tenga puertos
+
+No hace falta una gama alta.
+</quiz>
+
+<quiz>
+¿Qué se puede hacer si una CPU nueva no arranca en una placa con el socket correcto?
+- [ ] Cambiar el color del disipador
+- [x] Actualizar el firmware con una versión que soporte esa CPU
+- [ ] Instalar más ventiladores
+- [ ] Quitar la RAM
+
+Puede ser necesario un método de actualización sin procesador.
+</quiz>
+
+<quiz>
+¿Por qué algunos chipsets llevan disipador o incluso ventilador?
+- [ ] Porque almacenan archivos
+- [ ] Porque cambian de color
+- [x] Porque al gestionar mucho tráfico generan calor que hay que evacuar
+- [ ] Porque alimentan la pantalla
+
+Es más habitual en gamas altas.
+</quiz>
+
+<quiz>
+¿Dónde se pueden consultar las prestaciones exactas de un chipset?
+- [ ] En la etiqueta del ventilador
+- [ ] En el cable de red
+- [ ] En la fuente de alimentación
+- [x] En la hoja de especificaciones del fabricante del chipset o de la placa
+
+Indica puertos, líneas y funciones admitidas.
+</quiz>
+
 <!-- mkdocs-quiz results -->
 
 **Fecha de actualización:** 17/12/2026

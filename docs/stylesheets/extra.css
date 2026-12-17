@@ -82,3 +82,45 @@
   background: #eef6ff;
   box-shadow: 0 0.2rem 0.8rem rgba(31, 111, 235, 0.08);
 }
+
+.md-sidebar--primary .md-nav__link[href*="/teoria/"]::before,
+.md-sidebar--primary .md-nav__link[data-ruta*="/teoria/"]::before,
+.md-sidebar--primary .md-nav__link[href*="/slides/"]::before,
+.md-sidebar--primary .md-nav__link[data-ruta*="/slides/"]::before,
+.md-sidebar--primary .md-nav__link[href*="/test/"]::before,
+.md-sidebar--primary .md-nav__link[data-ruta*="/test/"]::before {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: 1.3rem;
+  height: 1.3rem;
+  margin-right: 0.45rem;
+  vertical-align: middle;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.md-sidebar--primary .md-nav__link[href*="/teoria/"]::before,
+.md-sidebar--primary .md-nav__link[data-ruta*="/teoria/"]::before {
+  background-image: url("../assets/icons/unidad.png");
+}
+
+.md-sidebar--primary .md-nav__link[href*="/slides/"]::before,
+.md-sidebar--primary .md-nav__link[data-ruta*="/slides/"]::before {
+  background-image: url("../assets/icons/presentacion.png");
+}
+
+.md-sidebar--primary .md-nav__link[href*="/test/"]::before,
+.md-sidebar--primary .md-nav__link[data-ruta*="/test/"]::before {
+  background-image: url("../assets/icons/test.png");
+}
+
+.md-sidebar--primary .md-nav__link[href*="/teoria/"] > svg,
+.md-sidebar--primary .md-nav__link[data-ruta*="/teoria/"] > svg,
+.md-sidebar--primary .md-nav__link[href*="/slides/"] > svg,
+.md-sidebar--primary .md-nav__link[data-ruta*="/slides/"] > svg,
+.md-sidebar--primary .md-nav__link[href*="/test/"] > svg,
+.md-sidebar--primary .md-nav__link[data-ruta*="/test/"] > svg {
+  display: none;
+}

@@ -318,6 +318,306 @@ La desfragmentación puede ayudar en HDD.
 Sin esos pasos el sistema no puede guardar archivos.
 </quiz>
 
+<quiz>
+¿Por qué un disco nuevo muestra menos capacidad que la anunciada?
+- [ ] Porque el disco viene roto
+- [ ] Porque la RAM ocupa el espacio
+- [x] Porque el fabricante usa unidades decimales y el sistema suele mostrar unidades binarias
+- [ ] Porque el monitor lo reduce
+
+Además se reserva espacio para el formato.
+</quiz>
+
+<quiz>
+¿Dónde se almacenan los datos en un disco duro mecánico?
+- [ ] En celdas de memoria flash
+- [ ] En un láser
+- [ ] En la fuente
+- [x] En la superficie magnética de los platos
+
+Los cabezales leen y escriben las zonas magnetizadas.
+</quiz>
+
+<quiz>
+¿Qué indican las revoluciones por minuto de un disco duro?
+- [x] La velocidad de giro de los platos
+- [ ] La capacidad del disco
+- [ ] La temperatura máxima
+- [ ] El número de puertos
+
+Influye en el tiempo de acceso.
+</quiz>
+
+<quiz>
+¿Por qué un golpe puede dañar un disco duro mecánico en funcionamiento?
+- [ ] Porque se borra la RAM
+- [x] Porque los cabezales pueden rozar los platos y dañar la superficie
+- [ ] Porque cambia el sistema operativo
+- [ ] Porque se desactiva Wi-Fi
+
+Por eso es sensible a la vibración.
+</quiz>
+
+<quiz>
+¿Qué es un sector de un disco?
+- [ ] Un cable
+- [ ] Un programa
+- [x] La unidad mínima de almacenamiento física de datos
+- [ ] Un puerto USB
+
+Tradicionalmente de 512 bytes o 4 KB.
+</quiz>
+
+<quiz>
+¿Qué papel tiene el controlador de un SSD?
+- [ ] Solo refrigera
+- [ ] Solo muestra imágenes
+- [ ] Solo alimenta
+- [x] Gestiona las operaciones de lectura, escritura y reparto de desgaste en la flash
+
+Es clave para el rendimiento.
+</quiz>
+
+<quiz>
+¿Qué ventaja tiene un SSD en cuanto al ruido?
+- [x] No tiene piezas móviles, por lo que es silencioso
+- [ ] Hace más ruido que un HDD
+- [ ] Necesita un ventilador grande
+- [ ] Emite luz láser
+
+El HDD emite ruido mecánico.
+</quiz>
+
+<quiz>
+¿Qué suele ocurrir con el consumo de un SSD frente al de un HDD?
+- [ ] Es siempre mucho mayor
+- [x] Suele ser menor, lo que ayuda a la autonomía en portátiles
+- [ ] No consume energía
+- [ ] Solo consume cuando está apagado
+
+No tiene motor que alimentar.
+</quiz>
+
+<quiz>
+¿En qué aspecto suele destacar un HDD frente a un SSD?
+- [ ] En velocidad de acceso aleatorio
+- [ ] En silencio
+- [x] En precio por gigabyte, sobre todo en grandes capacidades
+- [ ] En resistencia a golpes
+
+Es útil para almacenar mucha información barata.
+</quiz>
+
+<quiz>
+¿Qué combina un disco híbrido (SSHD)?
+- [ ] Un SSD con un láser
+- [ ] Dos fuentes
+- [ ] Una RAM con un ventilador
+- [x] Un disco mecánico con una pequeña cantidad de memoria flash como caché
+
+Acelera los datos más usados.
+</quiz>
+
+<quiz>
+¿Para qué se usa hoy la cinta magnética?
+- [x] Para copias de seguridad y archivo de grandes volúmenes de datos
+- [ ] Para jugar en consolas
+- [ ] Como memoria RAM
+- [ ] Para refrigerar
+
+Es barata y duradera, aunque de acceso secuencial.
+</quiz>
+
+<quiz>
+¿Qué es el almacenamiento en la nube?
+- [ ] Guardar datos en la RAM
+- [x] Guardar datos en servidores remotos accesibles por Internet
+- [ ] Guardar datos en el monitor
+- [ ] Guardar datos sin ningún soporte
+
+Depende de la conexión y del proveedor.
+</quiz>
+
+<quiz>
+¿Qué es un NAS?
+- [ ] Un tipo de memoria RAM
+- [ ] Un cable de vídeo
+- [x] Un dispositivo de almacenamiento conectado a la red que comparte archivos entre equipos
+- [ ] Un procesador
+
+Suele alojar varios discos.
+</quiz>
+
+<quiz>
+¿Qué ventaja tiene un disco externo?
+- [ ] Sustituye a la RAM
+- [ ] No necesita conexión
+- [ ] Mejora la CPU
+- [x] Portabilidad y facilidad para copiar o trasladar datos entre equipos
+
+Se conecta por USB u otros puertos.
+</quiz>
+
+<quiz>
+¿Qué diferencia hay entre un formateo rápido y uno completo?
+- [x] El rápido solo crea las estructuras del sistema de archivos y el completo además comprueba el soporte
+- [ ] El rápido destruye el disco
+- [ ] El completo solo cambia el nombre
+- [ ] No hay diferencia
+
+El rápido no borra físicamente los datos.
+</quiz>
+
+<quiz>
+¿Qué sistema de archivos es habitual en las unidades de Windows?
+- [ ] DDR5
+- [x] NTFS
+- [ ] HDMI
+- [ ] PCIe
+
+Admite permisos, archivos grandes y journaling.
+</quiz>
+
+<quiz>
+¿En qué sistema operativo se usa habitualmente el sistema de archivos ext4?
+- [ ] Solo en consolas antiguas
+- [ ] En ningún sistema
+- [x] Linux
+- [ ] Solo en impresoras
+
+Es el sistema de archivos más extendido en muchas distribuciones.
+</quiz>
+
+<quiz>
+¿Qué limitación importante tiene FAT32?
+- [ ] No puede formatear pendrives
+- [ ] Solo funciona con SSD
+- [ ] Requiere láser
+- [x] No admite archivos individuales de más de 4 GB
+
+Por eso se usa menos para datos grandes.
+</quiz>
+
+<quiz>
+¿Qué ventaja ofrece exFAT para unidades extraíbles?
+- [x] Admite archivos grandes y es compatible con varios sistemas operativos
+- [ ] Solo funciona en un único sistema
+- [ ] No admite archivos mayores de 4 GB
+- [ ] No puede usarse en pendrives
+
+Es práctico para pendrives y tarjetas.
+</quiz>
+
+<quiz>
+¿Qué es una partición?
+- [ ] Un cable
+- [x] Una división lógica de un disco que se trata como una unidad independiente
+- [ ] Un componente de la fuente
+- [ ] Un tipo de RAM
+
+Permite organizar datos o instalar varios sistemas.
+</quiz>
+
+<quiz>
+¿Qué contiene normalmente la partición EFI en un equipo UEFI?
+- [ ] Los documentos del usuario
+- [ ] La pasta térmica
+- [x] Los archivos necesarios para arrancar el sistema operativo
+- [ ] El fondo de escritorio
+
+Es reconocida por el firmware UEFI.
+</quiz>
+
+<quiz>
+¿Qué es una imagen de disco?
+- [ ] Una fotografía del chasis
+- [ ] Un cable SATA
+- [ ] Un tipo de monitor
+- [x] Una copia exacta del contenido de un disco o partición en un archivo
+
+Sirve para restaurar o clonar sistemas.
+</quiz>
+
+<quiz>
+¿Qué permite la clonación de discos en un aula o taller?
+- [x] Copiar un sistema ya configurado a varios equipos con rapidez
+- [ ] Aumentar la RAM
+- [ ] Cambiar el procesador
+- [ ] Enfriar el equipo
+
+Herramientas como Clonezilla lo facilitan.
+</quiz>
+
+<quiz>
+¿Qué debe hacerse si se borra un archivo por error en un disco?
+- [ ] Seguir escribiendo muchos archivos
+- [x] Dejar de usar el disco y recuperar cuanto antes con una herramienta adecuada o desde una copia
+- [ ] Quitar la fuente
+- [ ] Cambiar el monitor
+
+Seguir escribiendo puede sobrescribir los datos.
+</quiz>
+
+<quiz>
+¿Qué ocurre al enviar un archivo a la papelera de reciclaje?
+- [ ] Se destruye de forma inmediata
+- [ ] Se copia a la RAM
+- [x] Se mueve a un lugar temporal y sigue ocupando espacio hasta vaciarla
+- [ ] Se envía a Internet
+
+Permite restaurarlo si hace falta.
+</quiz>
+
+<quiz>
+¿Qué señales pueden indicar que un disco está fallando?
+- [ ] Que el monitor sea grande
+- [ ] Que el teclado sea inalámbrico
+- [ ] Que haya más RAM
+- [x] Ruidos extraños, lentitud, errores de lectura o avisos de S.M.A.R.T.
+
+Conviene hacer copia de seguridad cuanto antes.
+</quiz>
+
+<quiz>
+¿Qué conviene hacer si un SSD NVMe se sobrecalienta?
+- [x] Usar disipador y mejorar la ventilación de la caja
+- [ ] Taparlo con un paño
+- [ ] Desconectar el monitor
+- [ ] Aumentar el brillo
+
+El exceso de calor reduce el rendimiento.
+</quiz>
+
+<quiz>
+¿Qué unidad es mayor, un terabyte o un gigabyte?
+- [ ] Un gigabyte
+- [x] Un terabyte
+- [ ] Son iguales
+- [ ] No son comparables
+
+Equivale a mil gigabytes en el sistema decimal.
+</quiz>
+
+<quiz>
+¿Qué ventaja tiene instalar el sistema operativo en un SSD?
+- [ ] Menor capacidad de la RAM
+- [ ] Mayor consumo de la fuente
+- [x] Arranque y apertura de programas más rápidos
+- [ ] Imposibilidad de usar USB
+
+El SSD tiene menor tiempo de acceso.
+</quiz>
+
+<quiz>
+¿Por qué conviene dejar espacio libre en un SSD?
+- [ ] Porque el SSD se evapora
+- [ ] Porque así consume más
+- [ ] Porque aumenta la RAM
+- [x] Porque ayuda al controlador a gestionar escrituras y mantener el rendimiento
+
+Un disco muy lleno pierde rapidez.
+</quiz>
+
 <!-- mkdocs-quiz results -->
 
 **Fecha de actualización:** 17/12/2026

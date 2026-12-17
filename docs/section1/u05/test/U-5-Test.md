@@ -318,6 +318,306 @@ Forzarlo puede dañar el módulo o la ranura.
 Son síntomas habituales de módulos defectuosos o mal colocados.
 </quiz>
 
+<quiz>
+¿Por qué se necesita memoria RAM aunque el equipo tenga un SSD rápido?
+- [ ] Porque el SSD no guarda datos
+- [ ] Porque la RAM refrigera el SSD
+- [x] Porque la CPU trabaja con la RAM por su menor latencia, y el SSD solo guarda los datos
+- [ ] Porque la RAM es no volátil
+
+La RAM sigue siendo mucho más rápida.
+</quiz>
+
+<quiz>
+¿Qué operaciones permite una memoria RAM?
+- [ ] Solo lectura
+- [ ] Solo escritura una vez
+- [ ] Ninguna
+- [x] Lectura y escritura
+
+Se puede leer y modificar su contenido.
+</quiz>
+
+<quiz>
+¿Qué significa el acceso aleatorio de la RAM?
+- [x] Que se puede acceder a cualquier posición directamente, sin recorrer las anteriores
+- [ ] Que los datos se pierden al azar
+- [ ] Que solo se accede en orden secuencial
+- [ ] Que se elige el módulo con una moneda
+
+Tarda lo mismo en cualquier posición.
+</quiz>
+
+<quiz>
+¿Cómo almacena un bit una celda de DRAM?
+- [ ] Mediante un imán giratorio
+- [x] Mediante un condensador que se carga o descarga y que requiere refresco
+- [ ] Mediante un láser
+- [ ] Mediante un cable
+
+Se acompaña de un transistor.
+</quiz>
+
+<quiz>
+¿Por qué la DRAM necesita refresco?
+- [ ] Porque se calienta
+- [ ] Porque cambia de color
+- [x] Porque los condensadores pierden carga y los datos se perderían si no se reescriben
+- [ ] Porque usa láser
+
+El controlador lo hace periódicamente.
+</quiz>
+
+<quiz>
+¿Qué indica una latencia menor en un módulo de memoria?
+- [ ] Que tiene más capacidad
+- [ ] Que consume más
+- [ ] Que es de otro color
+- [x] Que tarda menos en responder a un acceso
+
+Depende de los tiempos y de la frecuencia.
+</quiz>
+
+<quiz>
+¿Qué influye la capacidad de la RAM en el uso diario?
+- [x] Cuántos programas y datos pueden mantenerse abiertos sin recurrir al disco
+- [ ] El color de la pantalla
+- [ ] La velocidad del teclado
+- [ ] El tamaño de la caja
+
+Con poca RAM el sistema usa swap y se ralentiza.
+</quiz>
+
+<quiz>
+¿Qué es la memoria virtual o swap?
+- [ ] Un módulo de RAM extra
+- [x] Espacio del almacenamiento que el sistema usa como ampliación cuando falta RAM
+- [ ] Un tipo de caché de CPU
+- [ ] Una memoria ROM
+
+Es mucho más lenta que la RAM.
+</quiz>
+
+<quiz>
+¿Qué ocurre cuando un equipo agota la memoria RAM disponible?
+- [ ] Mejora la velocidad
+- [ ] La CPU se vuelve más rápida
+- [x] El sistema usa el almacenamiento como apoyo y el rendimiento cae
+- [ ] El monitor se apaga
+
+Es la causa de muchas lentitudes.
+</quiz>
+
+<quiz>
+¿Qué se debe comprobar respecto a la frecuencia de la RAM al montarla?
+- [ ] Que sea azul
+- [ ] Que sea más alta que la admitida siempre
+- [ ] Que no tenga etiqueta
+- [x] Que la placa y la CPU admitan esa frecuencia, o funcionará más lenta
+
+Los perfiles solo se aplican si hay soporte.
+</quiz>
+
+<quiz>
+¿Por qué importa el voltaje de un módulo de RAM?
+- [x] Porque debe ser compatible con la placa y el estándar DDR utilizado
+- [ ] Porque determina el color del módulo
+- [ ] Porque define el tamaño del chasis
+- [ ] Porque no tiene importancia
+
+Cada generación trabaja a una tensión distinta.
+</quiz>
+
+<quiz>
+¿Por qué se recomienda usar módulos de RAM iguales en dual channel?
+- [ ] Para que pesen igual
+- [x] Para evitar incompatibilidades y que trabajen a los mismos parámetros
+- [ ] Para evitar usar la placa
+- [ ] Para que no necesiten alimentación
+
+Se aprovechan mejor los dos canales.
+</quiz>
+
+<quiz>
+¿Qué es un kit de memoria RAM?
+- [ ] Un cable especial
+- [ ] Un destornillador
+- [x] Un conjunto de módulos vendidos juntos y probados para funcionar en conjunto
+- [ ] Un tipo de disco
+
+Es la opción más segura para dual channel.
+</quiz>
+
+<quiz>
+¿Para qué sirve el disipador de algunos módulos de memoria?
+- [ ] Para aumentar la capacidad
+- [ ] Para guardar datos
+- [ ] Para sustituir al ventilador
+- [x] Para ayudar a disipar el calor de los chips, sobre todo en frecuencias altas
+
+También tiene función estética.
+</quiz>
+
+<quiz>
+¿Dónde se almacena habitualmente el firmware de arranque de la placa?
+- [x] En una memoria flash no volátil
+- [ ] En la RAM
+- [ ] En el ventilador
+- [ ] En el monitor
+
+Conserva el firmware sin alimentación.
+</quiz>
+
+<quiz>
+¿Cómo se borraba una memoria EPROM clásica?
+- [ ] Con agua
+- [x] Con luz ultravioleta a través de una ventana en el chip
+- [ ] Con imanes
+- [ ] Con un láser infrarrojo
+
+Era un proceso poco práctico.
+</quiz>
+
+<quiz>
+¿Qué limita la vida útil de una memoria flash?
+- [ ] El color del chip
+- [ ] El tamaño de la caja
+- [x] El número de ciclos de borrado y escritura que soportan sus celdas
+- [ ] El voltaje de la pantalla
+
+El controlador reparte el desgaste.
+</quiz>
+
+<quiz>
+¿Qué hace el reparto de desgaste (wear leveling) en un SSD?
+- [ ] Concentra todas las escrituras en una celda
+- [ ] Borra el disco al apagar
+- [ ] Aumenta la RAM
+- [x] Distribuye las escrituras entre las celdas para que se desgasten de forma uniforme
+
+Alarga la vida útil.
+</quiz>
+
+<quiz>
+¿Para qué sirve el comando TRIM en un SSD?
+- [x] Para informar al disco de qué bloques ya no se usan y mantener el rendimiento
+- [ ] Para desfragmentar el disco
+- [ ] Para aumentar la RAM
+- [ ] Para apagar el equipo
+
+Facilita la gestión interna.
+</quiz>
+
+<quiz>
+¿Qué función tiene la caché de un SSD?
+- [ ] Refrigerar el SSD
+- [x] Acelerar las operaciones y gestionar las tablas de traducción del disco
+- [ ] Alimentar el disco
+- [ ] Guardar el sistema operativo
+
+Puede ser DRAM o parte de la propia flash.
+</quiz>
+
+<quiz>
+¿Qué mejora suele aportar cada nueva generación DDR?
+- [ ] Menor velocidad y mayor consumo
+- [ ] Compatibilidad con la generación anterior
+- [x] Mayor velocidad y eficiencia, con cambios de compatibilidad física
+- [ ] Sustitución del procesador
+
+No son intercambiables entre generaciones.
+</quiz>
+
+<quiz>
+¿Dónde se consulta la capacidad máxima de RAM soportada?
+- [ ] En el color del módulo
+- [ ] En el teclado
+- [ ] En la fuente
+- [x] En las especificaciones de la placa y de la CPU
+
+Ambos factores limitan la capacidad.
+</quiz>
+
+<quiz>
+¿Qué es la QVL de una placa base?
+- [x] La lista de módulos de memoria probados por el fabricante como compatibles
+- [ ] Una lista de precios
+- [ ] Un tipo de memoria
+- [ ] Un programa antivirus
+
+Ayuda a elegir memoria segura.
+</quiz>
+
+<quiz>
+¿Qué síntoma puede producir un módulo de RAM mal insertado?
+- [ ] Que mejore el rendimiento
+- [x] Que el equipo no arranque o emita señales de error
+- [ ] Que cambie el color de la pantalla
+- [ ] Que se borre el disco
+
+Conviene reinsertarlo hasta que encaje.
+</quiz>
+
+<quiz>
+¿Cómo se pueden limpiar los contactos de un módulo de RAM?
+- [ ] Con agua del grifo
+- [ ] Con una lija gruesa
+- [x] Con cuidado y con el equipo apagado, usando un paño seco o alcohol isopropílico adecuado
+- [ ] Con el equipo encendido
+
+No se debe tocar con los dedos.
+</quiz>
+
+<quiz>
+¿Cómo se localiza un módulo de RAM defectuoso entre varios?
+- [ ] Cambiando el monitor
+- [ ] Quitando el disipador de la CPU
+- [ ] Reinstalando el navegador
+- [x] Probando los módulos por separado y en distintas ranuras
+
+Permite aislar el elemento averiado.
+</quiz>
+
+<quiz>
+¿Qué herramienta del sistema permite ver el uso de la memoria en tiempo real?
+- [x] El administrador de tareas o monitor del sistema
+- [ ] El editor de texto
+- [ ] El navegador
+- [ ] La papelera de reciclaje
+
+Muestra el consumo por proceso.
+</quiz>
+
+<quiz>
+¿Qué tipo de contenido suele almacenarse en la ROM de la placa?
+- [ ] Los documentos del usuario
+- [x] El firmware de arranque
+- [ ] Los programas abiertos en ese momento
+- [ ] Las páginas web visitadas
+
+Se mantiene sin alimentación.
+</quiz>
+
+<quiz>
+¿Qué conviene comprobar antes de ampliar la RAM de un equipo?
+- [ ] El color del teclado
+- [ ] El tamaño del monitor
+- [x] Las ranuras libres, el tipo DDR y la capacidad máxima admitida
+- [ ] El tipo de ratón
+
+Así se evitan incompatibilidades.
+</quiz>
+
+<quiz>
+¿Qué tipo de memoria usan los teléfonos móviles para guardar fotos y aplicaciones?
+- [ ] Memoria RAM volátil
+- [ ] Platos magnéticos
+- [ ] Cinta magnética
+- [x] Memoria flash no volátil
+
+Conserva los datos sin energía.
+</quiz>
+
 <!-- mkdocs-quiz results -->
 
 **Fecha de actualización:** 17/12/2026

@@ -318,6 +318,306 @@ Gestionan el intercambio de información a través de los buses.
 Los datos procesados se conservan en un soporte para poder recuperarlos más tarde.
 </quiz>
 
+<quiz>
+¿Qué estudia la informática?
+- [ ] Únicamente la fabricación de cables y conectores
+- [ ] Solo el diseño de páginas web
+- [x] El tratamiento automático de la información mediante sistemas informáticos
+- [ ] La reparación de electrodomésticos
+
+Abarca el hardware, el software y el procesamiento de los datos.
+</quiz>
+
+<quiz>
+¿Qué papel desempeña el usuario dentro de un sistema informático?
+- [ ] Es un componente físico de la placa base
+- [ ] Es un programa que gestiona la memoria
+- [ ] Es un tipo de bus de comunicación
+- [x] Es el elemento humano que utiliza el sistema para introducir datos y obtener resultados
+
+Sin usuarios el sistema carecería de finalidad práctica.
+</quiz>
+
+<quiz>
+¿Qué diferencia hay entre un dato y la información?
+- [x] El dato es un valor sin interpretar y la información es el dato ya procesado y con significado
+- [ ] No hay ninguna diferencia, son sinónimos exactos
+- [ ] La información es siempre un archivo ejecutable
+- [ ] El dato es siempre un componente físico
+
+El sistema informático transforma datos en información útil.
+</quiz>
+
+<quiz>
+¿Por qué los ordenadores trabajan internamente con el sistema binario?
+- [ ] Porque los humanos hablan en binario
+- [x] Porque los circuitos electrónicos distinguen con fiabilidad dos estados, como paso o no paso de corriente
+- [ ] Porque el sistema decimal está prohibido
+- [ ] Porque el binario ocupa más espacio y es más lento
+
+Representar 0 y 1 es sencillo y robusto en hardware digital.
+</quiz>
+
+<quiz>
+¿Qué es un bit?
+- [ ] Un grupo de ocho bytes
+- [ ] Un tipo de conector de la placa
+- [x] La unidad mínima de información, que puede valer 0 o 1
+- [ ] El nombre de un sistema operativo
+
+Con grupos de bits se representan números, texto e imágenes.
+</quiz>
+
+<quiz>
+¿Qué es un byte?
+- [ ] Un único bit con valor uno
+- [ ] Un cable que une la CPU y la RAM
+- [ ] Un programa antivirus
+- [x] Un conjunto de ocho bits
+
+Es la unidad habitual para medir cantidades de información.
+</quiz>
+
+<quiz>
+¿Qué componente permite que CPU, memoria y periféricos se comuniquen entre sí?
+- [x] La placa base, mediante sus buses y chips
+- [ ] El teclado
+- [ ] La impresora
+- [ ] El sistema de archivos
+
+Es el soporte que interconecta los componentes.
+</quiz>
+
+<quiz>
+¿Qué es la CPU?
+- [ ] El dispositivo donde se guardan los archivos para siempre
+- [x] La unidad central de proceso, que ejecuta las instrucciones de los programas
+- [ ] El conector para el monitor
+- [ ] El programa que gestiona las ventanas
+
+Se considera el cerebro del equipo.
+</quiz>
+
+<quiz>
+¿Qué dispositivo se considera de entrada y salida a la vez?
+- [ ] Un ratón óptico
+- [ ] Un altavoz
+- [x] Una pantalla táctil
+- [ ] Un proyector
+
+Muestra información y recibe las pulsaciones del usuario.
+</quiz>
+
+<quiz>
+¿Qué diferencia hay entre un programa y un proceso?
+- [ ] Son exactamente lo mismo
+- [ ] El proceso es un componente de la placa
+- [ ] El programa solo existe en la memoria caché
+- [x] El programa es el conjunto de instrucciones almacenado y el proceso es el programa en ejecución
+
+Un mismo programa puede dar lugar a varios procesos.
+</quiz>
+
+<quiz>
+¿Qué ocurre, en términos generales, al encender un PC?
+- [x] El firmware inicia y comprueba el hardware y después se carga el sistema operativo
+- [ ] Se carga primero el navegador web
+- [ ] Se formatea el disco automáticamente
+- [ ] Se desactiva la memoria RAM
+
+Es la secuencia habitual de arranque.
+</quiz>
+
+<quiz>
+¿Por qué un programa no suele acceder directamente al hardware?
+- [ ] Porque el hardware no se puede usar
+- [x] Porque el sistema operativo gestiona los recursos y ofrece una interfaz común mediante controladores
+- [ ] Porque los programas son físicos
+- [ ] Porque la placa base lo impide por color
+
+Así se evitan conflictos entre programas.
+</quiz>
+
+<quiz>
+¿Qué es un controlador o driver?
+- [ ] Un cable de alimentación
+- [ ] Un tipo de memoria
+- [x] El software que permite al sistema operativo comunicarse con un dispositivo de hardware
+- [ ] Un periférico de salida
+
+Sin driver, el dispositivo puede no funcionar correctamente.
+</quiz>
+
+<quiz>
+¿Qué caracteriza al software libre?
+- [ ] Es siempre software sin ninguna licencia
+- [ ] Solo funciona sin conexión a Internet
+- [ ] Solo puede usarse en servidores
+- [x] Permite usar, estudiar, modificar y distribuir el programa
+
+Linux es un ejemplo de proyecto libre.
+</quiz>
+
+<quiz>
+¿Qué caracteriza al software propietario?
+- [x] Su uso, copia y modificación están limitados por la licencia del titular
+- [ ] Se puede modificar libremente sin restricciones
+- [ ] No necesita licencia
+- [ ] Solo existe en formato físico
+
+El código fuente suele no estar disponible.
+</quiz>
+
+<quiz>
+¿Por qué se pierden los trabajos no guardados si se corta la luz?
+- [ ] Porque el disco duro es volátil
+- [x] Porque están en la RAM, que es volátil, y no se han almacenado en el disco
+- [ ] Porque la BIOS borra los documentos
+- [ ] Porque el monitor guarda una copia
+
+Guardar el archivo lo traslada al almacenamiento permanente.
+</quiz>
+
+<quiz>
+¿Qué función cumple la fuente de alimentación de un PC?
+- [ ] Procesar los datos del usuario
+- [ ] Almacenar archivos
+- [x] Convertir la corriente alterna de la red en las tensiones continuas que necesitan los componentes
+- [ ] Conectar el equipo a Internet
+
+Alimenta la placa, las unidades y las tarjetas.
+</quiz>
+
+<quiz>
+¿Por qué es necesaria la refrigeración de la CPU?
+- [ ] Porque sin refrigeración no hay datos
+- [ ] Porque el calor mejora la velocidad
+- [ ] Porque la CPU funciona con agua
+- [x] Porque al funcionar genera calor y un exceso de temperatura reduce el rendimiento o daña el componente
+
+Se emplean disipadores y ventiladores.
+</quiz>
+
+<quiz>
+¿Cuál de estas unidades es mayor?
+- [x] Un gigabyte
+- [ ] Un megabyte
+- [ ] Un kilobyte
+- [ ] Un byte
+
+Es mayor que un megabyte y que un kilobyte.
+</quiz>
+
+<quiz>
+¿Qué diferencia hay entre un equipo servidor y uno cliente?
+- [ ] El servidor siempre es un portátil
+- [x] El servidor ofrece servicios o recursos y el cliente los solicita
+- [ ] El cliente no necesita sistema operativo
+- [ ] No existe ninguna diferencia
+
+Es el modelo básico de muchas redes.
+</quiz>
+
+<quiz>
+¿Qué ventaja suele tener un PC de sobremesa frente a un portátil?
+- [ ] Incluye batería integrada
+- [ ] Es siempre más pequeño
+- [x] Mayor facilidad para ampliar y reparar sus componentes
+- [ ] No necesita corriente eléctrica
+
+Los portátiles integran más piezas y son más compactos.
+</quiz>
+
+<quiz>
+¿Qué tarea forma parte del mantenimiento preventivo de un equipo?
+- [ ] Esperar a que el equipo falle para actuar
+- [ ] Cambiar el equipo cada semana
+- [ ] Desactivar el antivirus
+- [x] Limpiar el polvo y revisar las temperaturas y las actualizaciones
+
+Reduce el riesgo de averías futuras.
+</quiz>
+
+<quiz>
+¿Cuándo se realiza el mantenimiento correctivo?
+- [x] Cuando ya se ha producido una avería o un fallo para repararlo
+- [ ] Antes de que aparezca cualquier problema
+- [ ] Solo al comprar el equipo
+- [ ] Nunca, porque no existe
+
+Su objetivo es restablecer el funcionamiento.
+</quiz>
+
+<quiz>
+¿Qué debe hacerse antes de reparar o reinstalar un equipo con datos importantes?
+- [ ] Formatear el disco directamente
+- [x] Realizar una copia de seguridad de los datos del usuario
+- [ ] Quitar la RAM
+- [ ] Cambiar la fuente
+
+Evita pérdidas si algo sale mal durante la intervención.
+</quiz>
+
+<quiz>
+¿Qué precaución básica se debe tomar al abrir un PC para repararlo?
+- [ ] Mantenerlo enchufado para probar mejor
+- [ ] Mojar los componentes para quitar el polvo
+- [x] Apagarlo y desconectarlo de la red eléctrica
+- [ ] Trabajar con las manos mojadas
+
+Se evita el riesgo eléctrico y los daños en los componentes.
+</quiz>
+
+<quiz>
+¿Cómo debe tratarse un equipo informático al final de su vida útil?
+- [ ] Tirarlo al contenedor de basura general
+- [ ] Quemarlo
+- [ ] Enterrarlo
+- [x] Entregarlo a un gestor autorizado de residuos electrónicos
+
+Contiene materiales contaminantes y valiosos que deben reciclarse.
+</quiz>
+
+<quiz>
+¿Qué es lo más razonable comprobar primero si un PC de oficina va muy lento?
+- [x] Los programas que arrancan con el sistema, el uso de RAM y CPU y el estado del almacenamiento
+- [ ] Cambiar la pantalla
+- [ ] Sustituir el teclado
+- [ ] Comprar otro equipo directamente
+
+Son las causas más habituales de lentitud.
+</quiz>
+
+<quiz>
+¿Qué ampliación suele mejorar más el arranque de un PC antiguo con disco mecánico?
+- [ ] Añadir un altavoz
+- [x] Sustituir el HDD por un SSD
+- [ ] Cambiar el ratón
+- [ ] Pintar la caja
+
+Reduce de forma notable los tiempos de acceso.
+</quiz>
+
+<quiz>
+¿Qué conviene tener en un taller de reparación para evitar daños por estática?
+- [ ] Moqueta y ropa de lana
+- [ ] Un ventilador apuntando a la placa
+- [x] Pulsera antiestática y superficie de trabajo adecuada
+- [ ] Guantes mojados
+
+Protege los componentes sensibles.
+</quiz>
+
+<quiz>
+¿Qué es un periférico en un sistema informático?
+- [ ] El procesador principal
+- [ ] El sistema operativo
+- [ ] La placa base
+- [x] Un dispositivo externo o auxiliar que se conecta al equipo para introducir, mostrar o guardar información
+
+Pueden ser de entrada, de salida o de almacenamiento.
+</quiz>
+
 <!-- mkdocs-quiz results -->
 
 **Fecha de actualización:** 17/12/2026

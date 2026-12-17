@@ -318,6 +318,306 @@ Permite detectar fallos antes de montar todo en el chasis.
 Mezclar generaciones no es posible y se recomienda usar módulos similares.
 </quiz>
 
+<quiz>
+¿Por qué las placas base se fabrican como circuitos impresos multicapa?
+- [ ] Para que pesen más
+- [ ] Para poder doblarlas dentro de la caja
+- [x] Para alojar muchas pistas de señal y de alimentación sin que interfieran entre sí
+- [ ] Para que no necesiten alimentación
+
+Las capas separan señales, masa y alimentación.
+</quiz>
+
+<quiz>
+¿Qué parte de la placa adapta la tensión que llega de la fuente a la que necesita la CPU?
+- [ ] El chip de la BIOS
+- [ ] La ranura PCIe
+- [ ] El conector de audio
+- [x] El VRM
+
+Regula y estabiliza el voltaje del procesador.
+</quiz>
+
+<quiz>
+¿Qué factor de forma es el más extendido en placas de sobremesa estándar?
+- [x] ATX
+- [ ] SO-DIMM
+- [ ] M.2
+- [ ] SATA
+
+Ofrece buen equilibrio entre tamaño y capacidad de expansión.
+</quiz>
+
+<quiz>
+¿Qué característica tiene el factor de forma Mini-ITX?
+- [ ] Es el más grande y con más ranuras
+- [x] Es muy compacto, con pocas ranuras de expansión, pensado para equipos pequeños
+- [ ] Solo se usa en servidores
+- [ ] No admite memoria RAM
+
+Sacrifica expansión a cambio de tamaño.
+</quiz>
+
+<quiz>
+¿Qué ventaja ofrece el factor de forma micro-ATX frente al ATX?
+- [ ] Más ranuras PCIe que ATX
+- [ ] Incompatibilidad con cualquier caja
+- [x] Menor tamaño y coste, con menos ranuras de expansión
+- [ ] No necesita fuente de alimentación
+
+Encaja en cajas más pequeñas.
+</quiz>
+
+<quiz>
+¿Para qué sirven los separadores metálicos que se colocan bajo la placa base?
+- [ ] Para aumentar la memoria
+- [ ] Para enfriar la fuente
+- [ ] Para conectar los discos
+- [x] Para fijarla a la caja y mantenerla separada del chasis, evitando cortocircuitos
+
+Deben coincidir con los orificios de la placa.
+</quiz>
+
+<quiz>
+¿Qué incluye el panel de conectores traseros de una placa base?
+- [x] Puertos como USB, vídeo, red y audio para conectar periféricos
+- [ ] El procesador y la RAM
+- [ ] Los discos duros
+- [ ] La fuente de alimentación
+
+Se sitúa en la parte trasera de la caja.
+</quiz>
+
+<quiz>
+¿Para qué sirve la pila de botón de la placa base?
+- [ ] Para alimentar la gráfica
+- [x] Para mantener el reloj de tiempo real y la configuración del firmware con el equipo apagado
+- [ ] Para mover los ventiladores
+- [ ] Para cargar el móvil
+
+Suele ser del tipo CR2032.
+</quiz>
+
+<quiz>
+¿Qué se instala normalmente en la ranura PCIe x16 principal?
+- [ ] El módulo de RAM
+- [ ] El procesador
+- [x] La tarjeta gráfica dedicada
+- [ ] La pila CMOS
+
+Es la ranura de mayor ancho de banda de la placa.
+</quiz>
+
+<quiz>
+¿Qué función tiene el disipador del procesador?
+- [ ] Aumentar la frecuencia del procesador sin límite
+- [ ] Guardar datos temporales
+- [ ] Convertir la corriente
+- [x] Evacuar el calor que genera la CPU hacia el aire o el líquido de refrigeración
+
+Suele ir acompañado de un ventilador.
+</quiz>
+
+<quiz>
+¿Para qué se aplica pasta térmica entre la CPU y el disipador?
+- [x] Para mejorar la transferencia de calor al rellenar las imperfecciones de las superficies
+- [ ] Para pegar la CPU a la placa
+- [ ] Para aislar eléctricamente la CPU
+- [ ] Para aumentar la RAM
+
+Se aplica en una capa fina.
+</quiz>
+
+<quiz>
+¿Qué indica la potencia en vatios de una fuente de alimentación?
+- [ ] La capacidad de almacenamiento
+- [x] La energía máxima que puede suministrar a los componentes
+- [ ] La velocidad del procesador
+- [ ] El número de puertos USB
+
+Debe cubrir el consumo del equipo con margen.
+</quiz>
+
+<quiz>
+¿Qué indican las certificaciones 80 PLUS de una fuente?
+- [ ] Su capacidad de almacenamiento
+- [ ] La velocidad de la RAM
+- [x] Su eficiencia al convertir la corriente, con menos pérdidas en forma de calor
+- [ ] El tamaño del chasis
+
+Las categorías superiores son más eficientes.
+</quiz>
+
+<quiz>
+¿Qué conector usa una unidad óptica interna para los datos?
+- [ ] DIMM
+- [ ] HDMI
+- [ ] EPS
+- [x] SATA
+
+Las unidades ópticas modernas usan esta interfaz.
+</quiz>
+
+<quiz>
+¿Cómo se debe organizar el flujo de aire habitual en una caja?
+- [x] Entrada de aire fresco por delante y salida del aire caliente por detrás o arriba
+- [ ] Todos los ventiladores soplando hacia dentro y ninguno hacia fuera
+- [ ] Sin ventiladores y con la caja cerrada
+- [ ] Solo ventiladores en el lateral cerrado
+
+Así se renueva el aire y se enfrían los componentes.
+</quiz>
+
+<quiz>
+¿Cómo se identifica el sentido correcto de un conector interno de la placa?
+- [ ] Por el color del cable únicamente
+- [x] Por su forma o muesca, que impide insertarlo al revés, y por las marcas del manual
+- [ ] Forzándolo hasta que encaje
+- [ ] No importa el sentido
+
+No se debe forzar un conector.
+</quiz>
+
+<quiz>
+¿Qué información se consulta en el manual de la placa base?
+- [ ] Solo la garantía comercial
+- [ ] El historial de la tienda
+- [x] La disposición de conectores, los slots de memoria admitidos y las especificaciones
+- [ ] El precio actual
+
+Es la referencia principal para el montaje.
+</quiz>
+
+<quiz>
+¿Qué componentes suele resultar más cómodo instalar antes de colocar la placa en la caja?
+- [ ] El monitor
+- [ ] El teclado
+- [ ] La impresora
+- [x] La CPU, el disipador y la RAM
+
+Es más sencillo trabajar con la placa fuera de la caja.
+</quiz>
+
+<quiz>
+¿Qué conviene hacer en el primer arranque de un equipo recién montado?
+- [x] Comprobar en el firmware que se detectan CPU, RAM y unidades
+- [ ] Retirar la RAM
+- [ ] Desconectar la fuente
+- [ ] Abrir la fuente de alimentación
+
+Permite detectar errores de montaje.
+</quiz>
+
+<quiz>
+¿Qué se puede comprobar si un PC recién montado no da imagen?
+- [ ] Cambiar el sistema operativo
+- [x] Que la RAM y la gráfica estén bien insertadas y el cable de vídeo en la salida correcta
+- [ ] Reinstalar el navegador
+- [ ] Comprar un teclado nuevo
+
+Son las causas más frecuentes.
+</quiz>
+
+<quiz>
+¿En qué lugar debe conectarse el monitor si el equipo tiene una gráfica dedicada instalada?
+- [ ] En cualquier puerto USB
+- [ ] En el conector de red
+- [x] En las salidas de la tarjeta gráfica, no en las de la placa base
+- [ ] En el puerto de audio
+
+De lo contrario puede no dar imagen o usar la gráfica integrada.
+</quiz>
+
+<quiz>
+¿Dónde se conectan los ventiladores de la caja?
+- [ ] En la ranura de RAM
+- [ ] En el puerto HDMI
+- [ ] En la ranura M.2
+- [x] En las cabeceras de ventilador de la placa o en un controlador específico
+
+Así se puede regular su velocidad.
+</quiz>
+
+<quiz>
+¿Qué componente permite al PC conectarse a una red cableada?
+- [x] La tarjeta de red o el controlador Ethernet integrado
+- [ ] El módulo de RAM
+- [ ] El disipador
+- [ ] El lector de DVD
+
+Ofrece el conector RJ-45.
+</quiz>
+
+<quiz>
+¿Qué componente proporciona normalmente el audio en una placa moderna?
+- [ ] El módulo de memoria
+- [x] Un códec de audio integrado en la placa
+- [ ] El conector EPS
+- [ ] La pila de la placa
+
+Gestiona entradas y salidas de sonido.
+</quiz>
+
+<quiz>
+¿Qué es una gráfica integrada?
+- [ ] Una tarjeta independiente con su propia memoria
+- [ ] Un tipo de disco duro
+- [x] Un procesador gráfico que forma parte de la CPU o de la placa y comparte la memoria del sistema
+- [ ] Un programa de dibujo
+
+Es suficiente para tareas básicas.
+</quiz>
+
+<quiz>
+¿En qué se diferencia una gráfica dedicada de una integrada?
+- [ ] Comparte siempre toda la RAM del sistema
+- [ ] No necesita alimentación
+- [ ] No se puede sustituir
+- [x] Tiene su propia memoria y GPU, con mayor rendimiento gráfico
+
+Se instala en una ranura PCIe.
+</quiz>
+
+<quiz>
+¿Cómo se debe quitar el polvo del interior de un PC?
+- [x] Con aire a presión o brocha antiestática y el equipo apagado y desconectado
+- [ ] Con agua y jabón
+- [ ] Con una aspiradora doméstica sin protección
+- [ ] Sin apagar el equipo
+
+Evita dañar los componentes.
+</quiz>
+
+<quiz>
+¿Qué información suele figurar en la etiqueta de un componente o módulo?
+- [ ] Solo el nombre del cliente
+- [x] Modelo, fabricante y especificaciones técnicas
+- [ ] La contraseña del equipo
+- [ ] La versión del navegador
+
+Ayuda a identificarlo y comprobar la compatibilidad.
+</quiz>
+
+<quiz>
+¿Dónde se consulta en qué ranuras conviene instalar dos módulos de RAM para usar dual channel?
+- [ ] En la etiqueta de la fuente
+- [ ] En el cable del monitor
+- [x] En el manual de la placa base
+- [ ] En la caja del teclado
+
+Indica qué ranuras forman cada canal.
+</quiz>
+
+<quiz>
+¿Qué conviene evitar al atornillar la placa base a la caja?
+- [ ] Usar separadores
+- [ ] Alinear los orificios
+- [ ] Trabajar con el equipo apagado
+- [x] Apretar en exceso, porque puede dañar la placa y sus pistas
+
+Basta con un apriete firme y uniforme.
+</quiz>
+
 <!-- mkdocs-quiz results -->
 
 **Fecha de actualización:** 17/12/2026
