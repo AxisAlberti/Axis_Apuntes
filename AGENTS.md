@@ -200,6 +200,7 @@ sectionX/uXX/
 │   └── assets/                  # Imágenes y multimedia del tema
 ├── practica/                    # Prácticas (singular en section1)
 └── gift/                        # Cuestionarios (GIFT)
+└── test/                        # Test de autoevaluación (mkdocs-quiz), visible en el menú tras la presentación
 └── slides/                      # Slides de la unidad (Markdown)
 ```
 

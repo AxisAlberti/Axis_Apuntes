@@ -7,7 +7,6 @@ site_author: Jose Manuel Gonzalez Castillo
 exclude_docs: "**/*.gift"
 nav:
 - Principal: index.md
-- Test de prueba: test-prueba.md
 - Montaje y Mantenimiento:
   - section1/index.md
   - Recursos - Manual OCCT (PSU): section1/recursos/manual-occt-fuente.md
@@ -16,93 +15,116 @@ nav:
     - section1/u00/index.md
     - U0 - Sistemas de numeracion: section1/u00/teoria/U-0-Sistemas-de-numeracion.md
     - Presentacion: section1/u00/slides/U00-slides.html
+    - Test de autoevaluación: section1/u00/test/U-0-Test.md
   - Unidad 01 - Introduccion a los sistemas informaticos:
     - section1/u01/index.md
     - U1 - Introduccion a los sistemas informaticos: section1/u01/teoria/U-1-Introduccion-a-los-sistemas-informaticos.md
     - Presentacion: section1/u01/slides/U01-slides.html
+    - Test de autoevaluación: section1/u01/test/U-1-Test.md
   - Unidad 02 - Componentes internos del PC:
     - section1/u02/index.md
     - U2 - Componentes internos del PC: section1/u02/teoria/U-2-Componentes-internos-del-PC.md
     - Presentacion: section1/u02/slides/U02-slides.html
+    - Test de autoevaluación: section1/u02/test/U-2-Test.md
   - Unidad 03 - Chipset:
     - section1/u03/index.md
     - U3 - Chipset: section1/u03/teoria/U-3-Chipset.md
     - Presentacion: section1/u03/slides/U03-slides.html
+    - Test de autoevaluación: section1/u03/test/U-3-Test.md
   - Unidad 04 - Buses de entrada/salida (E/S):
     - section1/u04/index.md
     - U4 - Buses de entrada/salida (E/S): section1/u04/teoria/U-4-Buses-de-entrada-salida.md
     - Presentacion: section1/u04/slides/U04-slides.html
+    - Test de autoevaluación: section1/u04/test/U-4-Test.md
   - Unidad 05 - Memoria RAM:
     - section1/u05/index.md
     - U5 - Memorias: section1/u05/teoria/U-5-Memorias.md
     - Presentacion: section1/u05/slides/U05-slides.html
+    - Test de autoevaluación: section1/u05/test/U-5-Test.md
   - Unidad 06 - Almacenamiento:
     - section1/u06/index.md
     - U6 - Almacenamiento: section1/u06/teoria/U-6-Almacenamiento.md
     - Presentacion: section1/u06/slides/U06-slides.html
+    - Test de autoevaluación: section1/u06/test/U-6-Test.md
   - Unidad 07 - CMOS BIOS/UEFI:
     - section1/u07/index.md
     - U7 - CMOS BIOS/UEFI: section1/u07/teoria/U-7-CMOS-BIOS-UEFI.md
     - Presentacion: section1/u07/slides/U07-slides.html
+    - Test de autoevaluación: section1/u07/test/U-7-Test.md
   - Unidad 08 - Microprocesadores:
     - section1/u08/index.md
     - U8 - Microprocesadores: section1/u08/teoria/U-8-Microprocesadores.md
     - Presentacion: section1/u08/slides/U08-slides.html
+    - Test de autoevaluación: section1/u08/test/U-8-Test.md
   - Unidad 09 - Tarjetas gráficas:
     - section1/u09/index.md
     - U9 - Tarjetas gráficas: section1/u09/teoria/U-9-Tarjetas-graficas.md
     - Presentacion: section1/u09/slides/U09-slides.html
+    - Test de autoevaluación: section1/u09/test/U-9-Test.md
   - Unidad 10 - Mantenimiento de Equipos Informaticos:
     - section1/u10/index.md
     - U10 - Mantenimiento de equipos informaticos: section1/u10/teoria/U-10-Mantenimiento-de-equipos-informaticos.md
     - Presentacion: section1/u10/slides/U10-slides.html
+    - Test de autoevaluación: section1/u10/test/U-10-Test.md
   - Unidad 11 - Utilidades para el mantenimiento:
     - section1/u11/index.md
     - U11 - Utilidades para el mantenimiento: section1/u11/teoria/U-11-Utilidades-para-el-mantenimiento.md
     - Presentacion: section1/u11/slides/U11-slides.html
+    - Test de autoevaluación: section1/u11/test/U-11-Test.md
   - Unidad 12 - Impresoras:
     - section1/u12/index.md
     - U12 - Impresoras: section1/u12/teoria/U-12-Impresoras.md
     - Presentacion: section1/u12/slides/U12-slides.html
+    - Test de autoevaluación: section1/u12/test/U-12-Test.md
   - Unidad 13 - Pantallas-Monitores:
     - section1/u13/index.md
     - U13 - Pantallas y monitores: section1/u13/teoria/U-13-Pantallas-Monitores.md
     - Presentacion: section1/u13/slides/U13-slides.html
+    - Test de autoevaluación: section1/u13/test/U-13-Test.md
   - Unidad 14 - Perifericos de entrada, audio e identificacion:
     - section1/u14/index.md
     - U14 - Perifericos de entrada, audio e identificacion: section1/u14/teoria/U-14-Perifericos-de-entrada-audio-e-identificacion.md
     - Presentacion: section1/u14/slides/U14-slides.html
+    - Test de autoevaluación: section1/u14/test/U-14-Test.md
   - Unidad 15 - Limpieza y mantenimiento fisico del PC:
     - section1/u15/index.md
     - U15 - Limpieza y mantenimiento fisico del PC: section1/u15/teoria/U-15-Limpieza-y-mantenimiento-fisico-del-PC.md
+    - Test de autoevaluación: section1/u15/test/U-15-Test.md
   - Anexo 1 - Arquitecturas de procesadores:
     - section1/A1/index.md
     - A1 - Arquitecturas de procesadores: section1/A1/teoria/A1-Arquitecturas-de-procesadores.md
     - Presentacion: section1/A1/slides/A1-slides.html
+    - Test de autoevaluación: section1/A1/test/A1-Test.md
   - Anexo 2 - Procesos e hilos:
     - section1/A2/index.md
     - A2 - Procesos e hilos: section1/A2/teoria/A2-Procesos-e-hilos.md
     - Presentacion: section1/A2/slides/A2-slides.html
+    - Test de autoevaluación: section1/A2/test/A2-Test.md
   - Anexo 3 - Prevencion de riesgos laborales:
     - section1/A3/index.md
     - A3 - Prevencion de riesgos laborales: section1/A3/teoria/A3-Prevencion-de-riesgos-laborales.md
     - Presentacion: section1/A3/slides/A3-slides.html
+    - Test de autoevaluación: section1/A3/test/A3-Test.md
   - Anexo 4 - Guia para elegir procesador:
     - section1/A4/index.md
     - A4 - Guia para elegir procesador: section1/A4/teoria/A4-Guia-para-elegir-procesador.md
     - Presentacion: section1/A4/slides/A4-slides.html
+    - Test de autoevaluación: section1/A4/test/A4-Test.md
   - Anexo 5 - Nomenclatura de procesadores:
     - section1/A5/index.md
     - A5 - Nomenclatura de procesadores: section1/A5/teoria/A5-Nomenclatura-de-procesadores.md
     - Presentacion: section1/A5/slides/A5-slides.html
+    - Test de autoevaluación: section1/A5/test/A5-Test.md
   - Anexo 6 - BIOS, UEFI y proceso de encendido:
     - section1/A6/index.md
     - A6 - BIOS, UEFI y proceso de encendido: section1/A6/teoria/A6-BIOS-UEFI-y-proceso-de-encendido.md
     - Presentacion: section1/A6/slides/A6-slides.html
+    - Test de autoevaluación: section1/A6/test/A6-Test.md
   - Anexo 7 - Intel vs AMD:
     - section1/A7/index.md
     - A7 - Intel vs AMD: section1/A7/teoria/A7-Intel-vs-AMD.md
     - Presentacion: section1/A7/slides/A7-slides.html
+    - Test de autoevaluación: section1/A7/test/A7-Test.md
 - Sistemas Informaticos:
   - section2/index.md
   - Slides (Modulo): section2/slides/index.md
@@ -111,6 +133,7 @@ nav:
     - U1 - Introducción a los sistemas informáticos: section2/u01/teoria/U-1-Introduccion-a-los-sistemas-informaticos.md
     - U1 - Componentes internos del PC: section2/u01/teoria/U-1-Componentes-internos-del-PC.md
     - Presentacion: section2/slides/no-disponible.md
+    - Test de autoevaluación: section2/u01/test/U-1-Test.md
   - Unidad 02 - Placa base, tarjetas gráficas y buses:
     - section2/u02/index.md
     - U2 - Chipset: section2/u02/teoria/U-2-Chipset.md
@@ -118,15 +141,18 @@ nav:
     - U2 - Tarjetas gráficas: section2/u02/teoria/U-2-Tarjetas-graficas.md
     - U2 - CMOS y UEFI: section2/u02/teoria/U-2-CMOS-y-UEFI.md
     - Presentacion: section2/slides/no-disponible.md
+    - Test de autoevaluación: section2/u02/test/U-2-Test.md
   - "Unidad 03 - CPU: microprocesadores":
     - section2/u03/index.md
     - U3 - Microprocesadores: section2/u03/teoria/U-3-Microprocesadores.md
     - U3 - Arquitecturas de procesadores: section2/u03/teoria/U-3-Arquitecturas-de-procesadores.md
     - Presentacion: section2/slides/no-disponible.md
+    - Test de autoevaluación: section2/u03/test/U-3-Test.md
   - Unidad 04 - Memoria principal:
     - section2/u04/index.md
     - U4 - Memoria RAM: section2/u04/teoria/U-4-Memoria-RAM.md
     - Presentacion: section2/slides/no-disponible.md
+    - Test de autoevaluación: section2/u04/test/U-4-Test.md
   - Unidad 05 - Dispositivos periféricos y memorias secundarias:
     - section2/u05/index.md
     - U5 - Almacenamiento: section2/u05/teoria/U-5-Almacenamiento.md
@@ -134,6 +160,7 @@ nav:
     - U5 - Pantallas y monitores: section2/u05/teoria/U-5-Pantallas-y-monitores.md
     - U5 - Impresoras: section2/u05/teoria/U-5-Impresoras.md
     - Presentacion: section2/slides/no-disponible.md
+    - Test de autoevaluación: section2/u05/test/U-5-Test.md
   - Unidad 06 - Prevención, montaje y mantenimiento hardware:
     - section2/u06/index.md
     - U6 - Prevención de riesgos laborales: section2/u06/teoria/U-6-Prevencion-de-riesgos-laborales.md
@@ -141,44 +168,55 @@ nav:
     - U6 - Utilidades para el mantenimiento: section2/u06/teoria/U-6-Utilidades-para-el-mantenimiento.md
     - U6 - Limpieza y mantenimiento físico del PC: section2/u06/teoria/U-6-Limpieza-y-mantenimiento-fisico-del-PC.md
     - Presentacion: section2/slides/no-disponible.md
+    - Test de autoevaluación: section2/u06/test/U-6-Test.md
   - "Unidad 07 - Sistemas operativos: introducción":
     - section2/u07/index.md
     - U7 - Sistemas operativos: section2/u07/teoria/U-7-Sistemas-operativos.md
     - Presentacion: section2/slides/no-disponible.md
+    - Test de autoevaluación: section2/u07/test/U-7-Test.md
   - Unidad 08 - Máquinas virtuales:
     - section2/u08/index.md
     - U8 - Máquinas virtuales: section2/u08/teoria/U-8-Maquinas-virtuales.md
     - Presentacion: section2/slides/no-disponible.md
+    - Test de autoevaluación: section2/u08/test/U-8-Test.md
   - Unidad 09 - Sistema operativo Windows:
     - section2/u09/index.md
     - U9 - Sistema operativo Windows: section2/u09/teoria/U-9-Sistema-operativo-Windows.md
     - Presentacion: section2/slides/no-disponible.md
+    - Test de autoevaluación: section2/u09/test/U-9-Test.md
   - Unidad 10 - Sistema operativo Linux:
     - section2/u10/index.md
     - U10 - Terminal: section2/u10/teoria/U-10-Terminal.md
     - Presentacion: section2/slides/no-disponible.md
+    - Test de autoevaluación: section2/u10/test/U-10-Test.md
   - "Unidad 11 - Administración de Ubuntu: usuarios, grupos y permisos":
     - section2/u11/index.md
     - Presentacion: section2/slides/no-disponible.md
+    - Test de autoevaluación: section2/u11/test/U-11-Test.md
   - Unidad 12 - Redes de ordenadores:
     - section2/u12/index.md
     - U12 - Redes: section2/u12/teoria/U-12-Redes.md
     - Presentacion: section2/slides/no-disponible.md
+    - Test de autoevaluación: section2/u12/test/U-12-Test.md
   - Unidad 13 - Configuración de sistemas operativos en red:
     - section2/u13/index.md
     - Presentacion: section2/slides/no-disponible.md
+    - Test de autoevaluación: section2/u13/test/U-13-Test.md
   - Unidad 14 - Sistemas operativos servidores:
     - section2/u14/index.md
     - Presentacion: section2/slides/no-disponible.md
+    - Test de autoevaluación: section2/u14/test/U-14-Test.md
   - Anexo 1 - Docker:
     - section2/A1/index.md
     - A1 - Docker: section2/A1/teoria/A1-Docker.md
     - A1 - Docker Compose: section2/A1/teoria/A1-Docker-Compose.md
     - Presentacion: section2/slides/no-disponible.md
+    - Test de autoevaluación: section2/A1/test/A1-Test.md
   - Anexo 2 - Cloud computing:
     - section2/A2/index.md
     - A2 - Cloud computing: section2/A2/teoria/A2-Cloud-computing.md
     - Presentacion: section2/slides/no-disponible.md
+    - Test de autoevaluación: section2/A2/test/A2-Test.md
 - Blog: blog.md
 - Tags: tags.md
 - Acerca de: about.md
