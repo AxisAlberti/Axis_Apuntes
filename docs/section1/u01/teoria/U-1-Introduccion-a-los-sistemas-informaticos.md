@@ -13,7 +13,7 @@ tags:
     - "introduccion"
 ---
 
-## TEMA 1. INTRODUCCIÓN
+## UNIDAD 1. INTRODUCCIÓN
 
 ## Objetivos de aprendizaje
 
@@ -216,4 +216,4 @@ Además, los buses permiten la expansión y actualización de sistemas mediante 
 
 
 
-**Fecha de actualización:** 03/12/2026
+**Fecha de actualización:** 17/12/2026

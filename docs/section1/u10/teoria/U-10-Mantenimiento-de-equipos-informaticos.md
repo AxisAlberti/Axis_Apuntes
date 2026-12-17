@@ -15,7 +15,7 @@ tags:
     - "cmos"
 ---
 
-## TEMA 10. MANTENIMIENTO DE EQUIPOS INFORMATICOS
+## UNIDAD 10. MANTENIMIENTO DE EQUIPOS INFORMATICOS
 
 ---
 
@@ -199,4 +199,4 @@ El tecnico debe relacionar sintoma y causa probable antes de sustituir piezas.
 
 
 
-**Fecha de actualización:** 01/02/2026
+**Fecha de actualización:** 17/12/2026

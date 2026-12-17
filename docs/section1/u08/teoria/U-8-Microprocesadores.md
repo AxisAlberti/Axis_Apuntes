@@ -13,7 +13,7 @@ tags:
     - "microprocesadores"
 ---
 
-## TEMA 8. MICROPROCESADOR
+## UNIDAD 8. MICROPROCESADOR
 
 ### Consulta también  [Guia Eleccion](../../A4/teoria/A4-Guia-para-elegir-procesador.md).
 ### Nomenclatura procesadores  [Sufijos](../../A5/teoria/A5-Nomenclatura-de-procesadores.md).
@@ -553,3 +553,6 @@ Esto permite ejecutar múltiples tareas simultáneamente y mejorar rendimiento y
 ## Conclusión
 
 El microprocesador moderno es un sistema extremadamente complejo que integra cálculo, memoria, gráficos, entrada/salida, seguridad, virtualización y gestión energética. Comprender su funcionamiento interno es fundamental para cualquier estudiante de informática, sistemas o mantenimiento de equipos.
+
+
+**Fecha de actualización:** 17/12/2026

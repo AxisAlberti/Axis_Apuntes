@@ -13,7 +13,7 @@ tags:
     - "cmos"
 ---
 
-## TEMA 7. CMOS
+## UNIDAD 7. CMOS
 
 
 ## 1. Introducción a la memoria CMOS
@@ -233,4 +233,4 @@ La memoria CMOS, aunque pequeña y resistente, puede presentar ciertos problemas
 
 ---
 
-**Fecha de actualización:** 16/12/2026
+**Fecha de actualización:** 17/12/2026

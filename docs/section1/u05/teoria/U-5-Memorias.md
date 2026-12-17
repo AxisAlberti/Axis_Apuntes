@@ -18,7 +18,7 @@ tags:
     - "NVMe"
 ---
 
-## TEMA 5. MEMORIAS
+## UNIDAD 5. MEMORIAS
 
 En este tema se estudian las **memorias** de un equipo informático: las cachés del procesador, la **RAM**, las memorias de solo lectura (**ROM**) y sus derivadas, la memoria **flash** y la evolución que llevó de la ROM a las unidades **NVMe**. La RAM se desarrolla con más detalle porque es el componente que un técnico instala y sustituye con más frecuencia.
 
@@ -664,4 +664,4 @@ Búsquedas de vídeos en YouTube sobre las diferencias entre M.2, SSD, NVMe y SA
 - Clasificación de las memorias, memoria síncrona y asíncrona, jerarquía de memoria, celda de puerta flotante y claves del conector M.2: esquemas propios.
 - Partes de un módulo DDR5: imagen aportada por el profesorado; no constan la fuente original, el autor ni la licencia.
 
-**Fecha de actualización:** 16/12/2026
+**Fecha de actualización:** 17/12/2026

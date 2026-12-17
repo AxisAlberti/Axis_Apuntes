@@ -14,7 +14,7 @@ tags:
     - "tarjeta-grafica"
 ---
 
-## TEMA 9. TARJETAS GRÁFICAS
+## UNIDAD 9. TARJETAS GRÁFICAS
 
 ---
 
@@ -434,4 +434,4 @@ La ranura **PCIe** puede aportar una potencia limitada. Las tarjetas que superan
 - gddr5x_1080ti.jpg - Geni (recorte) / Fritzchens Fritz (foto), CC0, Wikimedia Commons.
 - hbm_stack_gp100.jpg - FritzchensFritz, CC0, Wikimedia Commons.
 
-**Fecha de actualización:** 31/01/2026
+**Fecha de actualización:** 17/12/2026

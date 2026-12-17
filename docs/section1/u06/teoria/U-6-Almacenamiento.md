@@ -13,7 +13,7 @@ tags:
     - "almacenamiento"
 ---
 
-## TEMA 6. DISPOSITIVOS ALMACENAMIENTO
+## UNIDAD 6. DISPOSITIVOS ALMACENAMIENTO
 
 
 
