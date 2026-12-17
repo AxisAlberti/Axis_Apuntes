@@ -39,9 +39,9 @@ nav:
     - section1/u06/index.md
     - U6 - Almacenamiento: section1/u06/teoria/U-6-Almacenamiento.md
     - Presentacion: section1/u06/slides/U06-slides.html
-  - Unidad 07 - CMOS y UEFI:
+  - Unidad 07 - CMOS BIOS/UEFI:
     - section1/u07/index.md
-    - U7 - CMOS y UEFI: section1/u07/teoria/U-7-CMOS-y-UEFI.md
+    - U7 - CMOS BIOS/UEFI: section1/u07/teoria/U-7-CMOS-BIOS-UEFI.md
     - Presentacion: section1/u07/slides/U07-slides.html
   - Unidad 08 - Microprocesadores:
     - section1/u08/index.md

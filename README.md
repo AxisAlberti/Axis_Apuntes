@@ -15,7 +15,7 @@ Contenido orientado a hardware, arquitectura de computadores y montaje de equipo
 - **U04**: Buses de entrada/salida (E/S)
 - **U05**: Memoria RAM
 - **U06**: Almacenamiento
-- **U07**: CMOS y UEFI
+- **U07**: CMOS BIOS/UEFI
 - **U08**: Microprocesadores
 - **U09**: Tarjetas graficas
 - **U10**: Mantenimiento de equipos informaticos

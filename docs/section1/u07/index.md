@@ -1,21 +1,21 @@
-# Unidad 07 - CMOS y UEFI
+# Unidad 07 - CMOS BIOS/UEFI
 
 ## Resumen de la unidad
 
-En esta unidad se estudian la memoria CMOS y el firmware (BIOS/UEFI), su relacion y su papel durante el arranque del equipo. Tambien se abordan ajustes comunes y situaciones de mantenimiento.
+En esta unidad se estudian la memoria CMOS y el firmware (BIOS/UEFI), su relación y su configuración. También se abordan la actualización del firmware, los ajustes comunes y las situaciones de mantenimiento.
 
-## Que aprenderas
+## Qué aprenderás
 
 - Diferenciar CMOS, BIOS y UEFI
-- Entender que configuraciones se guardan y por que
-- Aplicar acciones basicas de diagnostico y reseteo
+- Entender qué configuraciones se guardan y por qué
+- Aplicar acciones básicas de diagnóstico y reseteo
 
 ## Enlace principal
 
-- [U7 - CMOS y UEFI](teoria/U-7-CMOS-y-UEFI.md)
+- [U7 - CMOS BIOS/UEFI](teoria/U-7-CMOS-BIOS-UEFI.md)
 
 ## Presentación
 
-- [U07 - CMOS y UEFI](slides/U07-slides.html)
+- [U07 - CMOS BIOS/UEFI](slides/U07-slides.html)
 
-**Fecha de actualización:** 16/12/2026
+**Fecha de actualización:** 17/12/2026
