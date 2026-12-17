@@ -17,7 +17,7 @@ Este anexo introduce la computación en la nube desde el punto de vista de un de
 
 ## Enlace principal
 
-- [A2.1 Cloud computing](teoria/A2-1-Cloud-computing.md)
+- [A2 - Cloud computing](teoria/A2-Cloud-computing.md)
 
 ## Slides
 

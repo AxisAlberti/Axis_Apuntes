@@ -13,155 +13,155 @@ nav:
   - Slides (Modulo): section1/slides/index.md
   - Unidad 00 - Sistemas de numeracion:
     - section1/u00/index.md
-    - MM U00.1. Sistemas de numeracion: section1/u00/teoria/MM-U00.1.-Sistemas-de-numeracion.md
+    - U0 - Sistemas de numeracion: section1/u00/teoria/U-0-Sistemas-de-numeracion.md
     - Presentacion: section1/u00/slides/U00-slides.html
   - Unidad 01 - Introduccion a los sistemas informaticos:
     - section1/u01/index.md
-    - MM U01.1. Introduccion a los sistemas informaticos: section1/u01/teoria/MM-U01.1.-Introduccion-a-los-sistemas-informaticos.md
+    - U1 - Introduccion a los sistemas informaticos: section1/u01/teoria/U-1-Introduccion-a-los-sistemas-informaticos.md
     - Presentacion: section1/u01/slides/U01-slides.html
   - Unidad 02 - Componentes internos del PC:
     - section1/u02/index.md
-    - MM U02.1. Componentes internos del PC: section1/u02/teoria/MM-U02.1.-Componentes-internos-del-PC.md
+    - U2 - Componentes internos del PC: section1/u02/teoria/U-2-Componentes-internos-del-PC.md
     - Presentacion: section1/u02/slides/U02-slides.html
   - Unidad 03 - Chipset:
     - section1/u03/index.md
-    - MM U03.1. Chipset: section1/u03/teoria/MM-U03.1.-Chipset.md
+    - U3 - Chipset: section1/u03/teoria/U-3-Chipset.md
     - Presentacion: section1/u03/slides/U03-slides.html
   - Unidad 04 - Buses de entrada/salida (E/S):
     - section1/u04/index.md
-    - MM U04.1. Buses de entrada/salida (E/S): section1/u04/teoria/MM-U04.1.-Buses-de-entrada-salida.md
+    - U4 - Buses de entrada/salida (E/S): section1/u04/teoria/U-4-Buses-de-entrada-salida.md
     - Presentacion: section1/u04/slides/U04-slides.html
   - Unidad 05 - Memoria RAM:
     - section1/u05/index.md
-    - MM U05. Memorias: section1/u05/teoria/MM-U05.-Memorias.md
+    - U5 - Memorias: section1/u05/teoria/U-5-Memorias.md
     - Presentacion: section1/u05/slides/U05-slides.html
   - Unidad 06 - Almacenamiento:
     - section1/u06/index.md
-    - MM U06.1. Almacenamiento: section1/u06/teoria/MM-U06.1.-Almacenamiento.md
+    - U6 - Almacenamiento: section1/u06/teoria/U-6-Almacenamiento.md
     - Presentacion: section1/u06/slides/U06-slides.html
   - Unidad 07 - CMOS y UEFI:
     - section1/u07/index.md
-    - MM U07.1. CMOS y UEFI: section1/u07/teoria/MM-U07.1.-CMOS-y-UEFI.md
+    - U7 - CMOS y UEFI: section1/u07/teoria/U-7-CMOS-y-UEFI.md
     - Presentacion: section1/u07/slides/U07-slides.html
   - Unidad 08 - Microprocesadores:
     - section1/u08/index.md
-    - MM U08.1. Microprocesadores: section1/u08/teoria/MM-U08.1.-Microprocesadores.md
+    - U8 - Microprocesadores: section1/u08/teoria/U-8-Microprocesadores.md
     - Presentacion: section1/u08/slides/U08-slides.html
   - Unidad 09 - Tarjetas gráficas:
     - section1/u09/index.md
-    - MM U09.1. Tarjetas gráficas: section1/u09/teoria/MM-U09.1.-Tarjetas-graficas.md
+    - U9 - Tarjetas gráficas: section1/u09/teoria/U-9-Tarjetas-graficas.md
     - Presentacion: section1/u09/slides/U09-slides.html
   - Unidad 10 - Mantenimiento de Equipos Informaticos:
     - section1/u10/index.md
-    - MM U10.1. Mantenimiento de equipos informaticos: section1/u10/teoria/MM-U10.1.-Mantenimiento-de-equipos-informaticos.md
+    - U10 - Mantenimiento de equipos informaticos: section1/u10/teoria/U-10-Mantenimiento-de-equipos-informaticos.md
     - Presentacion: section1/u10/slides/U10-slides.html
   - Unidad 11 - Utilidades para el mantenimiento:
     - section1/u11/index.md
-    - MM U11.1. Utilidades para el mantenimiento: section1/u11/teoria/MM-U11.1.-Utilidades-para-el-mantenimiento.md
+    - U11 - Utilidades para el mantenimiento: section1/u11/teoria/U-11-Utilidades-para-el-mantenimiento.md
     - Presentacion: section1/u11/slides/U11-slides.html
   - Unidad 12 - Impresoras:
     - section1/u12/index.md
-    - MM U12.1. Impresoras: section1/u12/teoria/MM-U12.1.-Impresoras.md
+    - U12 - Impresoras: section1/u12/teoria/U-12-Impresoras.md
     - Presentacion: section1/u12/slides/U12-slides.html
   - Unidad 13 - Pantallas-Monitores:
     - section1/u13/index.md
-    - MM U13.1. Pantallas y monitores: section1/u13/teoria/MM-U13.1.-Pantallas-Monitores.md
+    - U13 - Pantallas y monitores: section1/u13/teoria/U-13-Pantallas-Monitores.md
     - Presentacion: section1/u13/slides/U13-slides.html
   - Unidad 14 - Perifericos de entrada, audio e identificacion:
     - section1/u14/index.md
-    - MM U14.1. Perifericos de entrada, audio e identificacion: section1/u14/teoria/MM-U14.1.-Perifericos-de-entrada-audio-e-identificacion.md
+    - U14 - Perifericos de entrada, audio e identificacion: section1/u14/teoria/U-14-Perifericos-de-entrada-audio-e-identificacion.md
     - Presentacion: section1/u14/slides/U14-slides.html
   - Unidad 15 - Limpieza y mantenimiento fisico del PC:
     - section1/u15/index.md
-    - MM U15.1. Limpieza y mantenimiento fisico del PC: section1/u15/teoria/MM-U15.1.-Limpieza-y-mantenimiento-fisico-del-PC.md
+    - U15 - Limpieza y mantenimiento fisico del PC: section1/u15/teoria/U-15-Limpieza-y-mantenimiento-fisico-del-PC.md
   - Anexo 1 - Arquitecturas de procesadores:
     - section1/A1/index.md
-    - A1.1 Arquitecturas de procesadores: section1/A1/teoria/A1-1-Arquitecturas-de-procesadores.md
+    - A1 - Arquitecturas de procesadores: section1/A1/teoria/A1-Arquitecturas-de-procesadores.md
     - Presentacion: section1/A1/slides/A1-slides.html
   - Anexo 2 - Procesos e hilos:
     - section1/A2/index.md
-    - A2.1 Procesos e hilos: section1/A2/teoria/A2-1-Procesos-e-hilos.md
+    - A2 - Procesos e hilos: section1/A2/teoria/A2-Procesos-e-hilos.md
     - Presentacion: section1/A2/slides/A2-slides.html
   - Anexo 3 - Prevencion de riesgos laborales:
     - section1/A3/index.md
-    - A3.1 Prevencion de riesgos laborales: section1/A3/teoria/A3-1-Prevencion-de-riesgos-laborales.md
+    - A3 - Prevencion de riesgos laborales: section1/A3/teoria/A3-Prevencion-de-riesgos-laborales.md
     - Presentacion: section1/A3/slides/A3-slides.html
   - Anexo 4 - Guia para elegir procesador:
     - section1/A4/index.md
-    - A4.1 Guia para elegir procesador: section1/A4/teoria/A4-1-Guia-para-elegir-procesador.md
+    - A4 - Guia para elegir procesador: section1/A4/teoria/A4-Guia-para-elegir-procesador.md
     - Presentacion: section1/A4/slides/A4-slides.html
   - Anexo 5 - Nomenclatura de procesadores:
     - section1/A5/index.md
-    - A5.1 Nomenclatura de procesadores: section1/A5/teoria/A5-1-Nomenclatura-de-procesadores.md
+    - A5 - Nomenclatura de procesadores: section1/A5/teoria/A5-Nomenclatura-de-procesadores.md
     - Presentacion: section1/A5/slides/A5-slides.html
   - Anexo 6 - BIOS, UEFI y proceso de encendido:
     - section1/A6/index.md
-    - A6.1 BIOS, UEFI y proceso de encendido: section1/A6/teoria/A6-1-BIOS-UEFI-y-proceso-de-encendido.md
+    - A6 - BIOS, UEFI y proceso de encendido: section1/A6/teoria/A6-BIOS-UEFI-y-proceso-de-encendido.md
     - Presentacion: section1/A6/slides/A6-slides.html
   - Anexo 7 - Intel vs AMD:
     - section1/A7/index.md
-    - A7.1 Intel vs AMD: section1/A7/teoria/A7-1-Intel-vs-AMD.md
+    - A7 - Intel vs AMD: section1/A7/teoria/A7-Intel-vs-AMD.md
     - Presentacion: section1/A7/slides/A7-slides.html
 - Sistemas Informaticos:
   - section2/index.md
   - Slides (Modulo): section2/slides/index.md
   - Unidad 01 - Introducción a los sistemas microinformáticos:
     - section2/u01/index.md
-    - SI U01.1. Introducción a los sistemas informáticos: section2/u01/teoria/SI-U01.1.-Introduccion-a-los-sistemas-informaticos.md
-    - SI U01.2. Componentes internos del PC: section2/u01/teoria/SI-U01.2.-Componentes-internos-del-PC.md
+    - U1 - Introducción a los sistemas informáticos: section2/u01/teoria/U-1-Introduccion-a-los-sistemas-informaticos.md
+    - U1 - Componentes internos del PC: section2/u01/teoria/U-1-Componentes-internos-del-PC.md
     - Presentacion: section2/slides/no-disponible.md
   - Unidad 02 - Placa base, tarjetas gráficas y buses:
     - section2/u02/index.md
-    - SI U02.1. Chipset: section2/u02/teoria/SI-U02.1.-Chipset.md
-    - SI U02.2. Buses de entrada/salida (E/S): section2/u02/teoria/SI-U02.2.-Buses-de-entrada-salida-E-S.md
-    - SI U02.3. Tarjetas gráficas: section2/u02/teoria/SI-U02.3.-Tarjetas-graficas.md
-    - SI U02.4. CMOS y UEFI: section2/u02/teoria/SI-U02.4.-CMOS-y-UEFI.md
+    - U2 - Chipset: section2/u02/teoria/U-2-Chipset.md
+    - U2 - Buses de entrada/salida (E/S): section2/u02/teoria/U-2-Buses-de-entrada-salida-E-S.md
+    - U2 - Tarjetas gráficas: section2/u02/teoria/U-2-Tarjetas-graficas.md
+    - U2 - CMOS y UEFI: section2/u02/teoria/U-2-CMOS-y-UEFI.md
     - Presentacion: section2/slides/no-disponible.md
   - "Unidad 03 - CPU: microprocesadores":
     - section2/u03/index.md
-    - SI U03.1. Microprocesadores: section2/u03/teoria/SI-U03.1.-Microprocesadores.md
-    - SI U03.2. Arquitecturas de procesadores: section2/u03/teoria/SI-U03.2.-Arquitecturas-de-procesadores.md
+    - U3 - Microprocesadores: section2/u03/teoria/U-3-Microprocesadores.md
+    - U3 - Arquitecturas de procesadores: section2/u03/teoria/U-3-Arquitecturas-de-procesadores.md
     - Presentacion: section2/slides/no-disponible.md
   - Unidad 04 - Memoria principal:
     - section2/u04/index.md
-    - SI U04.1. Memoria RAM: section2/u04/teoria/SI-U04.1.-Memoria-RAM.md
+    - U4 - Memoria RAM: section2/u04/teoria/U-4-Memoria-RAM.md
     - Presentacion: section2/slides/no-disponible.md
   - Unidad 05 - Dispositivos periféricos y memorias secundarias:
     - section2/u05/index.md
-    - SI U05.1. Almacenamiento: section2/u05/teoria/SI-U05.1.-Almacenamiento.md
-    - SI U05.2. Periféricos de entrada, audio e identificación: section2/u05/teoria/SI-U05.2.-Perifericos-de-entrada-audio-e-identificacion.md
-    - SI U05.3. Pantallas y monitores: section2/u05/teoria/SI-U05.3.-Pantallas-y-monitores.md
-    - SI U05.4. Impresoras: section2/u05/teoria/SI-U05.4.-Impresoras.md
+    - U5 - Almacenamiento: section2/u05/teoria/U-5-Almacenamiento.md
+    - U5 - Periféricos de entrada, audio e identificación: section2/u05/teoria/U-5-Perifericos-de-entrada-audio-e-identificacion.md
+    - U5 - Pantallas y monitores: section2/u05/teoria/U-5-Pantallas-y-monitores.md
+    - U5 - Impresoras: section2/u05/teoria/U-5-Impresoras.md
     - Presentacion: section2/slides/no-disponible.md
   - Unidad 06 - Prevención, montaje y mantenimiento hardware:
     - section2/u06/index.md
-    - SI U06.1. Prevención de riesgos laborales: section2/u06/teoria/SI-U06.1.-Prevencion-de-riesgos-laborales.md
-    - SI U06.2. Mantenimiento de equipos informáticos: section2/u06/teoria/SI-U06.2.-Mantenimiento-de-equipos-informaticos.md
-    - SI U06.3. Utilidades para el mantenimiento: section2/u06/teoria/SI-U06.3.-Utilidades-para-el-mantenimiento.md
-    - SI U06.4. Limpieza y mantenimiento físico del PC: section2/u06/teoria/SI-U06.4.-Limpieza-y-mantenimiento-fisico-del-PC.md
+    - U6 - Prevención de riesgos laborales: section2/u06/teoria/U-6-Prevencion-de-riesgos-laborales.md
+    - U6 - Mantenimiento de equipos informáticos: section2/u06/teoria/U-6-Mantenimiento-de-equipos-informaticos.md
+    - U6 - Utilidades para el mantenimiento: section2/u06/teoria/U-6-Utilidades-para-el-mantenimiento.md
+    - U6 - Limpieza y mantenimiento físico del PC: section2/u06/teoria/U-6-Limpieza-y-mantenimiento-fisico-del-PC.md
     - Presentacion: section2/slides/no-disponible.md
   - "Unidad 07 - Sistemas operativos: introducción":
     - section2/u07/index.md
-    - SI U07.1. Sistemas operativos: section2/u07/teoria/SI-U07.1.-Sistemas-operativos.md
+    - U7 - Sistemas operativos: section2/u07/teoria/U-7-Sistemas-operativos.md
     - Presentacion: section2/slides/no-disponible.md
   - Unidad 08 - Máquinas virtuales:
     - section2/u08/index.md
-    - SI U08.1. Máquinas virtuales: section2/u08/teoria/SI-U08.1.-Maquinas-virtuales.md
+    - U8 - Máquinas virtuales: section2/u08/teoria/U-8-Maquinas-virtuales.md
     - Presentacion: section2/slides/no-disponible.md
   - Unidad 09 - Sistema operativo Windows:
     - section2/u09/index.md
-    - SI U09.1. Sistema operativo Windows: section2/u09/teoria/SI-U09.1.-Sistema-operativo-Windows.md
+    - U9 - Sistema operativo Windows: section2/u09/teoria/U-9-Sistema-operativo-Windows.md
     - Presentacion: section2/slides/no-disponible.md
   - Unidad 10 - Sistema operativo Linux:
     - section2/u10/index.md
-    - SI U10.1. Terminal: section2/u10/teoria/SI-U10.1.-Terminal.md
+    - U10 - Terminal: section2/u10/teoria/U-10-Terminal.md
     - Presentacion: section2/slides/no-disponible.md
   - "Unidad 11 - Administración de Ubuntu: usuarios, grupos y permisos":
     - section2/u11/index.md
     - Presentacion: section2/slides/no-disponible.md
   - Unidad 12 - Redes de ordenadores:
     - section2/u12/index.md
-    - SI U12.1. Redes: section2/u12/teoria/SI-U12.1.-Redes.md
+    - U12 - Redes: section2/u12/teoria/U-12-Redes.md
     - Presentacion: section2/slides/no-disponible.md
   - Unidad 13 - Configuración de sistemas operativos en red:
     - section2/u13/index.md
@@ -171,12 +171,12 @@ nav:
     - Presentacion: section2/slides/no-disponible.md
   - Anexo 1 - Docker:
     - section2/A1/index.md
-    - A1.1 Docker: section2/A1/teoria/A1-1-Docker.md
-    - A1.2 Docker Compose: section2/A1/teoria/A1-2-Docker-Compose.md
+    - A1 - Docker: section2/A1/teoria/A1-Docker.md
+    - A1 - Docker Compose: section2/A1/teoria/A1-Docker-Compose.md
     - Presentacion: section2/slides/no-disponible.md
   - Anexo 2 - Cloud computing:
     - section2/A2/index.md
-    - A2.1 Cloud computing: section2/A2/teoria/A2-1-Cloud-computing.md
+    - A2 - Cloud computing: section2/A2/teoria/A2-Cloud-computing.md
     - Presentacion: section2/slides/no-disponible.md
 - Blog: blog.md
 - Tags: tags.md

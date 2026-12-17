@@ -16,7 +16,7 @@ Esta unidad explica qué es la virtualización, qué tipos de hipervisores exist
 
 ## Enlace principal
 
-- [SI U08.1. Máquinas virtuales](teoria/SI-U08.1.-Maquinas-virtuales.md)
+- [U8 - Máquinas virtuales](teoria/U-8-Maquinas-virtuales.md)
 
 ## Slides
 

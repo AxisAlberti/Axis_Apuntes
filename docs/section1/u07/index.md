@@ -12,7 +12,7 @@ En esta unidad se estudian la memoria CMOS y el firmware (BIOS/UEFI), su relacio
 
 ## Enlace principal
 
-- [MM U07.1. CMOS y UEFI](teoria/MM-U07.1.-CMOS-y-UEFI.md)
+- [U7 - CMOS y UEFI](teoria/U-7-CMOS-y-UEFI.md)
 
 ## Presentación
 

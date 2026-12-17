@@ -14,7 +14,7 @@ Esta unidad aborda el mantenimiento de equipos informaticos desde una perspectiv
 
 ## Enlace principal
 
-- [MM U10.1. Mantenimiento de equipos informaticos](teoria/MM-U10.1.-Mantenimiento-de-equipos-informaticos.md)
+- [U10 - Mantenimiento de equipos informaticos](teoria/U-10-Mantenimiento-de-equipos-informaticos.md)
 
 ## Slides
 

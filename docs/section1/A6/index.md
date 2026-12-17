@@ -13,7 +13,7 @@ Este anexo explica el proceso de encendido del PC, el POST, los pitidos de error
 
 ## Enlace principal
 
-- [A6.1 BIOS, UEFI y proceso de encendido](teoria/A6-1-BIOS-UEFI-y-proceso-de-encendido.md)
+- [A6 - BIOS, UEFI y proceso de encendido](teoria/A6-BIOS-UEFI-y-proceso-de-encendido.md)
 
 ## Slides
 

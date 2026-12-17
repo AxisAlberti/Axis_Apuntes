@@ -16,7 +16,7 @@ Esta unidad recorre el sistema operativo Windows desde su arquitectura hasta su 
 
 ## Enlace principal
 
-- [SI U09.1. Sistema operativo Windows](teoria/SI-U09.1.-Sistema-operativo-Windows.md)
+- [U9 - Sistema operativo Windows](teoria/U-9-Sistema-operativo-Windows.md)
 
 ## Slides
 

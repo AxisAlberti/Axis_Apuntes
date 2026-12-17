@@ -12,7 +12,7 @@ Esta unidad se centra en el chipset y su papel como coordinador de comunicacione
 
 ## Enlace principal
 
-- [MM U03.1. Chipset](teoria/MM-U03.1.-Chipset.md)
+- [U3 - Chipset](teoria/U-3-Chipset.md)
 
 ## Slides
 

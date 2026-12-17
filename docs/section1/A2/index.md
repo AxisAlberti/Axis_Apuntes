@@ -12,7 +12,7 @@ En esta unidad se explican los conceptos de proceso e hilo y como el sistema ope
 
 ## Enlace principal
 
-- [A2.1 Procesos e hilos](teoria/A2-1-Procesos-e-hilos.md)
+- [A2 - Procesos e hilos](teoria/A2-Procesos-e-hilos.md)
 
 ## Presentación
 

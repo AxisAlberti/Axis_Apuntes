@@ -13,7 +13,7 @@ Esta unidad introduce los principales tipos de impresoras y se centra en dos tec
 
 ## Enlace principal
 
-- [MM U12.1. Impresoras](teoria/MM-U12.1.-Impresoras.md)
+- [U12 - Impresoras](teoria/U-12-Impresoras.md)
 
 ## Slides
 

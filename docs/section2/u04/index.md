@@ -6,7 +6,7 @@ Esta unidad reúne los temas de hardware del módulo de Montaje y Mantenimiento 
 
 ## Enlace principal
 
-- [SI U04.1. Memoria RAM](teoria/SI-U04.1.-Memoria-RAM.md)
+- [U4 - Memoria RAM](teoria/U-4-Memoria-RAM.md)
 
 ## Slides
 

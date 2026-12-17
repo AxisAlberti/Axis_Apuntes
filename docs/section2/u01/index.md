@@ -6,8 +6,8 @@ Esta unidad reúne los temas de hardware del módulo de Montaje y Mantenimiento 
 
 ## Enlace principal
 
-- [SI U01.1. Introducción a los sistemas informáticos](teoria/SI-U01.1.-Introduccion-a-los-sistemas-informaticos.md)
-- [SI U01.2. Componentes internos del PC](teoria/SI-U01.2.-Componentes-internos-del-PC.md)
+- [U1 - Introducción a los sistemas informáticos](teoria/U-1-Introduccion-a-los-sistemas-informaticos.md)
+- [U1 - Componentes internos del PC](teoria/U-1-Componentes-internos-del-PC.md)
 
 ## Slides
 

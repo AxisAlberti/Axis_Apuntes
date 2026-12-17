@@ -1,0 +1,18 @@
+---
+title: "U2 - P1: Practica de ejemplo"
+description: "Descripcion breve de la practica"
+summary: "Resumen de objetivos"
+authors:
+    - Jose Manuel Gonzalez Castillo
+date: 2025-10-01
+icon: "material/file-document-edit"
+permalink: /mm/u02/p1
+categories:
+    - "MON"
+tags:
+    - "practica"
+---
+
+## Objetivo
+
+Practica pendiente.

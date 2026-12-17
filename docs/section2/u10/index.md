@@ -12,6 +12,6 @@ Esta unidad introduce el trabajo con la terminal como herramienta esencial para 
 
 ## Enlace principal
 
-- [SI U10.1. Terminal](teoria/SI-U10.1.-Terminal.md)
+- [U10 - Terminal](teoria/U-10-Terminal.md)
 
 **Fecha de actualización:** 30/11/2026

@@ -6,8 +6,8 @@ Esta unidad reúne los temas de hardware del módulo de Montaje y Mantenimiento 
 
 ## Enlace principal
 
-- [SI U03.1. Microprocesadores](teoria/SI-U03.1.-Microprocesadores.md)
-- [SI U03.2. Arquitecturas de procesadores](teoria/SI-U03.2.-Arquitecturas-de-procesadores.md)
+- [U3 - Microprocesadores](teoria/U-3-Microprocesadores.md)
+- [U3 - Arquitecturas de procesadores](teoria/U-3-Arquitecturas-de-procesadores.md)
 
 ## Slides
 

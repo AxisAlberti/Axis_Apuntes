@@ -14,7 +14,7 @@ Esta unidad introduce el funcionamiento básico de las pantallas y monitores uti
 
 ## Enlace principal
 
-- [MM U13.1. Pantallas y monitores](teoria/MM-U13.1.-Pantallas-Monitores.md)
+- [U13 - Pantallas y monitores](teoria/U-13-Pantallas-Monitores.md)
 
 ## Slides
 

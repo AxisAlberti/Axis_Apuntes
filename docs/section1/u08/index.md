@@ -12,7 +12,7 @@ En esta unidad se introducen los conceptos fundamentales de los microprocesadore
 
 ## Enlace principal
 
-- [MM U08.1. Microprocesadores](teoria/MM-U08.1.-Microprocesadores.md)
+- [U8 - Microprocesadores](teoria/U-8-Microprocesadores.md)
 
 ## Presentación
 

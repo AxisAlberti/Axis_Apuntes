@@ -15,8 +15,8 @@ Este anexo introduce Docker como tecnologia de contenedores. El objetivo princip
 
 ## Enlace principal
 
-- [A1.1 Docker](teoria/A1-1-Docker.md)
-- [A1.2 Docker Compose](teoria/A1-2-Docker-Compose.md)
+- [A1 - Docker](teoria/A1-Docker.md)
+- [A1 - Docker Compose](teoria/A1-Docker-Compose.md)
 
 ## Slides
 

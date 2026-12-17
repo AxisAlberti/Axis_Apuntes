@@ -6,10 +6,10 @@ Esta unidad reúne los temas de hardware del módulo de Montaje y Mantenimiento 
 
 ## Enlace principal
 
-- [SI U05.1. Almacenamiento](teoria/SI-U05.1.-Almacenamiento.md)
-- [SI U05.2. Periféricos de entrada, audio e identificación](teoria/SI-U05.2.-Perifericos-de-entrada-audio-e-identificacion.md)
-- [SI U05.3. Pantallas y monitores](teoria/SI-U05.3.-Pantallas-y-monitores.md)
-- [SI U05.4. Impresoras](teoria/SI-U05.4.-Impresoras.md)
+- [U5 - Almacenamiento](teoria/U-5-Almacenamiento.md)
+- [U5 - Periféricos de entrada, audio e identificación](teoria/U-5-Perifericos-de-entrada-audio-e-identificacion.md)
+- [U5 - Pantallas y monitores](teoria/U-5-Pantallas-y-monitores.md)
+- [U5 - Impresoras](teoria/U-5-Impresoras.md)
 
 ## Slides
 

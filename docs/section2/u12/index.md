@@ -12,6 +12,6 @@ En esta unidad se introducen los fundamentos de redes: como se comunican los equ
 
 ## Enlace principal
 
-- [SI U12.1. Redes](teoria/SI-U12.1.-Redes.md)
+- [U12 - Redes](teoria/U-12-Redes.md)
 
 **Fecha de actualización:** 30/11/2026

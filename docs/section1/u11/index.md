@@ -13,7 +13,7 @@ Esta unidad presenta las utilidades mas usadas en un taller para diagnosticar, m
 
 ## Enlace principal
 
-- [MM U11.1. Utilidades para el mantenimiento](teoria/MM-U11.1.-Utilidades-para-el-mantenimiento.md)
+- [U11 - Utilidades para el mantenimiento](teoria/U-11-Utilidades-para-el-mantenimiento.md)
 
 ## Slides
 

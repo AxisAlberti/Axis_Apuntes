@@ -12,7 +12,7 @@ Esta unidad presenta una vision global de un sistema informatico: sus componente
 
 ## Enlace principal
 
-- [MM U01.1. Introduccion a los sistemas informaticos](teoria/MM-U01.1.-Introduccion-a-los-sistemas-informaticos.md)
+- [U1 - Introduccion a los sistemas informaticos](teoria/U-1-Introduccion-a-los-sistemas-informaticos.md)
 
 ## Slides
 

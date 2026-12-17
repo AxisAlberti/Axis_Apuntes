@@ -15,7 +15,7 @@ En esta unidad se trabajan los sistemas de numeración más usados en informáti
 
 ## Enlace principal
 
-- [MM U00.1. Sistemas de numeración](teoria/MM-U00.1.-Sistemas-de-numeracion.md)
+- [U0 - Sistemas de numeración](teoria/U-0-Sistemas-de-numeracion.md)
 
 ## Slides
 

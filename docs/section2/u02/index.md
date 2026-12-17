@@ -6,10 +6,10 @@ Esta unidad reúne los temas de hardware del módulo de Montaje y Mantenimiento 
 
 ## Enlace principal
 
-- [SI U02.1. Chipset](teoria/SI-U02.1.-Chipset.md)
-- [SI U02.2. Buses de entrada/salida (E/S)](teoria/SI-U02.2.-Buses-de-entrada-salida-E-S.md)
-- [SI U02.3. Tarjetas gráficas](teoria/SI-U02.3.-Tarjetas-graficas.md)
-- [SI U02.4. CMOS y UEFI](teoria/SI-U02.4.-CMOS-y-UEFI.md)
+- [U2 - Chipset](teoria/U-2-Chipset.md)
+- [U2 - Buses de entrada/salida (E/S)](teoria/U-2-Buses-de-entrada-salida-E-S.md)
+- [U2 - Tarjetas gráficas](teoria/U-2-Tarjetas-graficas.md)
+- [U2 - CMOS y UEFI](teoria/U-2-CMOS-y-UEFI.md)
 
 ## Slides
 

@@ -6,10 +6,10 @@ Esta unidad reúne los temas de hardware del módulo de Montaje y Mantenimiento 
 
 ## Enlace principal
 
-- [SI U06.1. Prevención de riesgos laborales](teoria/SI-U06.1.-Prevencion-de-riesgos-laborales.md)
-- [SI U06.2. Mantenimiento de equipos informáticos](teoria/SI-U06.2.-Mantenimiento-de-equipos-informaticos.md)
-- [SI U06.3. Utilidades para el mantenimiento](teoria/SI-U06.3.-Utilidades-para-el-mantenimiento.md)
-- [SI U06.4. Limpieza y mantenimiento físico del PC](teoria/SI-U06.4.-Limpieza-y-mantenimiento-fisico-del-PC.md)
+- [U6 - Prevención de riesgos laborales](teoria/U-6-Prevencion-de-riesgos-laborales.md)
+- [U6 - Mantenimiento de equipos informáticos](teoria/U-6-Mantenimiento-de-equipos-informaticos.md)
+- [U6 - Utilidades para el mantenimiento](teoria/U-6-Utilidades-para-el-mantenimiento.md)
+- [U6 - Limpieza y mantenimiento físico del PC](teoria/U-6-Limpieza-y-mantenimiento-fisico-del-PC.md)
 
 ## Slides
 

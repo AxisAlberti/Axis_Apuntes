@@ -12,7 +12,7 @@ En esta unidad se estudian los componentes internos mas importantes de un PC y s
 
 ## Enlace principal
 
-- [MM U02.1. Componentes internos del PC](teoria/MM-U02.1.-Componentes-internos-del-PC.md)
+- [U2 - Componentes internos del PC](teoria/U-2-Componentes-internos-del-PC.md)
 
 ## Slides
 

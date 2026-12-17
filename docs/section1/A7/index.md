@@ -13,7 +13,7 @@ Este anexo compara las plataformas de **Intel** y **AMD** desde la perspectiva d
 
 ## Enlace principal
 
-- [A7.1 Intel vs AMD](teoria/A7-1-Intel-vs-AMD.md)
+- [A7 - Intel vs AMD](teoria/A7-Intel-vs-AMD.md)
 
 ## Slides
 

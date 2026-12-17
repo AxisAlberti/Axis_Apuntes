@@ -12,7 +12,7 @@ Esta unidad aborda la prevencion de riesgos laborales aplicada al montaje y mant
 
 ## Enlace principal
 
-- [A3.1 Prevencion de riesgos laborales](teoria/A3-1-Prevencion-de-riesgos-laborales.md)
+- [A3 - Prevencion de riesgos laborales](teoria/A3-Prevencion-de-riesgos-laborales.md)
 
 ## Presentación
 

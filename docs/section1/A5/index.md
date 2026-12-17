@@ -12,7 +12,7 @@ Esta unidad enseña a interpretar la nomenclatura comercial de los procesadores 
 
 ## Enlace principal
 
-- [A5.1 Nomenclatura de procesadores](teoria/A5-1-Nomenclatura-de-procesadores.md)
+- [A5 - Nomenclatura de procesadores](teoria/A5-Nomenclatura-de-procesadores.md)
 
 ## Presentación
 

@@ -14,6 +14,6 @@ Esta unidad explica cómo limpiar y mantener físicamente un PC sin dañar sus c
 
 ## Enlace principal
 
-- [MM U15.1. Limpieza y mantenimiento físico del PC](teoria/MM-U15.1.-Limpieza-y-mantenimiento-fisico-del-PC.md)
+- [U15 - Limpieza y mantenimiento físico del PC](teoria/U-15-Limpieza-y-mantenimiento-fisico-del-PC.md)
 
 **Fecha de actualización:** 12/11/2026

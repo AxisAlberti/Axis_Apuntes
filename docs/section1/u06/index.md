@@ -12,7 +12,7 @@ Esta unidad cubre las tecnologias de almacenamiento mas usadas (HDD, SSD y varia
 
 ## Enlace principal
 
-- [MM U06.1. Almacenamiento](teoria/MM-U06.1.-Almacenamiento.md)
+- [U6 - Almacenamiento](teoria/U-6-Almacenamiento.md)
 
 ## Presentación
 

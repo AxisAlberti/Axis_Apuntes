@@ -14,7 +14,7 @@ Esta unidad explica qué es una tarjeta gráfica, cómo funciona y cómo se inte
 
 ## Enlace principal
 
-- [MM U09.1. Tarjetas gráficas](teoria/MM-U09.1.-Tarjetas-graficas.md)
+- [U9 - Tarjetas gráficas](teoria/U-9-Tarjetas-graficas.md)
 
 ## Slides
 

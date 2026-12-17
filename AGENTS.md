@@ -196,7 +196,7 @@ docs/
 sectionX/uXX/
 ├── index.md                     # Resumen y acceso a teoría
 ├── teoria/                      # Contenidos teóricos
-│   ├── MODULO-UX.Y.-Tema.md
+│   ├── U-X-Tema.md
 │   └── assets/                  # Imágenes y multimedia del tema
 ├── practica/                    # Prácticas (singular en section1)
 └── gift/                        # Cuestionarios (GIFT)
@@ -293,11 +293,11 @@ Los antiguos `u09..u13` de section1 se renombraron a **A1..A5**:
 
 Los ficheros de teoría siguen el formato:
 
-- `A1-1-Arquitecturas-de-procesadores.md`
-- `A2-1-Procesos-e-hilos.md`
-- `A3-1-Prevencion-de-riesgos-laborales.md`
-- `A4-1-Guia-para-elegir-procesador.md`
-- `A5-1-Nomenclatura-de-procesadores.md`
+- `A1-Arquitecturas-de-procesadores.md`
+- `A2-Procesos-e-hilos.md`
+- `A3-Prevencion-de-riesgos-laborales.md`
+- `A4-Guia-para-elegir-procesador.md`
+- `A5-Nomenclatura-de-procesadores.md`
 
 ### 3.3. Unidades de section2 (Sistemas Informáticos)
 
@@ -305,10 +305,10 @@ Section2 sigue el índice oficial de 14 unidades (`u01`..`u14`). Las unidades qu
 
 - `u01` Redes → `u12` (Redes de ordenadores)
 - `u02` Terminal → `u10` (Sistema operativo Linux)
-- `u03` Docker → `A1` (Anexo 1 - Docker; ficheros `A1-1-Docker.md`, `A1-2-Docker-Compose.md` y prácticas `A1-Practica00N.md`)
+- `u03` Docker → `A1` (Anexo 1 - Docker; ficheros `A1-Docker.md`, `A1-Docker-Compose.md` y prácticas `A1-Practica00N.md`)
 - `u04` Sistemas operativos → `u07` (Sistemas operativos: introducción)
 
-Los ficheros siguen el número de la unidad nueva (por ejemplo, `SI-U12.1.-Redes.md`). Las unidades sin contenido tienen `index.md` y las carpetas `teoria/`, `practicas/`, `gift/` y `slides/` vacías (con `.gitkeep`).
+Los ficheros siguen el número de la unidad nueva (por ejemplo, `U-12-Redes.md`). Las unidades sin contenido tienen `index.md` y las carpetas `teoria/`, `practicas/`, `gift/` y `slides/` vacías (con `.gitkeep`).
 
 ### 3.4. Categorías
 

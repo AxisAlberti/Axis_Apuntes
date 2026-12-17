@@ -16,7 +16,7 @@ Esta unidad explica qué es un sistema operativo, cómo está construido y cómo
 
 ## Enlace principal
 
-- [SI U07.1. Sistemas operativos](teoria/SI-U07.1.-Sistemas-operativos.md)
+- [U7 - Sistemas operativos](teoria/U-7-Sistemas-operativos.md)
 
 ## Slides
 

@@ -13,7 +13,7 @@ En esta unidad se estudian los buses de entrada/salida de un PC (PCIe, DMI, SATA
 
 ## Enlace principal
 
-- [MM U04.1. Buses de entrada/salida (E/S)](teoria/MM-U04.1.-Buses-de-entrada-salida.md)
+- [U4 - Buses de entrada/salida (E/S)](teoria/U-4-Buses-de-entrada-salida.md)
 
 ## Presentación
 

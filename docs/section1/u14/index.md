@@ -14,7 +14,7 @@ Esta unidad estudia periféricos que permiten introducir información, capturar 
 
 ## Enlace principal
 
-- [MM U14.1. Periféricos de entrada, audio e identificación](teoria/MM-U14.1.-Perifericos-de-entrada-audio-e-identificacion.md)
+- [U14 - Periféricos de entrada, audio e identificación](teoria/U-14-Perifericos-de-entrada-audio-e-identificacion.md)
 
 ## Slides
 
