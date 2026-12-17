@@ -261,6 +261,7 @@ markdown_extensions:
     custom_checkbox: true
 - pymdownx.blocks.caption
 plugins:
+- search
 - mkdocs_quiz
 - mermaid2
 
