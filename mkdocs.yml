@@ -7,6 +7,7 @@ site_author: Jose Manuel Gonzalez Castillo
 exclude_docs: "**/*.gift"
 nav:
 - Principal: index.md
+- Test de prueba: test-prueba.md
 - Montaje y Mantenimiento:
   - section1/index.md
   - Recursos - Manual OCCT (PSU): section1/recursos/manual-occt-fuente.md
