@@ -17,6 +17,15 @@ tags:
 
 En esta unidad se estudia cómo guardan los datos los dispositivos de almacenamiento: discos duros (HDD), unidades de estado sólido (SSD), memorias flash y soportes ópticos. Verás también sus interfaces (SATA, NVMe, PCIe), el montaje, el particionado y los sistemas de archivos, RAID y las copias de seguridad, y el mantenimiento y diagnóstico.
 
+## Objetivos de aprendizaje
+
+- Distinguir las tecnologías de almacenamiento (HDD, SSD, flash, óptico y cinta) y elegir la adecuada.
+- Explicar qué es una celda NAND y qué diferencias hay entre SLC, MLC, TLC y QLC.
+- Diferenciar formato físico, interfaz y protocolo (M.2, SATA, PCIe, NVMe).
+- Montar una unidad comprobando la compatibilidad con la placa base.
+- Particionar, elegir el sistema de archivos y planificar copias de seguridad.
+- Diagnosticar fallos con S.M.A.R.T. y herramientas básicas.
+
 ---
 
 # Vocabulario clave — Almacenamiento (SATA, NVMe, M.2…)

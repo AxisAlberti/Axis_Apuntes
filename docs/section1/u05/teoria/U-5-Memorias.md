@@ -20,6 +20,15 @@ tags:
 
 En este tema se estudian las **memorias** de un equipo informático: las cachés del procesador, la **RAM**, las memorias de solo lectura (**ROM**) y sus derivadas, la memoria **flash** y la evolución que llevó de la ROM a las unidades **NVMe**. La RAM se desarrolla con más detalle porque es el componente que un técnico instala y sustituye con más frecuencia.
 
+## Objetivos de aprendizaje
+
+- Distinguir memorias volátiles y no volátiles, estáticas y dinámicas, síncronas y asíncronas.
+- Explicar la jerarquía de memoria y el papel de la caché L1, L2 y L3.
+- Describir cómo trabaja la RAM y elegir módulos DDR compatibles con la placa.
+- Configurar y comprobar la RAM: canales, SPD, XMP/EXPO y diagnóstico básico.
+- Reconocer los tipos de ROM, la memoria flash y las celdas NAND.
+- Explicar la evolución de la ROM hasta NVMe y diferenciar M.2, NVMe y PCIe.
+
 ---
 
 ## 1. Conceptos previos: volatilidad, memoria estática y dinámica, síncrona y asíncrona
