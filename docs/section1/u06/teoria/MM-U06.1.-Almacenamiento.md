@@ -90,22 +90,14 @@ Los **dispositivos de almacenamiento** guardan datos de forma **persistente** (n
 Dispositivo capaz de **registrar**, **conservar** y **recuperar** información digital. La mayoría son **no volátiles** (siguen guardando datos sin energía).
 
 ### Tipos por **tecnología**
-- **HDD (magnéticos)**  
-  Platos giratorios + cabezales.  
-  - **Pros**: **muchos TB** a bajo coste/GB.  
-  - **Contras**: más **lentos** (alta latencia), sensibles a golpes, consumo y ruido.  
-  - Conceptos: **RPM** (5400/7200/10000), **tiempo de búsqueda**, **SMR vs CMR** (SMR más denso pero peor en escrituras sostenidas).
-- **SSD (estado sólido, NAND)**  
-  Chips NAND + controlador (sin partes móviles).  
-  - **Pros**: **baja latencia**, gran rendimiento aleatorio, silenciosos, menor consumo.  
-  - **Contras**: más **caros/GB**, **desgaste** (mitigado con wear-leveling).  
-  - Conceptos: **TLC/QLC** (densidad vs rendimiento), **DRAM vs DRAMless (HMB)**, **TRIM** y **garbage collection**.
-- **Ópticos (CD/DVD/BD)**  
-  Lectura láser. Uso hoy: archivado puntual, distribución antigua de software.
-- **Cinta magnética (LTO)**  
-  Muy alta capacidad y bajo coste por TB para **archivos y copias** a largo plazo (empresas).
-- **Flash extraíble** (USB, **SD/microSD**)  
-  Portabilidad; rendimiento y fiabilidad **muy variables** según gama.
+
+| Tecnología | Cómo funciona | Pros | Contras | Conceptos clave |
+|---|---|---|---|---|
+| **HDD (magnéticos)** | Platos giratorios + cabezales | **Muchos TB** a bajo coste/GB | Más **lentos** (alta latencia), sensibles a golpes, consumo y ruido | **RPM** (5400/7200/10000), **tiempo de búsqueda**, **SMR vs CMR** (SMR más denso pero peor en escrituras sostenidas) |
+| **SSD (estado sólido, NAND)** | Chips NAND + controlador (sin partes móviles) | **Baja latencia**, gran rendimiento aleatorio, silenciosos, menor consumo | Más **caros/GB**, **desgaste** (mitigado con wear-leveling) | **TLC/QLC** (densidad vs rendimiento), **DRAM vs DRAMless (HMB)**, **TRIM** y **garbage collection** |
+| **Ópticos (CD/DVD/BD)** | Lectura láser | Muy baratos por disco | Lentos y de poca capacidad | Uso hoy: archivado puntual, distribución antigua de software |
+| **Cinta magnética (LTO)** | Cinta magnética en cartucho | Muy alta capacidad y **bajo coste por TB** | Acceso secuencial (lenta para buscar datos) | **Archivos y copias** a largo plazo (empresas) |
+| **Flash extraíble** (USB, **SD/microSD**) | Memoria flash en formato portátil | **Portabilidad** | Rendimiento y fiabilidad **muy variables** según gama | Uso para transportar datos y como almacenamiento de cámaras y móviles |
 
 ### Tipos por **interfaz/protocolo**
 - **SATA + AHCI**: clásico de HDD/SSD 2.5”; límite práctico ~600 MB/s, latencia mayor.  
@@ -235,7 +227,7 @@ Un **HDD** almacena datos usando **magnetismo** sobre **platos** que **giran** a
 ---
 
 
-> ESTRUCTURA LOGICA HDD
+**Estructura lógica del HDD**
 
 ---
 <div style="text-align: center;">
@@ -253,10 +245,6 @@ Un **HDD** almacena datos usando **magnetismo** sobre **platos** que **giran** a
 - Las pistas **externas** son más largas (mayor perímetro) ⇒ pueden almacenar **más sectores por vuelta**.  
 - El disco se divide en **zonas**; cada zona tiene un número fijo de sectores por pista.  
 - Resultado: el **rendimiento secuencial** es **mayor** en las zonas **externas** que en las **internas**.
-
-> Dónde poner imagen 3 (ZBR: zonas externas vs internas):  
-> `![ZBR: más sectores en pistas externas](imagen-no-disponible.jpg)`  
-> *Figura 2.3 — Zoned Bit Recording: más sectores por pista en la periferia.*
 
 **4.3 CHS vs LBA**
 - **CHS** (Cylinder-Head-Sector): direccionamiento antiguo (geometría “ficticia” hacia el SO).  
@@ -324,10 +312,6 @@ Un **HDD** almacena datos usando **magnetismo** sobre **platos** que **giran** a
 ### 10) Resumen comparativo (HDD vs SSD, enfoque rendimiento)
 - **HDD**: mecánico; **seek + rotación** = cuello de botella; **barato/GB** y **muchos TB**; ideal para **almacenamiento masivo**.  
 - **SSD**: electrónico; **latencia muy baja** y alto **IOPS**; mejor para **SO, apps, BBDD, VMs**.
-
-> Dónde poner imagen 4 (comparativa tiempos):  
-> `![Acceso secuencial vs aleatorio en HDD](imagen-no-disponible.jpg)`  
-> *Figura 2.4 — En aleatorio, los seeks y la rotación dominan el tiempo total.*
 
 ---
 
@@ -749,6 +733,339 @@ Las unidades NVMe se fabrican en varios formatos:
 
 ---
 
+## 4. Interfaces y conexión física
+
+Hasta ahora has visto **cómo guarda los datos** cada tecnología. Ahora toca ver **cómo se conecta** el dispositivo al equipo. Aquí aparece el error más habitual del alumnado: confundir el **formato físico** (M.2), la **interfaz** (SATA, PCIe) y el **protocolo** (AHCI, NVMe).
+
+!!! warning "Error típico: M.2 no significa NVMe"
+    **M.2** es solo la **forma** de la tarjeta y su conector. Un SSD M.2 puede ser **SATA** (protocolo AHCI) o **NVMe** (sobre PCIe). Dos SSD M.2 idénticos por fuera pueden rendir de forma muy distinta.
+
+### 4.1. SATA
+
+- **Conectores**: un cable de **datos** (7 pines) y un conector de **alimentación** (15 pines) desde la fuente de alimentación.
+- **SATA III**: 6 Gb/s, unos **600 MB/s** teóricos y unos **550 MB/s** reales.
+- **Protocolo AHCI**: pensado para HDD, con **una sola cola** de 32 comandos.
+- Es **compatible hacia atrás**: un disco SATA III funciona en un puerto SATA II, pero a menos velocidad.
+
+### 4.2. SAS
+
+- **SAS** (*Serial Attached SCSI*) es el equivalente profesional de SATA, usado en **servidores** y cabinas de discos.
+- Ofrece **doble puerto** (redundancia), mayor **robustez** y velocidades de 12 Gb/s o más.
+- Una controladora SAS **acepta discos SATA**, pero un puerto SATA **no acepta discos SAS**.
+
+### 4.3. PCIe y NVMe
+
+- **NVMe** es el protocolo; **PCIe** es el bus por el que viaja. Un SSD NVMe usa normalmente **4 líneas** (x4).
+- Cada generación de PCIe **duplica** el ancho de banda de la anterior:
+
+| Generación | Transferencias por línea | Por línea (un sentido) | Enlace x4 (un sentido) |
+|---|---|---|---|
+| PCIe 3.0 | 8 GT/s | Unos 0,98 GB/s | Unos 3,9 GB/s |
+| PCIe 4.0 | 16 GT/s | Unos 1,97 GB/s | Unos 7,9 GB/s |
+| PCIe 5.0 | 32 GT/s | Unos 3,94 GB/s | Unos 15,8 GB/s |
+
+Los valores son **por sentido** y descuentan la codificación 128b/130b. Algunas fuentes suman los dos sentidos y publican el doble.
+
+- Un SSD NVMe puede presentarse en **M.2**, **U.2** o **tarjeta PCIe** (ver apartado 3.2).
+- Una unidad PCIe 4.0 en una ranura PCIe 3.0 **funciona**, pero se limita a la velocidad de la ranura.
+
+### 4.4. Almacenamiento externo: USB, Thunderbolt y USB4
+
+| Estándar | Velocidad del enlace | Velocidad real aproximada de un SSD externo |
+|---|---|---|
+| USB 3.2 Gen 1 (USB 3.0) | 5 Gb/s | Unos 400-500 MB/s |
+| USB 3.2 Gen 2 | 10 Gb/s | Unos 900-1.000 MB/s |
+| USB 3.2 Gen 2x2 | 20 Gb/s | Unos 1.800 MB/s |
+| USB4 / Thunderbolt 3 y 4 | 40 Gb/s | Hasta unos 2.800 MB/s |
+| USB4 v2 / Thunderbolt 5 | 80 Gb/s | Unos 5.000-6.000 MB/s |
+
+!!! note "Velocidad real"
+    La velocidad de la tabla depende del **puerto**, del **cable** y de la **caja** del disco. Si uno de ellos es más lento, ese es el que manda. Las cifras reales son **orientativas**: salen de pruebas de distintos modelos y varían entre ellos.
+
+    Fuentes: [PCIe (Tom's Hardware)](https://www.tomshardware.com/reviews/pcie-definition,5754.html), [USB 3.2 Gen 1, Gen 2 y Gen 2x2 (Tom's Hardware)](https://www.tomshardware.com/news/usb-3-2-explained), [USB4 v2 y Thunderbolt 5 (Tom's Hardware)](https://www.tomshardware.com/peripherals/usb/usbs-next-decade), [SSD Thunderbolt 3 (Tom's Hardware)](https://www.tomshardware.com/reviews/plugable-thunderbolt-3-nvme-external-ssd), [SSD USB 3.2 Gen 2x2 (TechRadar)](https://www.techradar.com/pro/teamgroup-pd20-external-ssd-review) y [SSD Thunderbolt 5 (Tom's Hardware)](https://www.tomshardware.com/pc-components/external-ssds/lacie-rugged-ssd-pro5-review).
+
+### 4.5. mSATA
+
+**mSATA** es un formato **legado**: una tarjeta pequeña con protocolo SATA que se usó en portátiles antes del M.2. Su conector se parece al de una tarjeta Mini PCIe, pero **no son compatibles**.
+
+### 4.6. Tabla comparativa: interfaz, formato físico y protocolo
+
+| Dispositivo | Formato físico | Interfaz | Protocolo | Velocidad aprox. |
+|---|---|---|---|---|
+| HDD de sobremesa | 3.5" | SATA | AHCI | 100-250 MB/s |
+| SSD SATA | 2.5" | SATA | AHCI | Hasta 550 MB/s |
+| SSD M.2 SATA | M.2 (key B+M o B) | SATA | AHCI | Hasta 550 MB/s |
+| SSD M.2 NVMe | M.2 (key M) | PCIe x4 | NVMe | 3.500-14.000 MB/s |
+| SSD de servidor | U.2 | PCIe x4 | NVMe | Según la generación PCIe |
+| SSD en tarjeta | Tarjeta PCIe | PCIe x4 o más | NVMe | Según la generación PCIe |
+| SSD portátil | Caja externa | USB / Thunderbolt | UASP o NVMe | Según el puerto |
+| Disco de servidor | 2.5" o 3.5" | SAS | SCSI | 12 Gb/s o más |
+
+---
+
+## 5. Montaje físico y compatibilidad
+
+Instalar una unidad de almacenamiento es una tarea habitual en el taller. Antes de empezar, hay que **comprobar la compatibilidad** y tomar precauciones.
+
+!!! danger "Precauciones antes de tocar nada"
+    - Desconecta el equipo de la corriente.
+    - Descarga la electricidad estática (**ESD**) con una **pulsera antiestática** o tocando la carcasa metálica.
+    - Sujeta las unidades por los bordes, sin tocar los chips ni los contactos.
+    - **No fuerces** los conectores: si no entran, revisa la orientación y la muesca.
+
+### 5.1. Cómo se monta cada formato
+
+=== "HDD 3.5\""
+
+    - Se coloca en una **bahía de 3.5"** de la caja y se sujeta con **cuatro tornillos** laterales o con raíles.
+    - Se conecta el cable **SATA de datos** a la placa base y el de **alimentación** a la fuente.
+    - Si hay varios discos, hay que dejar espacio para que circule el aire.
+
+=== "SSD 2.5\""
+
+    - Se instala en una **bahía de 2.5"** o en una bahía de 3.5" con un **adaptador** (*bracket*).
+    - Usa los mismos **dos cables** que el HDD: datos y alimentación.
+    - Al no tener partes móviles, no le afectan las vibraciones.
+
+=== "SSD M.2"
+
+    - Se inserta en el zócalo **M.2** de la placa base en ángulo y se **fija con un tornillo** en la muesca de su longitud (2230, 2242, 2260, 2280 o 22110).
+    - La mayoría de las placas traen un **separador** (*standoff*) móvil que hay que colocar en la posición correcta.
+    - No necesita cables: datos y alimentación van por el propio conector.
+    - Si la placa trae **disipador** M.2, se coloca encima con su **thermal pad**.
+
+### 5.2. Keys del M.2
+
+| Key | Compatibilidad típica |
+|---|---|
+| **M** | SSD NVMe (PCIe x4), también SATA |
+| **B** | SATA o NVMe PCIe x2 |
+| **B+M** | SATA o NVMe PCIe x2; encaja en ambos zócalos |
+
+!!! tip "Longitudes"
+    Los dos primeros dígitos son el **ancho** en mm y el resto, la **longitud**: 2280 son 22 mm de ancho por 80 mm de largo. El más habitual en sobremesa es el **2280**.
+
+### 5.3. Temperatura: disipadores y *throttling*
+
+- Un SSD NVMe rápido **se calienta** con cargas largas.
+- Si la temperatura sube demasiado, el controlador **reduce la velocidad** para protegerse: es el **throttling**.
+- Un **disipador M.2** con **thermal pad** ayuda a mantener el rendimiento sostenido.
+
+### 5.4. Líneas PCIe: CPU frente a chipset
+
+- Las líneas PCIe pueden venir **directamente de la CPU** (menos latencia) o del **chipset** (comparte el enlace con USB, red y otros dispositivos).
+- En algunas placas, la ranura de la tarjeta gráfica **reparte** sus líneas: es la **bifurcación**. Un enlace x16 puede pasar a **x8/x8** si se ocupa otra ranura, o a **x4/x4/x4/x4** con una tarjeta adaptadora para varios SSD.
+
+### 5.5. Puertos SATA que se desactivan
+
+En muchas placas, al instalar un SSD en ciertos zócalos **M.2**, se **desactivan** uno o varios puertos **SATA** porque comparten líneas. El **manual de la placa** indica qué combinaciones son posibles.
+
+!!! tip "Regla de oro"
+    Antes de comprar o instalar, **lee siempre el manual de la placa base**: indica qué acepta cada zócalo (SATA, NVMe o ambos), la longitud máxima y los puertos que se desactivan.
+
+---
+
+## 6. Sistemas de archivos, particionado y arranque
+
+Un disco nuevo **no se puede usar** hasta que se **particiona** y se **formatea**. Aquí se decide cómo se organiza el espacio y con qué sistema de archivos.
+
+### 6.1. MBR frente a GPT
+
+| Característica | **MBR** (legado) | **GPT** (moderno) |
+|---|---|---|
+| Tamaño máximo de disco | 2 TB | Prácticamente ilimitado para el uso actual |
+| Particiones | 4 primarias (o 3 primarias + 1 extendida) | Hasta 128 en Windows |
+| Firmware | BIOS (*Legacy*) | UEFI (también BIOS con ciertas limitaciones) |
+| Protección | Una sola copia de la tabla | Copia de seguridad de la tabla al final del disco |
+
+!!! note "Arranque"
+    Para instalar **Windows en modo UEFI**, el disco de arranque debe ser **GPT**. Con **BIOS Legacy** se usa **MBR**.
+
+### 6.2. Tipos de partición
+
+- **Primaria**: partición de arranque o de datos. En MBR solo puede haber cuatro.
+- **Extendida**: contenedor que permite crear **particiones lógicas** dentro de ella (solo MBR).
+- **EFI (ESP)**: pequeña partición con los archivos de arranque en sistemas UEFI.
+- **Recuperación**: contiene herramientas para restaurar el sistema.
+
+### 6.3. Sistemas de archivos
+
+| Sistema | Uso principal | Observaciones |
+|---|---|---|
+| **FAT32** | Memorias USB, tarjetas SD, partición EFI | Compatible con casi todo; **archivos de hasta 4 GB** |
+| **exFAT** | Memorias USB y discos externos | Sin límite práctico de 4 GB; compatible con Windows, macOS y Linux moderno |
+| **NTFS** | Windows | Permisos, cifrado, compresión; macOS solo lo **lee** por defecto |
+| **ext4** | Linux | Sistema estándar en muchas distribuciones |
+| **APFS** | macOS e iOS | Optimizado para SSD; solo para entornos Apple |
+| **ReFS** | Windows (servidores y almacenamiento avanzado) | Orientado a resiliencia frente a corrupción de datos |
+
+!!! tip "¿Cuál elijo?"
+    - **Disco del sistema en Windows** → NTFS.
+    - **Pendrive para llevar entre Windows, macOS y Linux** → exFAT.
+    - **Dispositivo muy antiguo o que solo reconoce FAT** → FAT32.
+    - **Sistema en Linux** → ext4.
+
+---
+
+## 7. RAID, copias de seguridad y almacenamiento en red
+
+### 7.1. RAID
+
+**RAID** combina varios discos para mejorar el **rendimiento**, la **disponibilidad** o ambos.
+
+| Nivel | Discos mínimos | Qué hace | Tolera fallos | Capacidad útil |
+|---|---|---|---|---|
+| **RAID 0** | 2 | Reparte los datos entre discos (*striping*) | 0 | Suma de todos |
+| **RAID 1** | 2 | Copia idéntica en cada disco (*mirror*) | Todos menos uno | Un solo disco |
+| **RAID 5** | 3 | Reparto con **una** paridad | 1 | N − 1 discos |
+| **RAID 6** | 4 | Reparto con **dos** paridades | 2 | N − 2 discos |
+| **RAID 10** | 4 | Espejo de pares repartidos (1 + 0) | 1 por par | La mitad |
+| **JBOD** | 1 | Discos independientes o unidos sin redundancia | 0 | Suma de todos |
+
+```mermaid
+flowchart LR
+    D[Datos A B C D] --> R0[RAID 0: A,C en disco 1 y B,D en disco 2]
+    D --> R1[RAID 1: A B C D en disco 1 y copia en disco 2]
+    D --> R5[RAID 5: datos y paridad repartidos en 3 discos]
+```
+
+- **RAID por hardware**: lo gestiona una controladora dedicada.
+- **RAID por software**: lo gestiona el sistema operativo (por ejemplo, espacios de almacenamiento de Windows o `mdadm` en Linux).
+
+!!! danger "RAID no es una copia de seguridad"
+    RAID mantiene el servicio si **falla un disco**, pero **no protege** de borrados accidentales, virus, ransomware ni fallos de la controladora. Si se borra un archivo en un RAID 1, se borra en **todos** los discos.
+
+### 7.2. Tipos de copia de seguridad
+
+| Tipo | Qué copia | Ventaja | Inconveniente |
+|---|---|---|---|
+| **Completa** | Todo | Restauración sencilla | Tarda más y ocupa más |
+| **Incremental** | Los cambios desde la **última copia** (de cualquier tipo) | Muy rápida y ligera | La restauración necesita toda la cadena |
+| **Diferencial** | Los cambios desde la **última completa** | Restauración más sencilla que la incremental | Crece cada día hasta la próxima completa |
+
+- **Snapshot**: «foto» de un sistema de archivos en un instante concreto. Es útil para volver atrás rápido, pero **no sustituye** a la copia, porque está en el mismo almacenamiento.
+- **Sincronización frente a copia**: sincronizar mantiene dos ubicaciones **iguales**, de modo que un borrado también se **propaga**. Una copia de seguridad conserva **versiones**.
+
+### 7.3. Regla 3-2-1
+
+```mermaid
+flowchart TD
+    A[3 copias de los datos] --> B[2 en medios distintos]
+    B --> C[1 fuera de la ubicación]
+```
+
+### 7.4. NAS, SAN, DAS y nube
+
+| Sistema | Qué es | Acceso | Uso típico |
+|---|---|---|---|
+| **DAS** | Almacenamiento conectado directamente a un equipo | Bloques, por USB, SATA o SAS | Disco externo, discos internos |
+| **NAS** | Dispositivo en la red que comparte **carpetas** | Archivos (SMB, NFS) | Casa y pequeñas empresas |
+| **SAN** | Red dedicada que ofrece **bloques** a servidores | Bloques (iSCSI, Fibre Channel) | Centros de datos |
+| **Nube** | Almacenamiento ofrecido por Internet | Archivos u objetos | Copias externas, colaboración |
+
+---
+
+## 8. Mantenimiento y diagnóstico
+
+### 8.1. Mantenimiento interno del SSD
+
+- **TRIM**: el sistema operativo indica qué bloques ya no se usan.
+- **Garbage collection**: el SSD reorganiza internamente sus bloques.
+- **Wear leveling**: reparte las escrituras para que todas las celdas se desgasten por igual.
+
+### 8.2. S.M.A.R.T.: atributos importantes
+
+S.M.A.R.T. es el sistema de **autodiagnóstico** de los discos. Algunos atributos que conviene vigilar:
+
+| Atributo | Qué indica | Señal de alarma |
+|---|---|---|
+| **Reallocated Sector Count** | Sectores defectuosos reasignados | Valor que sube |
+| **Current Pending Sector** | Sectores inestables pendientes de reasignar | Cualquier valor mayor que 0 |
+| **Temperature** | Temperatura del disco | Valores altos y sostenidos |
+| **Power-On Hours** | Horas de funcionamiento | Referencia de edad |
+| **UDMA CRC Error Count** | Errores de transmisión del cable | Suele indicar un cable o conector defectuoso |
+| **Percentage Used / Wear Leveling Count** (SSD) | Desgaste de las celdas | Valor próximo al 100 % |
+
+### 8.3. Herramientas habituales
+
+| Herramienta | Sistema | Para qué se usa |
+|---|---|---|
+| **CrystalDiskInfo** | Windows | Ver el estado S.M.A.R.T. y la temperatura |
+| **smartctl** (smartmontools) | Linux, Windows, macOS | Consultar S.M.A.R.T. desde la terminal |
+| **GParted** | Linux | Gestionar particiones de forma gráfica |
+| **diskpart** | Windows | Gestionar discos y particiones desde la terminal |
+| **chkdsk** | Windows | Comprobar y reparar el sistema de archivos |
+| **fsck** | Linux | Comprobar y reparar el sistema de archivos |
+
+### 8.4. Desfragmentación, borrado seguro y firmware
+
+!!! warning "Desfragmentar solo los HDD"
+    La **desfragmentación** tiene sentido en un **HDD**. En un **SSD** no mejora el rendimiento y añade **escrituras innecesarias**. Windows ya se ocupa de optimizarlo con TRIM.
+
+- **Borrado seguro** (*Secure Erase*): elimina todos los datos antes de reutilizar o desechar un disco. En SSD se usa el comando propio del fabricante o *Secure Erase* / *Sanitize*; formatear **no basta**.
+- **Actualización de firmware**: puede corregir errores y mejorar la estabilidad. Hay que hacer **copia previa** y no interrumpir la alimentación durante el proceso.
+
+### 8.5. Diagnóstico de fallos
+
+| Síntoma | Causas probables | Qué comprobar |
+|---|---|---|
+| **El disco no aparece** | Cable o conector flojo, puerto desactivado, zócalo M.2 incompatible | Reconectar, probar otro cable o puerto, revisar la BIOS/UEFI y el manual de la placa |
+| **Ruidos (clics, chirridos)** | Fallo mecánico en un HDD | **Apagar** y hacer copia cuanto antes |
+| **Sectores defectuosos** | Desgaste o daño de la superficie | Revisar S.M.A.R.T. y ejecutar `chkdsk` o `fsck` |
+| **Sobrecalentamiento** | Poca ventilación o sin disipador | Mejorar la refrigeración y colocar disipador en M.2 |
+| **Errores S.M.A.R.T.** | Fallo inminente | Copia de seguridad inmediata y sustitución |
+| **Velocidad baja** | *Throttling*, SSD casi lleno, puerto o cable limitante | Comprobar temperatura, espacio libre y estándar del puerto |
+
+### 8.6. Temperatura y refrigeración
+
+- Mantén un **flujo de aire** adecuado en la caja, especialmente con varios HDD.
+- En SSD NVMe rápidos, usa **disipador** y no los coloques justo bajo una tarjeta gráfica caliente.
+- Un SSD **casi lleno** rinde menos: conviene dejar espacio libre.
+
+---
+
+## 9. Contenidos de ampliación
+
+### 9.1. Almacenamiento en móviles y equipos económicos
+
+- **eMMC**: memoria flash **soldada** a la placa con su controlador. Es barata y habitual en tabletas y portátiles básicos, pero más lenta.
+- **UFS** (*Universal Flash Storage*): estándar más rápido, usado en **móviles** actuales.
+
+### 9.2. Tarjetas SD y microSD
+
+| Marca | Significado |
+|---|---|
+| **UHS-I, UHS-II** | Bus de la tarjeta; UHS-II es más rápido y tiene una segunda fila de contactos |
+| **U1, U3** | Velocidad mínima sostenida de escritura (10 y 30 MB/s) |
+| **V30, V60, V90** | Clase de vídeo: 30, 60 y 90 MB/s mínimos sostenidos |
+| **A1, A2** | Rendimiento al ejecutar **aplicaciones** (útil en móviles y consolas) |
+
+### 9.3. Cifrado en reposo
+
+| Sistema | Herramienta |
+|---|---|
+| Windows | **BitLocker** |
+| Linux | **LUKS** |
+| macOS | **FileVault** |
+
+Cifrar el disco protege los datos si el equipo se **pierde o se roba**. Hay que guardar la **clave de recuperación** en un lugar seguro.
+
+### 9.4. Tendencias
+
+- **PCIe 5.0 y 6.0**: duplican el ancho de banda en cada generación.
+- **NVMe 2.0** y **CXL**: nuevos modos de conectar almacenamiento y memoria en servidores.
+- **USB4 v2** y **Thunderbolt 5**: hasta 80 Gb/s en almacenamiento externo.
+- **QLC y PLC**: más bits por celda y mayor capacidad.
+- **HAMR y MAMR**: grabación asistida por calor o por microondas para aumentar la capacidad de los HDD.
+
+### 9.5. Sostenibilidad
+
+- Un disco consume energía durante toda su vida útil: los SSD gastan menos que los HDD.
+- Los discos averiados o retirados son **residuos electrónicos** (RAEE): deben llevarse a un punto de **reciclaje** autorizado.
+- Antes de reciclar o regalar un disco, haz un **borrado seguro** de los datos.
+
+---
+
 ## Fuentes de las imágenes
 
 - Un SSD mSATA y uno M.2: <https://commons.wikimedia.org/wiki/File:M.2_and_mSATA_SSDs_comparison.jpg> – Autor: Anand Lal Shimpi (anandtech.com). Licencia: CC BY-SA 4.0.
@@ -759,4 +1076,4 @@ Las unidades NVMe se fabrican en varios formatos:
 
 ---
 
-**Fecha de actualización:** 16/12/2026
+**Fecha de actualización:** 17/12/2026
