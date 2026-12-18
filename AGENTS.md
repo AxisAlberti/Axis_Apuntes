@@ -39,6 +39,8 @@ Este repositorio está orientado a la generación de contenido educativo. Solo s
 - Se deben seguir las reglas ortográficas del español (acentuación, puntuación y uso correcto de signos de interrogación y exclamación de apertura y cierre).
 - Cada vez que se edite un fichero `.md`, se añadirá al final una línea con la fecha de actualización, con el formato: `**Fecha de actualización:** 31/01/2026`.
 - Para generar cuestiones, seguir obligatoriamente las normas de [AGENTS_GIFT.md](AGENTS_GIFT.md).
+- Incluye imagenes aunque tengan derechos de autor, referencia el autor al final de la unidad.
+- Si necestias generar SVG (Scalable Vector Graphics, o gráficos vectoriales escalables) hazlo en los puntos que creas oportuno.
 
 ## Estructura de documentos teóricos (teoria/)
 

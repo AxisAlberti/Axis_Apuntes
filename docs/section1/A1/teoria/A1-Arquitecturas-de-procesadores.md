@@ -1,7 +1,7 @@
 ---
 title: "A1 - Arquitecturas de procesadores"
-description: "Arquitecturas de procesadores"
-summary: "Arquitecturas de procesadores"
+description: "Arquitecturas de procesadores: OISC, CISC y RISC, y su situación actual con x86-64, ARM y RISC-V"
+summary: "Qué es una arquitectura de procesador y en qué se diferencian las filosofías CISC y RISC"
 authors:
     - Jose Manuel Gonzalez Castillo
 date: 2025-10-01
@@ -11,177 +11,195 @@ categories:
     - "ANE"
 tags:
     - "arquitecturas"
+    - "cisc"
+    - "risc"
+    - "arm"
+    - "x86"
 ---
 
-# Arquitecturas de procesadores: SISC, CISC y RISC
+# A1 - Arquitecturas de procesadores: OISC, CISC y RISC
 
-## Introducción
+La **arquitectura de un procesador** define cómo está diseñado internamente y qué instrucciones es capaz de ejecutar. No se trata solo de la velocidad, sino de **cómo se organizan las instrucciones**, **cómo se comunican los componentes internos** y **cómo se aprovechan los recursos del hardware**.
 
-La **arquitectura de un procesador** define cómo está diseñado internamente y cómo ejecuta las instrucciones. No se trata solo de la velocidad, sino de **cómo se organizan las instrucciones**, **cómo se comunican los componentes internos** y **cómo se aprovechan los recursos del hardware**.
+Este anexo amplía el apartado de conjuntos de instrucciones de la [unidad 8](../../u08/teoria/U-8-Microprocesadores.md).
 
-A lo largo de la evolución de los procesadores han aparecido diferentes enfoques arquitectónicos. Los más importantes son:
+## Objetivos de aprendizaje
 
-- **SISC (Single Instruction Set Computer)**
-- **CISC (Complex Instruction Set Computer)**
-- **RISC (Reduced Instruction Set Computer)**
-
-Cada uno responde a una filosofía distinta de diseño y ha tenido su importancia en diferentes momentos de la historia de la informática.
-
----
-
-## 1. Arquitectura SISC (Single Instruction Set Computer)
-
-### 1.1 ¿Qué es SISC?
-
-La arquitectura **SISC** se basa en una idea muy simple:  
-👉 **el procesador dispone de una única instrucción o de un conjunto extremadamente reducido de instrucciones**.
-
-Toda operación, por compleja que sea, se realiza repitiendo esa instrucción básica con distintos datos.
-
-### 1.2 Características principales
-
-- Conjunto de instrucciones **mínimo o único**.
-- Funcionamiento muy simple a nivel conceptual.
-- Gran dependencia del software para realizar tareas complejas.
-- No está pensada para ordenadores modernos de propósito general.
-
-### 1.3 Ventajas
-
-- Diseño extremadamente sencillo.
-- Fácil de implementar a nivel teórico.
-- Útil para comprender conceptos básicos de arquitectura de computadores.
-
-### 1.4 Desventajas
-
-- Muy poco eficiente para tareas reales.
-- Gran número de ciclos para realizar operaciones complejas.
-- No es práctica para sistemas modernos.
-
-### 1.5 Uso real
-
-La arquitectura SISC **no se utiliza en procesadores comerciales modernos**.  
-Su importancia es **principalmente educativa**, para explicar:
-- Cómo funciona una CPU.
-- Qué es una instrucción.
-- Cómo se construyen operaciones complejas a partir de operaciones simples.
+- Explicar qué es un juego de instrucciones (ISA) y por qué un programa no funciona en otra arquitectura.
+- Diferenciar las filosofías CISC y RISC, con sus ventajas e inconvenientes.
+- Entender por qué hoy la frontera entre ambas es difusa.
+- Reconocer las arquitecturas x86-64, ARM y RISC-V y en qué dispositivos se usan.
+- Conocer qué es una arquitectura OISC y por qué solo tiene valor teórico.
 
 ---
 
-## 2. Arquitectura CISC (Complex Instruction Set Computer)
+## 1. Qué es una arquitectura de procesador
 
-### 2.1 ¿Qué es CISC?
+Una **arquitectura** (o juego de instrucciones, **ISA**) es el "idioma" que entiende una CPU. Incluye las instrucciones disponibles, los registros y la forma de acceder a la memoria.
 
-La arquitectura **CISC** se basa en la idea de que el procesador debe disponer de un **conjunto amplio y complejo de instrucciones**, capaces de realizar operaciones avanzadas en una sola instrucción.
+!!! note "Arquitectura frente a microarquitectura"
+    La **arquitectura** (ISA) es lo que ve el programador: qué instrucciones existen. La **microarquitectura** es cómo se construye internamente cada procesador para ejecutarlas (*pipeline*, caché, etc.). Dos CPU distintas, como un Intel y un AMD, pueden compartir la misma ISA (x86-64) con microarquitecturas muy diferentes.
 
-El objetivo original de CISC era:
-- Reducir el número de instrucciones por programa.
-- Simplificar el trabajo del programador.
-- Aprovechar mejor la memoria, que antiguamente era muy cara y limitada.
+Un programa compilado para una ISA **no funciona** en otra sin emulación o recompilación. Los enfoques de diseño más conocidos son:
 
-### 2.2 Características principales
+- **OISC** (*One Instruction Set Computer*)
+- **CISC** (*Complex Instruction Set Computer*)
+- **RISC** (*Reduced Instruction Set Computer*)
+
+---
+
+## 2. Arquitectura OISC
+
+### 2.1. Qué es OISC
+
+Una arquitectura **OISC** dispone de **una única instrucción**. Toda operación, por compleja que sea, se construye repitiendo esa instrucción con distintos datos (por ejemplo, "restar y saltar si es negativo").
+
+!!! warning "No confundir con otros términos"
+    A veces se encuentra la sigla "SISC" para referirse a este enfoque o a diseños "simplificados". No es una categoría estándar de la industria: el término correcto en la bibliografía es **OISC**.
+
+### 2.2. Características
+
+- Un conjunto de instrucciones **mínimo**: una sola instrucción.
+- Hardware muy sencillo a nivel conceptual.
+- Todo el trabajo recae en el software, que necesita muchísimas instrucciones.
+
+### 2.3. Uso real
+
+No se emplea en procesadores comerciales. Su valor es **teórico y educativo**: demuestra que con una única instrucción se puede construir cualquier cálculo y sirve para entender qué es realmente una instrucción.
+
+---
+
+## 3. Arquitectura CISC
+
+### 3.1. Qué es CISC
+
+La filosofía **CISC** consiste en ofrecer un **conjunto amplio y complejo de instrucciones**, capaces de realizar operaciones avanzadas con una sola orden. Surgió cuando la memoria era cara y limitada, y los programas compactos eran una ventaja.
+
+### 3.2. Características
 
 - Conjunto de instrucciones **muy amplio**.
 - Instrucciones de **longitud variable**.
-- Instrucciones que pueden realizar varias operaciones a la vez.
-- Uso intensivo de **microcódigo** interno.
-- Mayor complejidad del hardware.
+- Una instrucción puede **leer de memoria, operar y guardar el resultado**.
+- Uso de **microcódigo** interno.
+- Hardware de decodificación más complejo.
 
-### 2.3 Ejemplo de funcionamiento
+### 3.3. Ventajas e inconvenientes
 
-Una instrucción CISC puede:
-- Leer datos de memoria.
-- Operar con ellos.
-- Guardar el resultado en memoria.
+| Ventajas | Inconvenientes |
+|---|---|
+| Programas más compactos | Decodificación más compleja |
+| Menos instrucciones por tarea | Instrucciones de duración muy distinta |
+| Compatibilidad hacia atrás con software muy antiguo | Más difícil de optimizar con *pipeline* |
 
-Todo en una sola instrucción.
+### 3.4. Ejemplo: x86 y x86-64
 
-### 2.4 Ventajas
+La familia **x86**, creada por Intel con el 8086 en 1978, y su extensión de 64 bits, **x86-64** (o AMD64), son el ejemplo clásico de CISC. La usan los procesadores de **Intel y AMD** en PC y servidores.
 
-- Programas más compactos.
-- Menor número de instrucciones por tarea.
-- Compatibilidad hacia atrás (muy importante en la industria).
-
-### 2.5 Desventajas
-
-- Hardware más complejo.
-- Instrucciones más lentas de ejecutar.
-- Dificultad para optimizar el paralelismo y el pipeline.
-
-### 2.6 Ejemplos de procesadores CISC
-
-- **Intel x86**
-- **Intel x86-64 (AMD64)**
-
-👉 Aunque internamente muchos procesadores modernos traducen estas instrucciones a operaciones más simples, **externamente siguen siendo CISC** por compatibilidad.
+<figure markdown="1">
+  ![Fotografía al microscopio del chip del procesador Intel 8086 con sus bloques internos](assets/intel_8086_die.jpg)
+  <figcaption>Chip (die) del Intel 8086, origen de la familia x86. Autor: Pdesousa359, CC BY-SA 3.0.</figcaption>
+</figure>
 
 ---
 
-## 3. Arquitectura RISC (Reduced Instruction Set Computer)
+## 4. Arquitectura RISC
 
-### 3.1 ¿Qué es RISC?
+### 4.1. Qué es RISC
 
-La arquitectura **RISC** se basa en una filosofía opuesta a CISC:  
-👉 **usar un conjunto reducido de instrucciones simples**, optimizadas para ejecutarse muy rápido.
+La filosofía **RISC** es la contraria: **un conjunto reducido de instrucciones simples**, pensadas para ejecutarse muy rápido. Las tareas complejas se construyen combinando varias instrucciones sencillas, tarea de la que se encarga el compilador.
 
-La idea principal es que:
-- Las instrucciones simples se ejecutan en **un solo ciclo**.
-- El compilador se encarga de combinar instrucciones simples para lograr tareas complejas.
-- El hardware se simplifica y se hace más eficiente.
-
-### 3.2 Características principales
+### 4.2. Características
 
 - Conjunto de instrucciones **reducido y uniforme**.
-- Instrucciones de **longitud fija**.
-- Arquitectura **load/store**:
-  - Solo algunas instrucciones acceden a memoria.
-  - El resto opera con registros.
-- Fácil implementación de **pipeline** y paralelismo.
-- Menor consumo energético.
+- Instrucciones de **longitud fija**, normalmente.
+- Arquitectura **load/store**: solo las instrucciones de carga y almacenamiento acceden a memoria; el resto trabaja con registros.
+- Muy adecuada para el *pipeline* y la ejecución en paralelo.
+- Buena **eficiencia energética**.
 
-### 3.3 Ventajas
+### 4.3. Ventajas e inconvenientes
 
-- Hardware más simple y eficiente.
-- Mayor facilidad para paralelizar instrucciones.
-- Mejor rendimiento por vatio.
-- Ideal para dispositivos móviles y sistemas embebidos.
+| Ventajas | Inconvenientes |
+|---|---|
+| Hardware más simple y eficiente | Programas con más instrucciones |
+| Facilita el *pipeline* y el paralelismo | Mayor dependencia del compilador |
+| Mejor rendimiento por vatio | Menor compatibilidad con software antiguo (en sus inicios) |
 
-### 3.4 Desventajas
+### 4.4. Ejemplos: ARM, RISC-V y otros
 
-- Programas más largos (más instrucciones).
-- Mayor dependencia del compilador.
-- En sus inicios, menor compatibilidad con software antiguo.
+- **ARM**: domina móviles y tabletas, y se usa en portátiles, servidores y placas como la Raspberry Pi.
+- **RISC-V**: juego de instrucciones **abierto y libre**, en crecimiento en microcontroladores y sistemas embebidos.
+- **PowerPC**: usado en servidores de IBM y en consolas antiguas.
+- **SPARC**: histórico en servidores, hoy poco usado.
 
-### 3.5 Ejemplos de procesadores RISC
+<figure markdown="1">
+  ![Placa Raspberry Pi 3 B+, un ordenador de placa reducida con procesador ARM](assets/raspberry_pi_3b_plus.png)
+  <figcaption>Raspberry Pi 3 B+, con un procesador ARM Cortex-A53. Autor: Gareth Halfacree, CC BY-SA 2.0.</figcaption>
+</figure>
 
-- **ARM** (móviles, tablets, servidores)
-- **RISC-V**
-- **PowerPC**
-- **SPARC**
-
----
-
-## 4. Comparación directa entre SISC, CISC y RISC
-
-| Característica | SISC | CISC | RISC |
-|--------------|------|------|------|
-| Nº de instrucciones | Una o muy pocas | Muy alto | Reducido |
-| Complejidad del hardware | Muy baja | Alta | Media / baja |
-| Longitud de instrucciones | Fija | Variable | Fija |
-| Acceso a memoria | Muy limitado | Directo en muchas instrucciones | Solo load/store |
-| Facilidad de pipeline | Muy baja | Baja | Muy alta |
-| Consumo energético | Muy bajo | Alto | Bajo |
-| Uso actual | Educativo/Industrial | PCs y servidores | Móviles, servidores, embebidos |
+<figure markdown="1">
+  ![Placa de desarrollo SiFive HiFive1 con un microcontrolador RISC-V](assets/sifive_hifive1.jpg)
+  <figcaption>Placa SiFive HiFive1, una de las primeras con procesador RISC-V. Autor: Brucehoult, CC BY-SA 4.0.</figcaption>
+</figure>
 
 ---
 
-## 5. Situación actual: ¿RISC o CISC hoy en día?
+## 5. Comparación entre CISC y RISC
+
+<figure markdown="1">
+  ![Comparación de una suma de dos valores en memoria con una instrucción CISC y con cuatro instrucciones RISC](assets/cisc_vs_risc.svg)
+  <figcaption>La misma operación con CISC (una instrucción compleja) y con RISC (varias simples). Esquema propio.</figcaption>
+</figure>
+
+| Característica | CISC | RISC |
+|---|---|---|
+| Nº de instrucciones | Muy alto | Reducido |
+| Longitud de instrucciones | Variable | Normalmente fija |
+| Acceso a memoria | Directo en muchas instrucciones | Solo con *load/store* |
+| Complejidad de decodificación | Alta | Baja |
+| Tamaño de los programas | Más compactos | Más largos |
+| Ejemplos | x86-64 (Intel, AMD) | ARM, RISC-V |
+
+!!! tip "Una tabla de OISC no tiene sentido comparativo"
+    Como OISC no se usa en productos reales, no se incluye en la comparación práctica: sus valores serían puramente teóricos.
+
+---
+
+## 6. Situación actual: la frontera es difusa
 
 En la práctica actual:
-- **Intel y AMD** siguen siendo **CISC** por compatibilidad.
-- Internamente, traducen instrucciones CISC a **microoperaciones tipo RISC**.
-- **ARM** domina móviles y está creciendo en servidores.
-- **RISC-V** emerge como alternativa abierta y educativa.
 
-👉 Esto demuestra que **las fronteras entre RISC y CISC se han difuminado**, combinando ideas de ambas arquitecturas.
+- **Intel y AMD** mantienen x86-64 por compatibilidad, pero internamente sus núcleos **traducen las instrucciones CISC a microoperaciones simples**, de estilo RISC.
+- Los procesadores **ARM** modernos han incorporado instrucciones más complejas y extensiones vectoriales.
+- Por eso **no se puede decir que un procesador moderno sea "puramente" CISC o RISC**: lo que importa es la microarquitectura.
+
+<figure markdown="1">
+  ![Esquema donde un decodificador convierte instrucciones x86 en microoperaciones que ejecuta el núcleo](assets/x86_microoperaciones.svg)
+  <figcaption>Un procesador x86 mantiene el juego de instrucciones por fuera, pero ejecuta microoperaciones por dentro. Esquema propio.</figcaption>
+</figure>
+
+!!! note "ARM llega al ordenador personal"
+    Además de dominar el móvil, ARM está presente en ordenadores con chips Apple Silicon, en portátiles con Windows sobre ARM y en servidores en la nube. Esto no cambia las reglas: un programa x86-64 necesita emulación o recompilación para funcionar en ARM.
 
 ---
+
+## Resumen final
+
+- Una **arquitectura** (ISA) es el idioma que entiende la CPU; un programa solo funciona en la arquitectura para la que se compiló.
+- **CISC** ofrece muchas instrucciones complejas y de longitud variable; **RISC**, pocas, simples y uniformes.
+- **x86-64** (Intel y AMD) se considera CISC; **ARM** y **RISC-V** son RISC.
+- **OISC** es una arquitectura teórica de una sola instrucción, de valor educativo.
+- Hoy la frontera entre RISC y CISC es difusa: los x86 traducen a microoperaciones.
+
+---
+
+## Fuentes, créditos y derechos
+
+Los esquemas SVG son de elaboración propia. Las fotografías pertenecen a sus autores y se incluyen con fines educativos.
+
+| Imagen | Autoría y licencia | Fuente |
+|---|---|---|
+| Chip del Intel 8086 | Pdesousa359, CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Intel_8086_CPU_Die.JPG) |
+| Raspberry Pi 3 B+ | Gareth Halfacree, CC BY-SA 2.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Raspberry_Pi_3_B%2B_(40759292832).png) |
+| Placa SiFive HiFive1 | Brucehoult, CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:HiFive1.jpg) |
+
+**Fecha de actualización:** 18/12/2026
