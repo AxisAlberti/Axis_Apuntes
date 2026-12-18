@@ -689,33 +689,6 @@ Entra en el Setup y localiza las opciones de la CPU: virtualización, perfiles d
 | **IOMMU / VT-d** | Unidad que gestiona el acceso de los dispositivos a la memoria en virtualización |
 | **SR-IOV** | *Single Root I/O Virtualization*, un dispositivo que se presenta como varios virtuales |
 
-### 11.3. Cuestionario
-
-1. ¿Qué diferencia hay entre una CPU, una GPU y una NPU? Pon un ejemplo de tarea para cada una.
-2. Enumera las fases del ciclo de instrucción y explica qué ocurre en cada una.
-3. ¿Por qué decimos que el *prefetch* no es una fase del ciclo de instrucción?
-4. ¿Qué mejora el *pipeline* y qué ocurre cuando falla la predicción de un salto?
-5. ¿Qué función cumple la memoria caché y qué diferencia hay entre la L1 y la L3?
-6. Explica la diferencia entre un núcleo y un hilo.
-7. Una CPU de 6 núcleos con Hyper-Threading, ¿cuántos procesadores lógicos mostrará el sistema? ¿Rinde el doble que sin él?
-8. ¿Qué ventajas aporta tener la controladora de memoria integrada en la CPU?
-9. ¿Por qué NVMe no es un bus?
-10. ¿Qué diferencia hay entre RISC y CISC? Pon un ejemplo de cada uno.
-11. ¿Qué son Spectre y Meltdown y cómo se mitigan?
-12. ¿Qué es el TDP y por qué no equivale al consumo máximo real?
-13. Un equipo funciona bien un rato y después baja mucho su rendimiento y se vuelve ruidoso. ¿Qué ocurre y qué revisarías?
-14. ¿Qué cuatro cosas debes comprobar para saber si una CPU es compatible con una placa base?
-
-### 11.4. Actividades propuestas
-
-- Identifica el modelo, los núcleos y los hilos de la CPU de un equipo con el Administrador de tareas o con herramientas como CPU-Z o HWiNFO.
-- Monitoriza la temperatura, la frecuencia y el consumo en reposo y bajo carga, y anota las diferencias.
-- Localiza en una placa el socket de la CPU, el tipo de contacto (LGA, PGA…) y la cabecera del ventilador de CPU.
-- Interpreta las especificaciones de un procesador de la web del fabricante.
-- Compara el rendimiento con un solo hilo y con todos los hilos usando una herramienta de *benchmark*.
-- Revisa en el Setup la configuración de la CPU: virtualización, perfiles de memoria y ahorro de energía.
-- Simula el montaje de una CPU con su disipador: explica paso a paso cómo aplicar la pasta térmica.
-
 ---
 
 ## Fuentes, créditos y derechos
