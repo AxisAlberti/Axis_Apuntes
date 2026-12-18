@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="engineering-whiteprint">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>U6 - Almacenamiento</title>
+<link rel="stylesheet" href="../../slides/html-ppt-assets/fonts.css">
+<link rel="stylesheet" href="../../slides/html-ppt-assets/base.css">
+<link rel="stylesheet" href="../../slides/html-ppt-assets/animations/animations.css">
+<link rel="stylesheet" id="theme-link" href="../../slides/html-ppt-assets/themes/engineering-whiteprint.css">
+<link rel="stylesheet" href="../../slides/html-ppt-assets/course-module.css">
+<link rel="stylesheet" href="../../slides/html-ppt-assets/section1-educational.css">
+<style>
+.tpl-course-module .slide{padding:56px 64px 48px}
+.tpl-course-module .h2{font-size:clamp(26px,3.2vw,40px)}
+.tpl-course-module .sm,.tpl-course-module .sm li{font-size:clamp(13px,1.15vw,16px);line-height:1.45}
+.tpl-course-module .sm ul{margin:0;padding-left:18px}
+.tpl-course-module .sm p{margin:0}
+.tpl-course-module .concept-box.compact h4{margin:0 0 6px;font-size:clamp(14px,1.2vw,17px)}
+.tpl-course-module .card-grid.c3,.tpl-course-module .term-grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tpl-course-module .card-grid.mt-m,.tpl-course-module .term-grid.mt-m{margin-top:14px}
+.tpl-course-module .tbl{width:100%;border-collapse:collapse;font-size:clamp(12px,1.1vw,15px);background:var(--surface);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.tpl-course-module .tbl th{background:var(--accent);color:#fff;text-align:left;padding:8px 12px}
+.tpl-course-module .tbl td{padding:7px 12px;border-bottom:1px solid var(--border);color:var(--text-2)}
+.tpl-course-module .tbl tr:nth-child(even) td{background:var(--surface-2)}
+.tpl-course-module .callout{margin-top:14px;padding:12px 18px;font-size:clamp(13px,1.15vw,16px)}
+.tpl-course-module .split{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.tpl-course-module .split ul{font-size:clamp(14px,1.3vw,18px);line-height:1.5;padding-left:20px;margin:0}
+.tpl-course-module .split li{margin-bottom:8px}
+.tpl-course-module .image-card.big img{height:auto;max-height:52vh;width:100%}
+.tpl-course-module .rule321{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tpl-course-module .rule321 span{background:var(--accent);color:#fff;text-align:center;font-weight:700;padding:14px;border-radius:var(--radius)}
+.tpl-course-module .exercise ol.q{margin:0;padding-left:22px;font-size:clamp(14px,1.3vw,18px);line-height:1.6}
+.tpl-course-module .summary-strip.s5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:860px){.tpl-course-module .split,.tpl-course-module .card-grid.c3,.tpl-course-module .term-grid.c3,.tpl-course-module .summary-strip.s5{grid-template-columns:1fr}.tpl-course-module .image-card.big img{max-height:34vh}}
+</style>
+</head>
+<body class="tpl-course-module" data-themes="engineering-whiteprint,academic-paper,blueprint,corporate-clean,aurora,swiss-grid" data-theme-base="../../slides/html-ppt-assets/themes/">
+<a class="logo-badge" href="../../../"><img src="../../../assets/logo.png" alt="Logo IES Rafael Alberti"><span>IES Rafael Alberti</span></a>
+<a class="return-button" href="../">Volver a la unidad</a>
+<div class="deck">
+
+  <section class="slide full" data-title="Portada">
+    <p class="kicker">MONTAJE Y MANTENIMIENTO · U06</p>
+    <h1 class="h1 mt-s">U6 - Almacenamiento</h1>
+    <p class="lede mt-l" style="max-width:64ch">HDD, SSD, memorias flash, interfaces, montaje, particiones, RAID, copias de seguridad y diagnóstico.</p>
+    <div class="row mt-l" style="gap:16px;flex-wrap:wrap">
+      <span class="pill-academic">apoyo visual de aula</span>
+      <span class="pill-academic">modo presentador</span>
+      <span class="pill-academic">enfoque práctico</span>
+    </div>
+    <div class="deck-footer"><span>Sección 1 · Montaje y mantenimiento</span><span class="slide-number" data-current="1" data-total="46"></span></div>
+    <div class="notes">Abre la unidad con una situación real: «¿Por qué el mismo portátil arranca en 10 segundos con un SSD y en 1 minuto con un HDD?». La presentación resume los apuntes, no los sustituye.</div>
+  </section>
+
+  <section class="slide" data-title="Objetivos">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="current">Introducción</li><li class="">HDD</li><li class="">SSD y flash</li><li class="">Interfaces</li><li class="">Montaje</li><li class="">Particiones</li><li class="">RAID y copias</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">OBJETIVOS</p>
+      <h2 class="h2 mt-s">Al terminar esta unidad podrás…</h2>
+      <div class="stack mt-m"><div class="concept-box compact"><h4>1. Distinguir las tecnologías de almacenamiento (HDD, SSD, flash, óptico y cinta) y elegir la adecuada.</h4></div><div class="concept-box compact"><h4>2. Explicar qué es una celda NAND y qué diferencias hay entre SLC, MLC, TLC y QLC.</h4></div><div class="concept-box compact"><h4>3. Diferenciar formato físico, interfaz y protocolo (M.2, SATA, PCIe, NVMe).</h4></div><div class="concept-box compact"><h4>4. Montar una unidad comprobando la compatibilidad con la placa base.</h4></div><div class="concept-box compact"><h4>5. Particionar, elegir el sistema de archivos y planificar copias de seguridad.</h4></div><div class="concept-box compact"><h4>6. Diagnosticar fallos con S.M.A.R.T. y herramientas básicas.</h4></div></div>
+    </div>
+    <div class="deck-footer"><span>Objetivos de aprendizaje</span><span class="slide-number" data-current="2" data-total="46"></span></div>
+    <div class="notes">Pide al alumnado que marque qué objetivos cree dominar ya y cuáles espera aclarar.</div>
+  </section>
+
+  <section class="slide" data-title="¿Qué es el almacenamiento?">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="current">Introducción</li><li class="">HDD</li><li class="">SSD y flash</li><li class="">Interfaces</li><li class="">Montaje</li><li class="">Particiones</li><li class="">RAID y copias</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">INTRODUCCIÓN</p>
+      <h2 class="h2 mt-s">¿Qué es el almacenamiento?</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>Definición</h4><div class="dim sm"><p>Dispositivo capaz de <b>registrar</b>, <b>conservar</b> y <b>recuperar</b> información digital.</p></div></div><div class="concept-box compact"><h4>Persistencia</h4><div class="dim sm"><p>Los datos se mantienen <b>sin energía</b>. La RAM, en cambio, los pierde al apagar.</p></div></div><div class="concept-box compact"><h4>No hay «el mejor»</h4><div class="dim sm"><p>Se elige por equilibrio entre <b>velocidad</b>, <b>capacidad</b>, <b>precio</b> y <b>fiabilidad</b>.</p></div></div><div class="concept-box compact"><h4>Dónde lo encuentras</h4><div class="dim sm"><ul><li>Ordenador de sobremesa y portátil</li><li>Móvil y tableta</li><li>Servidores y nube</li><li>Cámaras, consolas, coches…</li></ul></div></div></div><div class="callout"><b>Pregunta de aula.</b> ¿Qué ocurre con tus fotos si el móvil se apaga? ¿Y con lo que tienes abierto en el navegador?</div>
+    </div>
+    <div class="deck-footer"><span>Introducción</span><span class="slide-number" data-current="3" data-total="46"></span></div>
+    <div class="notes">Parte de lo cotidiano. Contrasta persistencia (almacenamiento) con volatilidad (RAM) vista en la unidad de memorias.</div>
+  </section>
+
+  <section class="slide" data-title="Métricas que debes saber">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="current">Introducción</li><li class="">HDD</li><li class="">SSD y flash</li><li class="">Interfaces</li><li class="">Montaje</li><li class="">Particiones</li><li class="">RAID y copias</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">INTRODUCCIÓN</p>
+      <h2 class="h2 mt-s">Métricas que debes saber</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>Secuencial (MB/s)</h4><div class="dim sm"><p>Velocidad al copiar <b>archivos grandes</b>: vídeos, ISO, copias de seguridad.</p></div></div><div class="concept-box compact"><h4>Aleatorio 4K (IOPS)</h4><div class="dim sm"><p>Operaciones <b>pequeñas</b> por segundo. Es lo que más influye al abrir el sistema y las aplicaciones.</p></div></div><div class="concept-box compact"><h4>Latencia</h4><div class="dim sm"><p>Tiempo que tarda en responder cada operación. Cuanto <b>menor</b>, más ágil se siente el equipo.</p></div></div><div class="concept-box compact"><h4>4K Q1T1</h4><div class="dim sm"><p>Prueba de lectura/escritura aleatoria de 4 KiB con una sola cola. Es muy representativa del <b>uso real</b>.</p></div></div></div><div class="callout"><b>Idea clave.</b> Un disco puede ser muy rápido copiando un archivo grande y aun así sentirse lento abriendo programas.</div>
+    </div>
+    <div class="deck-footer"><span>Introducción</span><span class="slide-number" data-current="4" data-total="46"></span></div>
+    <div class="notes">Insiste en que el uso diario es sobre todo acceso aleatorio. Un HDD puede dar 150 MB/s secuenciales y apenas unos cientos de KB/s en 4K.</div>
+  </section>
+
+  <section class="slide" data-title="Tipos de almacenamiento por tecnología">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="current">Introducción</li><li class="">HDD</li><li class="">SSD y flash</li><li class="">Interfaces</li><li class="">Montaje</li><li class="">Particiones</li><li class="">RAID y copias</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">INTRODUCCIÓN</p>
+      <h2 class="h2 mt-s">Tipos de almacenamiento por tecnología</h2>
+      <table class="tbl mt-m"><thead><tr><th>Tecnología</th><th>Cómo funciona</th><th>Pros</th><th>Contras</th></tr></thead><tbody><tr><td><b>HDD</b></td><td>Platos giratorios + cabezales</td><td>Muchos TB baratos</td><td>Lento, frágil, ruido y consumo</td></tr><tr><td><b>SSD</b></td><td>Chips NAND + controlador</td><td>Baja latencia, silencioso</td><td>Más caro por GB, desgaste</td></tr><tr><td><b>Óptico</b> (CD/DVD/BD)</td><td>Lectura láser</td><td>Barato por disco</td><td>Lento y poca capacidad</td></tr><tr><td><b>Cinta</b> (LTO)</td><td>Cinta magnética en cartucho</td><td>Bajo coste por TB</td><td>Acceso secuencial</td></tr><tr><td><b>Flash extraíble</b></td><td>USB y SD/microSD</td><td>Portabilidad</td><td>Calidad muy variable</td></tr></tbody></table>
+    </div>
+    <div class="deck-footer"><span>Introducción</span><span class="slide-number" data-current="5" data-total="46"></span></div>
+    <div class="notes">Tabla resumen del apartado 1.1. Pide al alumnado que ponga un ejemplo real de cada fila.</div>
+  </section>
+
+  <section class="slide" data-title="Vocabulario esencial">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="current">Introducción</li><li class="">HDD</li><li class="">SSD y flash</li><li class="">Interfaces</li><li class="">Montaje</li><li class="">Particiones</li><li class="">RAID y copias</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">INTRODUCCIÓN</p>
+      <h2 class="h2 mt-s">Vocabulario esencial</h2>
+      <div class="term-grid c3 mt-m"><div class="term"><b>SATA 3</b><span class="dim sm">Bus de discos y SSD de 6 Gb/s (unos 600 MB/s teóricos).</span></div><div class="term"><b>AHCI</b><span class="dim sm">Protocolo de SATA, pensado para HDD.</span></div><div class="term"><b>PCIe</b><span class="dim sm">Bus por «líneas» (x1, x2, x4, x8, x16).</span></div><div class="term"><b>NVMe</b><span class="dim sm">Protocolo de SSD sobre PCIe, con baja latencia y mucho paralelismo.</span></div><div class="term"><b>M.2</b><span class="dim sm">Formato de tarjeta. Puede ser SATA o NVMe.</span></div><div class="term"><b>U.2</b><span class="dim sm">Formato 2.5" con NVMe por cable, típico de servidores.</span></div><div class="term"><b>TBW / DWPD</b><span class="dim sm">Datos que se pueden escribir en un SSD durante su vida útil.</span></div><div class="term"><b>TRIM</b><span class="dim sm">El sistema indica al SSD qué bloques están libres.</span></div><div class="term"><b>S.M.A.R.T.</b><span class="dim sm">Indicadores de salud del disco.</span></div></div>
+    </div>
+    <div class="deck-footer"><span>Introducción</span><span class="slide-number" data-current="6" data-total="46"></span></div>
+    <div class="notes">Fija el lenguaje. Más adelante cada término se desarrolla en su apartado.</div>
+  </section>
+
+  <section class="slide" data-title="Cómo funciona un disco duro">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="current">HDD</li><li class="">SSD y flash</li><li class="">Interfaces</li><li class="">Montaje</li><li class="">Particiones</li><li class="">RAID y copias</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">HDD</p>
+      <h2 class="h2 mt-s">Cómo funciona un disco duro</h2>
+      <div class="split mt-m"><div><ul><li><b>Platos</b> que giran a alta velocidad.</li><li><b>Brazo actuador</b> que mueve el cabezal.</li><li><b>Cabezal</b> a micras de la superficie: escribe (magnetiza) y lee.</li><li>Sistema <b>mecánico + magnético</b>: latencia alta, sobre todo en acceso aleatorio.</li><li>Sensible a <b>golpes</b> y vibraciones.</li></ul></div><div><figure class="image-card big"><img src="../teoria/assets/almacenamiento/hdd_corte_fisico.jpg" alt="Corte físico de un disco duro con platos, brazo y cabezal"><figcaption>Interior de un HDD: platos, brazo y cabezal.</figcaption></figure></div></div>
+    </div>
+    <div class="deck-footer"><span>HDD</span><span class="slide-number" data-current="7" data-total="46"></span></div>
+    <div class="notes">Explica el recorrido del cabezal sobre el plato. No se tocan nunca: hay un colchón de aire de pocos nanómetros.</div>
+  </section>
+
+  <section class="slide" data-title="Pistas, sectores y zonas">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="current">HDD</li><li class="">SSD y flash</li><li class="">Interfaces</li><li class="">Montaje</li><li class="">Particiones</li><li class="">RAID y copias</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">HDD</p>
+      <h2 class="h2 mt-s">Pistas, sectores y zonas</h2>
+      <div class="split mt-m"><div><ul><li>El plato se divide en <b>pistas</b> concéntricas y <b>sectores</b>.</li><li><b>ZBR</b>: las pistas exteriores son más largas y guardan más sectores, así que son <b>más rápidas</b>.</li><li><b>CHS</b>: direccionamiento antiguo. <b>LBA</b>: direccionamiento actual por número de bloque.</li><li>Los sectores defectuosos se <b>reasignan</b> a zonas de reserva.</li></ul></div><div><figure class="image-card big"><img src="../teoria/assets/almacenamiento/hdd_pistas_sectores_servo.png" alt="Esquema de pistas, sectores y marcas de servo de un HDD"><figcaption>Pistas, sectores y marcas de servo.</figcaption></figure></div></div>
+    </div>
+    <div class="deck-footer"><span>HDD</span><span class="slide-number" data-current="8" data-total="46"></span></div>
+    <div class="notes">Relaciona geometría con rendimiento: la zona exterior da más MB/s por vuelta.</div>
+  </section>
+
+  <section class="slide" data-title="¿Por qué un HDD parece lento?">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="current">HDD</li><li class="">SSD y flash</li><li class="">Interfaces</li><li class="">Montaje</li><li class="">Particiones</li><li class="">RAID y copias</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">HDD</p>
+      <h2 class="h2 mt-s">¿Por qué un HDD parece lento?</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>Tiempo de búsqueda (seek)</h4><div class="dim sm"><p>El brazo debe <b>moverse</b> hasta la pista correcta.</p></div></div><div class="concept-box compact"><h4>Latencia rotacional</h4><div class="dim sm"><p>Hay que esperar a que el sector <b>pase bajo el cabezal</b>. Depende de las <b>RPM</b>.</p></div></div><div class="concept-box compact"><h4>RPM típicas</h4><div class="dim sm"><p><b>5400</b>, <b>7200</b> y <b>10000</b> rpm. Más RPM, menos espera, pero más ruido y calor.</p></div></div><div class="concept-box compact"><h4>Acceso secuencial frente a aleatorio</h4><div class="dim sm"><p>En secuencial el cabezal apenas se mueve; en aleatorio <b>cada operación paga seek + rotación</b>.</p></div></div></div>
+    </div>
+    <div class="deck-footer"><span>HDD</span><span class="slide-number" data-current="9" data-total="46"></span></div>
+    <div class="notes">Es la razón por la que arrancar Windows desde un HDD es mucho más lento que desde un SSD.</div>
+  </section>
+
+  <section class="slide" data-title="Modos de grabación: CMR y SMR">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="current">HDD</li><li class="">SSD y flash</li><li class="">Interfaces</li><li class="">Montaje</li><li class="">Particiones</li><li class="">RAID y copias</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">HDD</p>
+      <h2 class="h2 mt-s">Modos de grabación: CMR y SMR</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>CMR (convencional)</h4><div class="dim sm"><ul><li>Pistas <b>separadas</b>.</li><li>Mejor en <b>escrituras sostenidas</b> y aleatorias.</li><li>Recomendado para NAS, RAID y uso intensivo.</li></ul></div></div><div class="concept-box compact"><h4>SMR (pistas solapadas)</h4><div class="dim sm"><ul><li>Pistas <b>solapadas como tejas</b>.</li><li>Más <b>densidad</b>, más TB baratos.</li><li>Reescribir obliga a mover una banda: <b>peor</b> en escrituras aleatorias.</li></ul></div></div></div><div class="callout"><b>Consejo.</b> Elige <b>CMR</b> para escrituras exigentes y <b>SMR</b> solo para archivo o lectura.</div>
+    </div>
+    <div class="deck-footer"><span>HDD</span><span class="slide-number" data-current="10" data-total="46"></span></div>
+    <div class="notes">Muchos usuarios compran un SMR para un RAID y tienen problemas al reconstruir. Conviene mirar la ficha del fabricante.</div>
+  </section>
+
+  <section class="slide" data-title="El SSD por dentro">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">HDD</li><li class="current">SSD y flash</li><li class="">Interfaces</li><li class="">Montaje</li><li class="">Particiones</li><li class="">RAID y copias</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">SSD Y FLASH</p>
+      <h2 class="h2 mt-s">El SSD por dentro</h2>
+      <div class="split mt-m"><div><ul><li><b>Chips NAND</b>: guardan los datos en celdas.</li><li><b>Controlador</b>: el «cerebro». Gestiona colas, caché, <b>ECC</b>, <b>wear leveling</b> y <b>FTL</b>.</li><li><b>DRAM</b> opcional: caché para el mapa de direcciones.</li><li><b>DRAMless</b>: sin DRAM propia; puede usar RAM del equipo (<b>HMB</b>) pero rinde menos en carga.</li><li>Varios <b>canales</b> en paralelo.</li></ul></div><div><figure class="image-card big"><img src="../teoria/assets/almacenamiento/ssd_interior.svg" alt="Esquema de las partes internas de un SSD: controlador, DRAM y chips NAND"><figcaption>Partes internas de un SSD.</figcaption></figure></div></div>
+    </div>
+    <div class="deck-footer"><span>SSD y flash</span><span class="slide-number" data-current="11" data-total="46"></span></div>
+    <div class="notes">Aclara que no hay partes móviles. El controlador es lo que más diferencia a unos SSD de otros.</div>
+  </section>
+
+  <section class="slide" data-title="Tipos de celda NAND">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">HDD</li><li class="current">SSD y flash</li><li class="">Interfaces</li><li class="">Montaje</li><li class="">Particiones</li><li class="">RAID y copias</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">SSD Y FLASH</p>
+      <h2 class="h2 mt-s">Tipos de celda NAND</h2>
+      <figure class="image-card big"><img src="../teoria/assets/almacenamiento/tipos_celda_nand.svg" alt="Niveles de carga de las celdas SLC, MLC, TLC y QLC"><figcaption>Cuantos más bits por celda, más niveles de carga hay que distinguir.</figcaption></figure>
+    </div>
+    <div class="deck-footer"><span>SSD y flash</span><span class="slide-number" data-current="12" data-total="46"></span></div>
+    <div class="notes">Cada bit extra duplica los niveles de carga. Más niveles significan más densidad, pero menos margen de error y más desgaste.</div>
+  </section>
+
+  <section class="slide" data-title="Comparativa de celdas: SLC, MLC, TLC y QLC">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">HDD</li><li class="current">SSD y flash</li><li class="">Interfaces</li><li class="">Montaje</li><li class="">Particiones</li><li class="">RAID y copias</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">SSD Y FLASH</p>
+      <h2 class="h2 mt-s">Comparativa de celdas: SLC, MLC, TLC y QLC</h2>
+      <table class="tbl mt-m"><thead><tr><th>Tipo</th><th>Bits por celda</th><th>Niveles</th><th>Ciclos de escritura (aprox.)</th><th>Velocidad</th><th>Coste/GB</th><th>Uso típico</th></tr></thead><tbody><tr><td><b>SLC</b></td><td>1</td><td>2</td><td>50.000-100.000</td><td>Muy alta</td><td>Muy alto</td><td>Servidores y uso profesional</td></tr><tr><td><b>MLC</b></td><td>2</td><td>4</td><td>3.000-10.000</td><td>Alta</td><td>Alto</td><td>Equipos exigentes</td></tr><tr><td><b>TLC</b></td><td>3</td><td>8</td><td>1.000-3.000</td><td>Media</td><td>Medio</td><td>SSD de consumo habituales</td></tr><tr><td><b>QLC</b></td><td>4</td><td>16</td><td>Unos 1.000 o menos</td><td>Menor</td><td>Bajo</td><td>Capacidad barata, lectura</td></tr></tbody></table><div class="callout"><b>Nota.</b> Los ciclos son órdenes de magnitud y varían según fabricante y modelo. <b>PLC</b> (5 bits) está en desarrollo.</div>
+    </div>
+    <div class="deck-footer"><span>SSD y flash</span><span class="slide-number" data-current="13" data-total="46"></span></div>
+    <div class="notes">Si preguntan por la caché SLC: los SSD TLC/QLC usan parte de sus celdas como SLC para absorber escrituras; cuando se llena, la velocidad cae.</div>
+  </section>
+
+  <section class="slide" data-title="3D NAND: apilar para ganar capacidad">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">HDD</li><li class="current">SSD y flash</li><li class="">Interfaces</li><li class="">Montaje</li><li class="">Particiones</li><li class="">RAID y copias</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">SSD Y FLASH</p>
+      <h2 class="h2 mt-s">3D NAND: apilar para ganar capacidad</h2>
+      <div class="split mt-m"><div><ul><li>La NAND plana (2D) llegó a su límite de miniaturización.</li><li>En <b>3D NAND</b> (V-NAND) las celdas se <b>apilan en capas</b> con canales verticales.</li><li>Hoy hay chips de <b>más de 200 capas</b> y algunos fabricantes ya alcanzan las 300.</li><li>Celdas 3D más grandes = <b>más durabilidad</b>, lo que hizo fiables TLC y QLC.</li><li>Tecnologías: <b>charge trap</b> frente a <b>floating gate</b>.</li></ul></div><div><figure class="image-card big"><img src="../teoria/assets/almacenamiento/nand_2d_vs_3d.svg" alt="Comparación entre NAND plana 2D y NAND 3D apilada"><figcaption>NAND 2D frente a 3D NAND.</figcaption></figure></div></div>
+    </div>
+    <div class="deck-footer"><span>SSD y flash</span><span class="slide-number" data-current="14" data-total="46"></span></div>
+    <div class="notes">No hace falta que memoricen el número de capas. Importa la idea: crecer en vertical.</div>
+  </section>
+
+  <section class="slide" data-title="Mantenimiento interno del SSD">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">HDD</li><li class="current">SSD y flash</li><li class="">Interfaces</li><li class="">Montaje</li><li class="">Particiones</li><li class="">RAID y copias</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">SSD Y FLASH</p>
+      <h2 class="h2 mt-s">Mantenimiento interno del SSD</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>TRIM</h4><div class="dim sm"><p>El sistema operativo avisa de los bloques que ya no se usan.</p></div></div><div class="concept-box compact"><h4>Garbage collection</h4><div class="dim sm"><p>El SSD reorganiza internamente sus bloques para liberar espacio.</p></div></div><div class="concept-box compact"><h4>Wear leveling</h4><div class="dim sm"><p>Reparte las escrituras para que todas las celdas se <b>desgasten por igual</b>.</p></div></div><div class="concept-box compact"><h4>TBW y DWPD</h4><div class="dim sm"><p>Estiman la <b>vida útil</b>: terabytes escritos y escrituras completas por día.</p></div></div></div><div class="callout"><b>Importante.</b> En un SSD <b>no se desfragmenta</b>: no mejora el rendimiento y gasta escrituras.</div>
+    </div>
+    <div class="deck-footer"><span>SSD y flash</span><span class="slide-number" data-current="15" data-total="46"></span></div>
+    <div class="notes">Windows ya ejecuta TRIM de forma automática. Desfragmentar solo tiene sentido en HDD.</div>
+  </section>
+
+  <section class="slide" data-title="SSD frente a HDD">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">HDD</li><li class="current">SSD y flash</li><li class="">Interfaces</li><li class="">Montaje</li><li class="">Particiones</li><li class="">RAID y copias</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">SSD Y FLASH</p>
+      <h2 class="h2 mt-s">SSD frente a HDD</h2>
+      <table class="tbl mt-m"><thead><tr><th>Característica</th><th>HDD</th><th>SSD</th></tr></thead><tbody><tr><td>Tecnología</td><td>Magnética y mecánica</td><td>Memoria flash NAND</td></tr><tr><td>Latencia</td><td>Alta (ms)</td><td>Muy baja</td></tr><tr><td>Rendimiento aleatorio</td><td>Bajo</td><td>Muy alto</td></tr><tr><td>Ruido y consumo</td><td>Ruido y más consumo</td><td>Silencioso y menos consumo</td></tr><tr><td>Golpes</td><td>Sensible</td><td>Resistente</td></tr><tr><td>Precio por GB</td><td>Muy bajo</td><td>Más alto</td></tr><tr><td>Mejor uso</td><td>Almacenamiento masivo</td><td>Sistema, aplicaciones, VMs</td></tr></tbody></table>
+    </div>
+    <div class="deck-footer"><span>SSD y flash</span><span class="slide-number" data-current="16" data-total="46"></span></div>
+    <div class="notes">Es la tabla que más cae en examen. Pide ejemplos de cuándo elegirías cada uno.</div>
+  </section>
+
+  <section class="slide" data-title="Flash extraíble: USB y tarjetas SD">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">HDD</li><li class="current">SSD y flash</li><li class="">Interfaces</li><li class="">Montaje</li><li class="">Particiones</li><li class="">RAID y copias</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">SSD Y FLASH</p>
+      <h2 class="h2 mt-s">Flash extraíble: USB y tarjetas SD</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>Pendrive USB</h4><div class="dim sm"><ul><li>Memoria flash + controlador sencillo.</li><li>Rendimiento y fiabilidad <b>muy variables</b> según gama.</li><li>Ideal para transportar datos, no como única copia.</li></ul></div></div><div class="concept-box compact"><h4>Tarjetas SD y microSD</h4><div class="dim sm"><ul><li><b>UHS-I / UHS-II</b>: bus de la tarjeta.</li><li><b>U1 / U3</b>: escritura mínima de 10 y 30 MB/s.</li><li><b>V30 / V60 / V90</b>: clase de vídeo.</li><li><b>A1 / A2</b>: rendimiento al ejecutar aplicaciones.</li></ul></div></div></div><div class="callout"><b>Para grabar vídeo</b> elige al menos V30. Para móviles y consolas, A1 o A2.</div>
+    </div>
+    <div class="deck-footer"><span>SSD y flash</span><span class="slide-number" data-current="17" data-total="46"></span></div>
+    <div class="notes">Muestra una tarjeta real si es posible y deja que descifren los símbolos impresos.</div>
+  </section>
+
+  <section class="slide" data-title="Ópticos y cinta magnética">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">HDD</li><li class="current">SSD y flash</li><li class="">Interfaces</li><li class="">Montaje</li><li class="">Particiones</li><li class="">RAID y copias</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">SSD Y FLASH</p>
+      <h2 class="h2 mt-s">Ópticos y cinta magnética</h2>
+      <div class="split mt-m"><div><ul><li><b>CD, DVD, Blu-ray</b>: un láser lee <b>pits y lands</b> en la superficie.</li><li>Lectura secuencial y lenta; hoy se usan para <b>archivo puntual</b> o software antiguo.</li><li><b>Cinta LTO</b>: gran capacidad y <b>bajo coste por TB</b>.</li><li>Se usa en empresas para <b>copias a largo plazo</b>; el acceso es secuencial.</li></ul></div><div><figure class="image-card big"><img src="../teoria/assets/almacenamiento/cd.jpg" alt="Disco óptico CD visto de cerca"><figcaption>Un disco óptico: los datos van en una espiral de pits y lands.</figcaption></figure></div></div>
+    </div>
+    <div class="deck-footer"><span>SSD y flash</span><span class="slide-number" data-current="18" data-total="46"></span></div>
+    <div class="notes">Aunque estén en desuso para el usuario, la cinta sigue siendo clave en copias masivas.</div>
+  </section>
+
+  <section class="slide" data-title="SATA y SAS">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">HDD</li><li class="done">SSD y flash</li><li class="current">Interfaces</li><li class="">Montaje</li><li class="">Particiones</li><li class="">RAID y copias</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">INTERFACES</p>
+      <h2 class="h2 mt-s">SATA y SAS</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>SATA</h4><div class="dim sm"><ul><li>Un cable de <b>datos</b> (7 pines) y otro de <b>alimentación</b> (15 pines).</li><li><b>SATA III</b>: 6 Gb/s, unos <b>550 MB/s reales</b>.</li><li>Protocolo <b>AHCI</b>: una sola cola de 32 comandos.</li><li>Compatible hacia atrás.</li></ul></div></div><div class="concept-box compact"><h4>SAS</h4><div class="dim sm"><ul><li>Versión profesional para <b>servidores</b>.</li><li><b>Doble puerto</b> y mayor robustez.</li><li>Una controladora SAS <b>acepta discos SATA</b>.</li><li>Un puerto SATA <b>no acepta discos SAS</b>.</li></ul></div></div></div>
+    </div>
+    <div class="deck-footer"><span>Interfaces</span><span class="slide-number" data-current="19" data-total="46"></span></div>
+    <div class="notes">Recuerda el límite de AHCI: una cola. Es una de las razones por las que nació NVMe.</div>
+  </section>
+
+  <section class="slide" data-title="NVMe y PCIe: el camino de los datos">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">HDD</li><li class="done">SSD y flash</li><li class="current">Interfaces</li><li class="">Montaje</li><li class="">Particiones</li><li class="">RAID y copias</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">INTERFACES</p>
+      <h2 class="h2 mt-s">NVMe y PCIe: el camino de los datos</h2>
+      <div class="split mt-m"><div><ul><li><b>NVMe</b> es el <b>protocolo</b>. <b>PCIe</b> es el <b>bus</b> por el que viaja.</li><li>Usa normalmente <b>4 líneas</b> (x4).</li><li>Hasta unas <b>64.000 colas</b>, frente a la única cola de AHCI.</li><li>Se salta el controlador SATA del chipset: <b>menos latencia</b>.</li></ul></div><div><figure class="image-card big"><img src="../teoria/assets/almacenamiento/ruta_sata_vs_nvme.svg" alt="Camino de los datos de un SSD SATA frente a un SSD NVMe"><figcaption>SATA pasa por el chipset; NVMe va directo por líneas PCIe.</figcaption></figure></div></div>
+    </div>
+    <div class="deck-footer"><span>Interfaces</span><span class="slide-number" data-current="20" data-total="46"></span></div>
+    <div class="notes">Aclara la pregunta típica: NVMe es protocolo, no una tecnología de memoria.</div>
+  </section>
+
+  <section class="slide" data-title="Velocidad de PCIe por generación">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">HDD</li><li class="done">SSD y flash</li><li class="current">Interfaces</li><li class="">Montaje</li><li class="">Particiones</li><li class="">RAID y copias</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">INTERFACES</p>
+      <h2 class="h2 mt-s">Velocidad de PCIe por generación</h2>
+      <table class="tbl mt-m"><thead><tr><th>Generación</th><th>Transferencias por línea</th><th>Por línea (un sentido)</th><th>Enlace x4 (un sentido)</th></tr></thead><tbody><tr><td>PCIe 3.0</td><td>8 GT/s</td><td>Unos 0,98 GB/s</td><td>Unos 3,9 GB/s</td></tr><tr><td>PCIe 4.0</td><td>16 GT/s</td><td>Unos 1,97 GB/s</td><td>Unos 7,9 GB/s</td></tr><tr><td>PCIe 5.0</td><td>32 GT/s</td><td>Unos 3,94 GB/s</td><td>Unos 15,8 GB/s</td></tr></tbody></table><div class="callout"><b>Idea clave.</b> Cada generación <b>duplica</b> el ancho de banda. Una unidad PCIe 4.0 en una ranura PCIe 3.0 funciona, pero se limita a la velocidad de la ranura.</div>
+    </div>
+    <div class="deck-footer"><span>Interfaces</span><span class="slide-number" data-current="21" data-total="46"></span></div>
+    <div class="notes">Valores por sentido con codificación 128b/130b; algunas fuentes suman ambos sentidos y dan el doble.</div>
+  </section>
+
+  <section class="slide" data-title="Error típico: M.2 no significa NVMe">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">HDD</li><li class="done">SSD y flash</li><li class="current">Interfaces</li><li class="">Montaje</li><li class="">Particiones</li><li class="">RAID y copias</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">INTERFACES</p>
+      <h2 class="h2 mt-s">Error típico: M.2 no significa NVMe</h2>
+      <div class="split mt-m"><div><ul><li><b>M.2</b> es solo la <b>forma</b> de la tarjeta y su conector.</li><li>Un SSD M.2 puede ser <b>SATA</b> (AHCI) o <b>NVMe</b> (PCIe).</li><li>Dos SSD M.2 iguales por fuera pueden rendir <b>muy distinto</b>.</li><li>Mira siempre la <b>ficha técnica</b> del modelo.</li><li><b>mSATA</b>: formato legado, anterior al M.2 (conector parecido, <b>no compatible</b>).</li></ul></div><div><figure class="image-card big"><img src="../teoria/assets/almacenamiento/m2_vs_msata.jpg" alt="Fotografía de un SSD mSATA junto a un SSD M.2"><figcaption>SSD mSATA y SSD M.2. Foto: Anand Lal Shimpi, CC BY-SA 4.0.</figcaption></figure></div></div>
+    </div>
+    <div class="deck-footer"><span>Interfaces</span><span class="slide-number" data-current="22" data-total="46"></span></div>
+    <div class="notes">Es el error más habitual del alumnado. Pregunta: «¿Un M.2 es siempre más rápido que un SATA?».</div>
+  </section>
+
+  <section class="slide" data-title="Formatos M.2: tamaños y keys">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">HDD</li><li class="done">SSD y flash</li><li class="current">Interfaces</li><li class="">Montaje</li><li class="">Particiones</li><li class="">RAID y copias</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">INTERFACES</p>
+      <h2 class="h2 mt-s">Formatos M.2: tamaños y keys</h2>
+      <div class="split mt-m"><div><table class="tbl mt-m"><thead><tr><th>Key</th><th>Compatibilidad típica</th></tr></thead><tbody><tr><td><b>M</b></td><td>NVMe (PCIe x4), también SATA</td></tr><tr><td><b>B</b></td><td>SATA o NVMe PCIe x2</td></tr><tr><td><b>B+M</b></td><td>SATA o NVMe PCIe x2 (encaja en ambos)</td></tr></tbody></table><div class="callout"><b>Longitudes.</b> 2280 son 22 mm de ancho por 80 mm de largo. Es el más habitual en sobremesa. Existen 2230, 2242, 2260 y 22110.</div></div><div><figure class="image-card big"><img src="../teoria/assets/almacenamiento/m2_2230_microsd.jpg" alt="SSD M.2 2230 junto a una tarjeta microSD para comparar su tamaño"><figcaption>M.2 2230 junto a una microSD. Foto: Phiarc, CC BY-SA 4.0.</figcaption></figure></div></div>
+    </div>
+    <div class="deck-footer"><span>Interfaces</span><span class="slide-number" data-current="23" data-total="46"></span></div>
+    <div class="notes">Las muescas (keys) impiden insertar una unidad en un zócalo incompatible, pero B+M encaja en ambos.</div>
+  </section>
+
+  <section class="slide" data-title="Otros formatos NVMe: U.2 y tarjeta PCIe">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">HDD</li><li class="done">SSD y flash</li><li class="current">Interfaces</li><li class="">Montaje</li><li class="">Particiones</li><li class="">RAID y copias</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">INTERFACES</p>
+      <h2 class="h2 mt-s">Otros formatos NVMe: U.2 y tarjeta PCIe</h2>
+      <div class="split mt-m"><div><ul><li><b>U.2</b>: formato 2.5" con NVMe por cable, en entornos profesionales.</li><li><b>Tarjeta PCIe</b>: el SSD va en una ranura de expansión, útil si no hay M.2 libre.</li><li>Con tarjetas adaptadoras se puede <b>bifurcar</b> una ranura x16 en varios x4.</li><li><b>NVMe-oF</b>: NVMe sobre red, en centros de datos (ampliación).</li></ul></div><div><figure class="image-card big"><img src="../teoria/assets/almacenamiento/nvme_tarjeta_pcie.jpg" alt="SSD NVMe en formato de tarjeta de expansión PCIe"><figcaption>SSD NVMe en tarjeta PCIe. Foto: Dmitry Nosachev, CC BY-SA 4.0.</figcaption></figure></div></div>
+    </div>
+    <div class="deck-footer"><span>Interfaces</span><span class="slide-number" data-current="24" data-total="46"></span></div>
+    <div class="notes">Estos formatos aparecen sobre todo en servidores y estaciones de trabajo.</div>
+  </section>
+
+  <section class="slide" data-title="Almacenamiento externo: USB y Thunderbolt">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">HDD</li><li class="done">SSD y flash</li><li class="current">Interfaces</li><li class="">Montaje</li><li class="">Particiones</li><li class="">RAID y copias</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">INTERFACES</p>
+      <h2 class="h2 mt-s">Almacenamiento externo: USB y Thunderbolt</h2>
+      <table class="tbl mt-m"><thead><tr><th>Estándar</th><th>Enlace</th><th>Velocidad real aprox. de un SSD</th></tr></thead><tbody><tr><td>USB 3.2 Gen 1 (USB 3.0)</td><td>5 Gb/s</td><td>Unos 400-500 MB/s</td></tr><tr><td>USB 3.2 Gen 2</td><td>10 Gb/s</td><td>Unos 900-1.000 MB/s</td></tr><tr><td>USB 3.2 Gen 2x2</td><td>20 Gb/s</td><td>Unos 1.800 MB/s</td></tr><tr><td>USB4 / Thunderbolt 3 y 4</td><td>40 Gb/s</td><td>Hasta unos 2.800 MB/s</td></tr><tr><td>USB4 v2 / Thunderbolt 5</td><td>80 Gb/s</td><td>Unos 5.000-6.000 MB/s</td></tr></tbody></table><div class="callout"><b>Cuello de botella.</b> Manda el más lento de los tres: <b>puerto</b>, <b>cable</b> o <b>caja</b>. Las cifras reales son orientativas.</div>
+    </div>
+    <div class="deck-footer"><span>Interfaces</span><span class="slide-number" data-current="25" data-total="46"></span></div>
+    <div class="notes">Fuentes: Tom's Hardware y TechRadar (indicadas en los apuntes).</div>
+  </section>
+
+  <section class="slide" data-title="Interfaz, formato y protocolo">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">HDD</li><li class="done">SSD y flash</li><li class="current">Interfaces</li><li class="">Montaje</li><li class="">Particiones</li><li class="">RAID y copias</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">INTERFACES</p>
+      <h2 class="h2 mt-s">Interfaz, formato y protocolo</h2>
+      <table class="tbl mt-m"><thead><tr><th>Dispositivo</th><th>Formato</th><th>Interfaz</th><th>Protocolo</th></tr></thead><tbody><tr><td>HDD de sobremesa</td><td>3.5"</td><td>SATA</td><td>AHCI</td></tr><tr><td>SSD SATA</td><td>2.5"</td><td>SATA</td><td>AHCI</td></tr><tr><td>SSD M.2 SATA</td><td>M.2 (key B+M o B)</td><td>SATA</td><td>AHCI</td></tr><tr><td>SSD M.2 NVMe</td><td>M.2 (key M)</td><td>PCIe x4</td><td>NVMe</td></tr><tr><td>SSD de servidor</td><td>U.2</td><td>PCIe x4</td><td>NVMe</td></tr><tr><td>SSD portátil</td><td>Caja externa</td><td>USB / Thunderbolt</td><td>UASP o NVMe</td></tr><tr><td>Disco de servidor</td><td>2.5" o 3.5"</td><td>SAS</td><td>SCSI</td></tr></tbody></table>
+    </div>
+    <div class="deck-footer"><span>Interfaces</span><span class="slide-number" data-current="26" data-total="46"></span></div>
+    <div class="notes">Usa esta tabla para repasar: tapa una columna y pide que la deduzcan.</div>
+  </section>
+
+  <section class="slide" data-title="Antes de tocar nada: precauciones">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">HDD</li><li class="done">SSD y flash</li><li class="done">Interfaces</li><li class="current">Montaje</li><li class="">Particiones</li><li class="">RAID y copias</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">MONTAJE</p>
+      <h2 class="h2 mt-s">Antes de tocar nada: precauciones</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>Desconecta</h4><div class="dim sm"><p>Apaga el equipo y <b>desconecta de la corriente</b>.</p></div></div><div class="concept-box compact"><h4>Descarga la estática</h4><div class="dim sm"><p>Usa una <b>pulsera antiestática</b> o toca la carcasa metálica (<b>ESD</b>).</p></div></div><div class="concept-box compact"><h4>Manipula con cuidado</h4><div class="dim sm"><p>Sujeta la unidad por los <b>bordes</b>, sin tocar chips ni contactos.</p></div></div><div class="concept-box compact"><h4>No fuerces</h4><div class="dim sm"><p>Si un conector no entra, revisa la <b>orientación y la muesca</b>.</p></div></div></div>
+    </div>
+    <div class="deck-footer"><span>Montaje</span><span class="slide-number" data-current="27" data-total="46"></span></div>
+    <div class="notes">Insiste en la ESD: un SSD puede dañarse sin que se note a simple vista.</div>
+  </section>
+
+  <section class="slide" data-title="Cómo se monta cada formato">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">HDD</li><li class="done">SSD y flash</li><li class="done">Interfaces</li><li class="current">Montaje</li><li class="">Particiones</li><li class="">RAID y copias</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">MONTAJE</p>
+      <h2 class="h2 mt-s">Cómo se monta cada formato</h2>
+      <div class="card-grid mt-m c3"><div class="concept-box compact"><h4>HDD 3.5"</h4><div class="dim sm"><ul><li>Bahía de 3.5" con <b>cuatro tornillos</b> o raíles.</li><li>Cable SATA de <b>datos</b> y de <b>alimentación</b>.</li><li>Deja espacio para el aire.</li></ul></div></div><div class="concept-box compact"><h4>SSD 2.5"</h4><div class="dim sm"><ul><li>Bahía de 2.5" o de 3.5" con <b>adaptador</b>.</li><li>Mismos dos cables que el HDD.</li><li>No le afectan las vibraciones.</li></ul></div></div><div class="concept-box compact"><h4>SSD M.2</h4><div class="dim sm"><ul><li>Se inserta en <b>ángulo</b> y se fija con <b>un tornillo</b>.</li><li>Coloca el <b>separador</b> según la longitud.</li><li>No necesita cables.</li></ul></div></div></div>
+    </div>
+    <div class="deck-footer"><span>Montaje</span><span class="slide-number" data-current="28" data-total="46"></span></div>
+    <div class="notes">Si hay taller, haz una demostración con tres unidades reales y una placa abierta.</div>
+  </section>
+
+  <section class="slide" data-title="Temperatura: disipadores y throttling">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">HDD</li><li class="done">SSD y flash</li><li class="done">Interfaces</li><li class="current">Montaje</li><li class="">Particiones</li><li class="">RAID y copias</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">MONTAJE</p>
+      <h2 class="h2 mt-s">Temperatura: disipadores y throttling</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>Throttling</h4><div class="dim sm"><p>Si el SSD se calienta demasiado, el controlador <b>reduce la velocidad</b> para protegerse.</p></div></div><div class="concept-box compact"><h4>Disipador M.2</h4><div class="dim sm"><p>Placa metálica con <b>thermal pad</b> que ayuda a mantener el rendimiento sostenido.</p></div></div><div class="concept-box compact"><h4>Ventilación de la caja</h4><div class="dim sm"><p>Flujo de aire suficiente, sobre todo con varios HDD.</p></div></div><div class="concept-box compact"><h4>Espacio libre</h4><div class="dim sm"><p>Un SSD <b>casi lleno</b> rinde menos: conviene dejar espacio libre.</p></div></div></div>
+    </div>
+    <div class="deck-footer"><span>Montaje</span><span class="slide-number" data-current="29" data-total="46"></span></div>
+    <div class="notes">Los SSD PCIe 4.0 y 5.0 se calientan bastante; muchas placas incluyen disipador de serie.</div>
+  </section>
+
+  <section class="slide" data-title="Compatibilidad en la placa base">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">HDD</li><li class="done">SSD y flash</li><li class="done">Interfaces</li><li class="current">Montaje</li><li class="">Particiones</li><li class="">RAID y copias</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">MONTAJE</p>
+      <h2 class="h2 mt-s">Compatibilidad en la placa base</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>Líneas PCIe: CPU frente a chipset</h4><div class="dim sm"><p>Las de la <b>CPU</b> tienen menos latencia. Las del <b>chipset</b> comparten el enlace con USB, red y otros.</p></div></div><div class="concept-box compact"><h4>Bifurcación</h4><div class="dim sm"><p>La ranura de la gráfica puede repartirse: <b>x16 → x8/x8</b>, o x4/x4/x4/x4 con una tarjeta adaptadora.</p></div></div><div class="concept-box compact"><h4>SATA que se desactivan</h4><div class="dim sm"><p>En muchas placas, ciertos zócalos <b>M.2</b> apagan uno o varios puertos <b>SATA</b>.</p></div></div><div class="concept-box compact"><h4>Regla de oro</h4><div class="dim sm"><p><b>Lee siempre el manual de la placa</b>: qué acepta cada zócalo, longitud máxima y puertos afectados.</p></div></div></div>
+    </div>
+    <div class="deck-footer"><span>Montaje</span><span class="slide-number" data-current="30" data-total="46"></span></div>
+    <div class="notes">Pon como ejemplo una placa real y busca en su manual la tabla de compatibilidades M.2/SATA.</div>
+  </section>
+
+  <section class="slide" data-title="MBR frente a GPT">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">HDD</li><li class="done">SSD y flash</li><li class="done">Interfaces</li><li class="done">Montaje</li><li class="current">Particiones</li><li class="">RAID y copias</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">PARTICIONES</p>
+      <h2 class="h2 mt-s">MBR frente a GPT</h2>
+      <table class="tbl mt-m"><thead><tr><th>Característica</th><th>MBR (legado)</th><th>GPT (moderno)</th></tr></thead><tbody><tr><td>Tamaño máximo de disco</td><td>2 TB</td><td>Prácticamente ilimitado</td></tr><tr><td>Particiones</td><td>4 primarias (o 3 + 1 extendida)</td><td>Hasta 128 en Windows</td></tr><tr><td>Firmware</td><td>BIOS (Legacy)</td><td>UEFI</td></tr><tr><td>Protección</td><td>Una sola copia de la tabla</td><td>Copia de seguridad al final del disco</td></tr></tbody></table><div class="callout"><b>Arranque.</b> Para instalar <b>Windows en modo UEFI</b> el disco debe ser <b>GPT</b>. Con BIOS Legacy se usa MBR.</div>
+    </div>
+    <div class="deck-footer"><span>Particiones</span><span class="slide-number" data-current="31" data-total="46"></span></div>
+    <div class="notes">Relaciona con la unidad de CMOS y UEFI.</div>
+  </section>
+
+  <section class="slide" data-title="Tipos de partición">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">HDD</li><li class="done">SSD y flash</li><li class="done">Interfaces</li><li class="done">Montaje</li><li class="current">Particiones</li><li class="">RAID y copias</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">PARTICIONES</p>
+      <h2 class="h2 mt-s">Tipos de partición</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>Primaria</h4><div class="dim sm"><p>De arranque o de datos. En MBR solo puede haber <b>cuatro</b>.</p></div></div><div class="concept-box compact"><h4>Extendida y lógicas</h4><div class="dim sm"><p>Contenedor que permite crear <b>particiones lógicas</b> (solo MBR).</p></div></div><div class="concept-box compact"><h4>EFI (ESP)</h4><div class="dim sm"><p>Pequeña partición con los <b>archivos de arranque</b> en sistemas UEFI.</p></div></div><div class="concept-box compact"><h4>Recuperación</h4><div class="dim sm"><p>Contiene herramientas para <b>restaurar el sistema</b>.</p></div></div></div>
+    </div>
+    <div class="deck-footer"><span>Particiones</span><span class="slide-number" data-current="32" data-total="46"></span></div>
+    <div class="notes">Muestra la herramienta Administración de discos de Windows para identificarlas.</div>
+  </section>
+
+  <section class="slide" data-title="Sistemas de archivos">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">HDD</li><li class="done">SSD y flash</li><li class="done">Interfaces</li><li class="done">Montaje</li><li class="current">Particiones</li><li class="">RAID y copias</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">PARTICIONES</p>
+      <h2 class="h2 mt-s">Sistemas de archivos</h2>
+      <table class="tbl mt-m"><thead><tr><th>Sistema</th><th>Uso principal</th><th>Observaciones</th></tr></thead><tbody><tr><td><b>FAT32</b></td><td>USB, tarjetas SD, partición EFI</td><td>Muy compatible; archivos de hasta 4 GB</td></tr><tr><td><b>exFAT</b></td><td>USB y discos externos</td><td>Sin límite de 4 GB; Windows, macOS y Linux moderno</td></tr><tr><td><b>NTFS</b></td><td>Windows</td><td>Permisos, cifrado, compresión; macOS solo lo lee</td></tr><tr><td><b>ext4</b></td><td>Linux</td><td>Estándar en muchas distribuciones</td></tr><tr><td><b>APFS</b></td><td>macOS e iOS</td><td>Optimizado para SSD; entorno Apple</td></tr><tr><td><b>ReFS</b></td><td>Windows (servidores)</td><td>Resiliencia frente a corrupción de datos</td></tr></tbody></table>
+    </div>
+    <div class="deck-footer"><span>Particiones</span><span class="slide-number" data-current="33" data-total="46"></span></div>
+    <div class="notes">Deja claro que el sistema de archivos se elige al formatear y condiciona la compatibilidad.</div>
+  </section>
+
+  <section class="slide" data-title="¿Qué sistema de archivos elijo?">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">HDD</li><li class="done">SSD y flash</li><li class="done">Interfaces</li><li class="done">Montaje</li><li class="current">Particiones</li><li class="">RAID y copias</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">PARTICIONES</p>
+      <h2 class="h2 mt-s">¿Qué sistema de archivos elijo?</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>Disco del sistema en Windows</h4><div class="dim sm"><p><b>NTFS</b></p></div></div><div class="concept-box compact"><h4>Pendrive entre Windows, macOS y Linux</h4><div class="dim sm"><p><b>exFAT</b></p></div></div><div class="concept-box compact"><h4>Dispositivo antiguo que solo reconoce FAT</h4><div class="dim sm"><p><b>FAT32</b> (archivos de menos de 4 GB)</p></div></div><div class="concept-box compact"><h4>Sistema en Linux</h4><div class="dim sm"><p><b>ext4</b></p></div></div></div>
+    </div>
+    <div class="deck-footer"><span>Particiones</span><span class="slide-number" data-current="34" data-total="46"></span></div>
+    <div class="notes">Plantea casos prácticos: cámara, televisor, consola, disco externo para Mac y PC.</div>
+  </section>
+
+  <section class="slide" data-title="RAID: varios discos como uno">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">HDD</li><li class="done">SSD y flash</li><li class="done">Interfaces</li><li class="done">Montaje</li><li class="done">Particiones</li><li class="current">RAID y copias</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">RAID Y COPIAS</p>
+      <h2 class="h2 mt-s">RAID: varios discos como uno</h2>
+      <table class="tbl mt-m"><thead><tr><th>Nivel</th><th>Discos mín.</th><th>Qué hace</th><th>Tolera fallos</th><th>Capacidad útil</th></tr></thead><tbody><tr><td><b>RAID 0</b></td><td>2</td><td>Reparte los datos (striping)</td><td>0</td><td>Suma de todos</td></tr><tr><td><b>RAID 1</b></td><td>2</td><td>Espejo (mirror)</td><td>Todos menos uno</td><td>Un disco</td></tr><tr><td><b>RAID 5</b></td><td>3</td><td>Reparto con una paridad</td><td>1</td><td>N − 1 discos</td></tr><tr><td><b>RAID 6</b></td><td>4</td><td>Reparto con dos paridades</td><td>2</td><td>N − 2 discos</td></tr><tr><td><b>RAID 10</b></td><td>4</td><td>Espejos repartidos (1+0)</td><td>1 por par</td><td>La mitad</td></tr><tr><td><b>JBOD</b></td><td>1</td><td>Discos unidos sin redundancia</td><td>0</td><td>Suma de todos</td></tr></tbody></table>
+    </div>
+    <div class="deck-footer"><span>RAID y copias</span><span class="slide-number" data-current="35" data-total="46"></span></div>
+    <div class="notes">RAID por hardware (controladora dedicada) frente a RAID por software (sistema operativo: espacios de almacenamiento, mdadm).</div>
+  </section>
+
+  <section class="slide" data-title="RAID no es una copia de seguridad">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">HDD</li><li class="done">SSD y flash</li><li class="done">Interfaces</li><li class="done">Montaje</li><li class="done">Particiones</li><li class="current">RAID y copias</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">RAID Y COPIAS</p>
+      <h2 class="h2 mt-s">RAID no es una copia de seguridad</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>Qué da RAID</h4><div class="dim sm"><p><b>Disponibilidad</b>: el servicio sigue si falla un disco.</p></div></div><div class="concept-box compact"><h4>Qué no da</h4><div class="dim sm"><p>No protege de <b>borrados accidentales</b>, virus, ransomware ni fallos de la controladora.</p></div></div></div><div class="callout"><b>Ejemplo.</b> Si borras un archivo en un RAID 1, se borra en <b>todos</b> los discos.</div><div class="rule321 mt-m"><span>3 copias</span><span>2 medios distintos</span><span>1 fuera de la ubicación</span></div>
+    </div>
+    <div class="deck-footer"><span>RAID y copias</span><span class="slide-number" data-current="36" data-total="46"></span></div>
+    <div class="notes">La regla 3-2-1 es la base de cualquier plan de copias.</div>
+  </section>
+
+  <section class="slide" data-title="Tipos de copia de seguridad">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">HDD</li><li class="done">SSD y flash</li><li class="done">Interfaces</li><li class="done">Montaje</li><li class="done">Particiones</li><li class="current">RAID y copias</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">RAID Y COPIAS</p>
+      <h2 class="h2 mt-s">Tipos de copia de seguridad</h2>
+      <table class="tbl mt-m"><thead><tr><th>Tipo</th><th>Qué copia</th><th>Ventaja</th><th>Inconveniente</th></tr></thead><tbody><tr><td><b>Completa</b></td><td>Todo</td><td>Restauración sencilla</td><td>Lenta y ocupa más</td></tr><tr><td><b>Incremental</b></td><td>Cambios desde la última copia</td><td>Muy rápida y ligera</td><td>Restaurar exige toda la cadena</td></tr><tr><td><b>Diferencial</b></td><td>Cambios desde la última completa</td><td>Restauración más sencilla</td><td>Crece hasta la siguiente completa</td></tr></tbody></table><div class="card-grid mt-m"><div class="concept-box compact"><h4>Snapshot</h4><div class="dim sm"><p>«Foto» del sistema en un instante. Útil para volver atrás, pero <b>no sustituye</b> a la copia.</p></div></div><div class="concept-box compact"><h4>Sincronizar ≠ copiar</h4><div class="dim sm"><p>Sincronizar mantiene dos sitios <b>iguales</b>: un borrado también se propaga.</p></div></div></div>
+    </div>
+    <div class="deck-footer"><span>RAID y copias</span><span class="slide-number" data-current="37" data-total="46"></span></div>
+    <div class="notes">Dibuja en la pizarra una semana de copias con cada tipo.</div>
+  </section>
+
+  <section class="slide" data-title="NAS, SAN, DAS y nube">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">HDD</li><li class="done">SSD y flash</li><li class="done">Interfaces</li><li class="done">Montaje</li><li class="done">Particiones</li><li class="current">RAID y copias</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">RAID Y COPIAS</p>
+      <h2 class="h2 mt-s">NAS, SAN, DAS y nube</h2>
+      <table class="tbl mt-m"><thead><tr><th>Sistema</th><th>Qué es</th><th>Acceso</th><th>Uso típico</th></tr></thead><tbody><tr><td><b>DAS</b></td><td>Conectado directamente a un equipo</td><td>Bloques (USB, SATA, SAS)</td><td>Disco externo o interno</td></tr><tr><td><b>NAS</b></td><td>Dispositivo en red que comparte carpetas</td><td>Archivos (SMB, NFS)</td><td>Casa y pymes</td></tr><tr><td><b>SAN</b></td><td>Red dedicada que ofrece bloques</td><td>Bloques (iSCSI, Fibre Channel)</td><td>Centros de datos</td></tr><tr><td><b>Nube</b></td><td>Almacenamiento por Internet</td><td>Archivos u objetos</td><td>Copias externas y colaboración</td></tr></tbody></table>
+    </div>
+    <div class="deck-footer"><span>RAID y copias</span><span class="slide-number" data-current="38" data-total="46"></span></div>
+    <div class="notes">Un NAS doméstico encaja perfectamente como práctica de la unidad.</div>
+  </section>
+
+  <section class="slide" data-title="S.M.A.R.T.: la salud del disco">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">HDD</li><li class="done">SSD y flash</li><li class="done">Interfaces</li><li class="done">Montaje</li><li class="done">Particiones</li><li class="done">RAID y copias</li><li class="current">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">MANTENIMIENTO</p>
+      <h2 class="h2 mt-s">S.M.A.R.T.: la salud del disco</h2>
+      <table class="tbl mt-m"><thead><tr><th>Atributo</th><th>Qué indica</th><th>Señal de alarma</th></tr></thead><tbody><tr><td>Reallocated Sector Count</td><td>Sectores defectuosos reasignados</td><td>Valor que sube</td></tr><tr><td>Current Pending Sector</td><td>Sectores inestables pendientes</td><td>Cualquier valor mayor que 0</td></tr><tr><td>Temperature</td><td>Temperatura del disco</td><td>Valores altos y sostenidos</td></tr><tr><td>Power-On Hours</td><td>Horas de funcionamiento</td><td>Referencia de edad</td></tr><tr><td>UDMA CRC Error Count</td><td>Errores de transmisión</td><td>Suele indicar un cable defectuoso</td></tr><tr><td>Percentage Used / Wear Leveling</td><td>Desgaste del SSD</td><td>Valor cercano al 100 %</td></tr></tbody></table>
+    </div>
+    <div class="deck-footer"><span>Mantenimiento</span><span class="slide-number" data-current="39" data-total="46"></span></div>
+    <div class="notes">Proyecta CrystalDiskInfo con un disco real si es posible.</div>
+  </section>
+
+  <section class="slide" data-title="Herramientas habituales">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">HDD</li><li class="done">SSD y flash</li><li class="done">Interfaces</li><li class="done">Montaje</li><li class="done">Particiones</li><li class="done">RAID y copias</li><li class="current">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">MANTENIMIENTO</p>
+      <h2 class="h2 mt-s">Herramientas habituales</h2>
+      <table class="tbl mt-m"><thead><tr><th>Herramienta</th><th>Sistema</th><th>Para qué sirve</th></tr></thead><tbody><tr><td><b>CrystalDiskInfo</b></td><td>Windows</td><td>Ver S.M.A.R.T. y temperatura</td></tr><tr><td><b>smartctl</b> (smartmontools)</td><td>Linux, Windows, macOS</td><td>Consultar S.M.A.R.T. por terminal</td></tr><tr><td><b>GParted</b></td><td>Linux</td><td>Gestionar particiones de forma gráfica</td></tr><tr><td><b>diskpart</b></td><td>Windows</td><td>Gestionar discos y particiones por terminal</td></tr><tr><td><b>chkdsk</b></td><td>Windows</td><td>Comprobar y reparar el sistema de archivos</td></tr><tr><td><b>fsck</b></td><td>Linux</td><td>Comprobar y reparar el sistema de archivos</td></tr></tbody></table>
+    </div>
+    <div class="deck-footer"><span>Mantenimiento</span><span class="slide-number" data-current="40" data-total="46"></span></div>
+    <div class="notes">Anuncia que muchas de estas herramientas se practican en el laboratorio.</div>
+  </section>
+
+  <section class="slide" data-title="Diagnóstico de fallos">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">HDD</li><li class="done">SSD y flash</li><li class="done">Interfaces</li><li class="done">Montaje</li><li class="done">Particiones</li><li class="done">RAID y copias</li><li class="current">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">MANTENIMIENTO</p>
+      <h2 class="h2 mt-s">Diagnóstico de fallos</h2>
+      <table class="tbl mt-m"><thead><tr><th>Síntoma</th><th>Causas probables</th><th>Qué comprobar</th></tr></thead><tbody><tr><td>El disco no aparece</td><td>Cable flojo, puerto desactivado, M.2 incompatible</td><td>Reconectar, probar otro cable o puerto, revisar UEFI y manual</td></tr><tr><td>Ruidos (clics, chirridos)</td><td>Fallo mecánico en un HDD</td><td>Apagar y hacer copia cuanto antes</td></tr><tr><td>Sectores defectuosos</td><td>Desgaste o daño de la superficie</td><td>S.M.A.R.T., chkdsk o fsck</td></tr><tr><td>Sobrecalentamiento</td><td>Poca ventilación o sin disipador</td><td>Mejorar refrigeración, disipador M.2</td></tr><tr><td>Errores S.M.A.R.T.</td><td>Fallo inminente</td><td>Copia inmediata y sustitución</td></tr><tr><td>Velocidad baja</td><td>Throttling, SSD lleno, puerto o cable limitante</td><td>Temperatura, espacio libre y estándar del puerto</td></tr></tbody></table>
+    </div>
+    <div class="deck-footer"><span>Mantenimiento</span><span class="slide-number" data-current="41" data-total="46"></span></div>
+    <div class="notes">Es un buen momento para plantear averías simuladas en el taller.</div>
+  </section>
+
+  <section class="slide" data-title="Borrado seguro, firmware y desfragmentación">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">HDD</li><li class="done">SSD y flash</li><li class="done">Interfaces</li><li class="done">Montaje</li><li class="done">Particiones</li><li class="done">RAID y copias</li><li class="current">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">MANTENIMIENTO</p>
+      <h2 class="h2 mt-s">Borrado seguro, firmware y desfragmentación</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>Borrado seguro</h4><div class="dim sm"><p>Elimina los datos antes de reutilizar o desechar. En SSD se usa <b>Secure Erase / Sanitize</b>: formatear <b>no basta</b>.</p></div></div><div class="concept-box compact"><h4>Firmware</h4><div class="dim sm"><p>Puede corregir errores y mejorar la estabilidad. <b>Copia previa</b> y sin cortar la alimentación.</p></div></div><div class="concept-box compact"><h4>Desfragmentar</h4><div class="dim sm"><p>Solo en <b>HDD</b>. En SSD no mejora nada y añade escrituras.</p></div></div><div class="concept-box compact"><h4>Cifrado en reposo</h4><div class="dim sm"><p><b>BitLocker</b> (Windows), <b>LUKS</b> (Linux) y <b>FileVault</b> (macOS). Guarda la clave de recuperación.</p></div></div></div>
+    </div>
+    <div class="deck-footer"><span>Mantenimiento</span><span class="slide-number" data-current="42" data-total="46"></span></div>
+    <div class="notes">Recuerda que reciclar un disco sin borrarlo expone datos personales.</div>
+  </section>
+
+  <section class="slide" data-title="¿Qué almacenamiento elijo?">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">HDD</li><li class="done">SSD y flash</li><li class="done">Interfaces</li><li class="done">Montaje</li><li class="done">Particiones</li><li class="done">RAID y copias</li><li class="done">Mantenimiento</li><li class="current">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">CIERRE</p>
+      <h2 class="h2 mt-s">¿Qué almacenamiento elijo?</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>Sistema + aplicaciones + máquinas virtuales</h4><div class="dim sm"><p><b>SSD NVMe</b> si la placa lo permite.</p></div></div><div class="concept-box compact"><h4>Equipo antiguo o presupuesto ajustado</h4><div class="dim sm"><p><b>SSD SATA</b>: gran salto frente a un HDD.</p></div></div><div class="concept-box compact"><h4>Muchos TB baratos (multimedia, copias)</h4><div class="dim sm"><p><b>HDD</b>.</p></div></div><div class="concept-box compact"><h4>Transporte o cámaras</h4><div class="dim sm"><p><b>USB o SD</b> con la clase adecuada.</p></div></div></div><div class="callout"><b>Criterio.</b> Comprueba siempre la compatibilidad de la placa antes de comprar.</div>
+    </div>
+    <div class="deck-footer"><span>Cierre</span><span class="slide-number" data-current="43" data-total="46"></span></div>
+    <div class="notes">Pide que justifiquen cada elección con una característica concreta.</div>
+  </section>
+
+  <section class="slide" data-title="Para saber más">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">HDD</li><li class="done">SSD y flash</li><li class="done">Interfaces</li><li class="done">Montaje</li><li class="done">Particiones</li><li class="done">RAID y copias</li><li class="done">Mantenimiento</li><li class="current">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">CIERRE</p>
+      <h2 class="h2 mt-s">Para saber más</h2>
+      <div class="card-grid mt-m c3"><div class="concept-box compact"><h4>Móviles y equipos económicos</h4><div class="dim sm"><ul><li><b>eMMC</b>: flash soldada, barata y más lenta.</li><li><b>UFS</b>: más rápida, en móviles actuales.</li></ul></div></div><div class="concept-box compact"><h4>Tendencias</h4><div class="dim sm"><ul><li><b>PCIe 5.0 y 6.0</b>, <b>NVMe 2.0</b> y <b>CXL</b>.</li><li><b>USB4 v2</b> y <b>Thunderbolt 5</b>.</li><li><b>QLC y PLC</b>.</li><li><b>HAMR y MAMR</b> en HDD.</li></ul></div></div><div class="concept-box compact"><h4>Sostenibilidad</h4><div class="dim sm"><ul><li>Los SSD consumen menos que los HDD.</li><li>Un disco retirado es <b>residuo electrónico</b> (RAEE).</li><li>Haz borrado seguro antes de reciclar.</li></ul></div></div></div>
+    </div>
+    <div class="deck-footer"><span>Cierre</span><span class="slide-number" data-current="44" data-total="46"></span></div>
+    <div class="notes">Apartado de ampliación; no es imprescindible para la evaluación.</div>
+  </section>
+
+  <section class="slide" data-title="Preguntas de repaso">
+    <aside class="sidebar"><div class="brand">U06</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">HDD</li><li class="done">SSD y flash</li><li class="done">Interfaces</li><li class="done">Montaje</li><li class="done">Particiones</li><li class="done">RAID y copias</li><li class="done">Mantenimiento</li><li class="current">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">CIERRE</p>
+      <h2 class="h2 mt-s">Preguntas de repaso</h2>
+      <div class="exercise"><ol class="q"><li>¿Por qué un HDD es mucho más lento que un SSD en acceso aleatorio?</li><li>¿Qué diferencia hay entre M.2 y NVMe?</li><li>¿Por qué un SSD QLC se desgasta antes que uno SLC?</li><li>¿Cuándo usarías MBR y cuándo GPT?</li><li>¿Por qué RAID 1 no sustituye a una copia de seguridad?</li><li>Un disco ha dejado de aparecer en el equipo: ¿qué comprobarías primero?</li><li>¿Qué significa la regla 3-2-1?</li></ol></div>
+    </div>
+    <div class="deck-footer"><span>Cierre</span><span class="slide-number" data-current="45" data-total="46"></span></div>
+    <div class="notes">Pueden resolverse por parejas y ponerse en común. Las respuestas están en los apuntes.</div>
+  </section>
+
+  <section class="slide full" data-title="Qué debes llevarte">
+    
+    
+      <p class="kicker">CIERRE</p>
+      <h1 class="h1 mt-s">Qué debes llevarte.</h1>
+      <div class="summary-strip s5"><div class="concept-box"><h4>Tecnologías</h4><p class="dim sm">HDD magnético y mecánico; SSD con memoria flash NAND; óptico, cinta y flash extraíble.</p></div><div class="concept-box"><h4>Rendimiento</h4><p class="dim sm">Mira la latencia y el acceso aleatorio, no solo los MB/s.</p></div><div class="concept-box"><h4>Interfaces</h4><p class="dim sm">Formato (M.2), interfaz (SATA o PCIe) y protocolo (AHCI o NVMe) son cosas distintas.</p></div><div class="concept-box"><h4>Datos</h4><p class="dim sm">Particiona con GPT, elige bien el sistema de archivos y usa la regla 3-2-1.</p></div><div class="concept-box"><h4>Mantenimiento</h4><p class="dim sm">Vigila S.M.A.R.T. y temperatura; no desfragmentes SSD.</p></div></div><div class="callout"><b>Antes de terminar.</b> Explica el tema en voz alta con tres frases: qué es, cómo funciona y cómo lo comprobarías en un equipo real.</div>
+    
+    <div class="deck-footer"><span>Cierre</span><span class="slide-number" data-current="46" data-total="46"></span></div>
+    <div class="notes">Cierra con una comprobación oral breve.</div>
+  </section>
+
+</div>
+<script src="../../slides/html-ppt-assets/runtime.js"></script>
+</body>
+</html>

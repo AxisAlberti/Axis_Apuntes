@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="engineering-whiteprint">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>U7 - CMOS BIOS/UEFI</title>
+<link rel="stylesheet" href="../../slides/html-ppt-assets/fonts.css">
+<link rel="stylesheet" href="../../slides/html-ppt-assets/base.css">
+<link rel="stylesheet" href="../../slides/html-ppt-assets/animations/animations.css">
+<link rel="stylesheet" id="theme-link" href="../../slides/html-ppt-assets/themes/engineering-whiteprint.css">
+<link rel="stylesheet" href="../../slides/html-ppt-assets/course-module.css">
+<link rel="stylesheet" href="../../slides/html-ppt-assets/section1-educational.css">
+<style>
+.tpl-course-module .slide{padding:56px 64px 48px}
+.tpl-course-module .h2{font-size:clamp(26px,3.2vw,40px)}
+.tpl-course-module .sm,.tpl-course-module .sm li{font-size:clamp(13px,1.15vw,16px);line-height:1.45}
+.tpl-course-module .sm ul{margin:0;padding-left:18px}
+.tpl-course-module .sm p{margin:0}
+.tpl-course-module .concept-box.compact h4{margin:0 0 6px;font-size:clamp(14px,1.2vw,17px)}
+.tpl-course-module .card-grid.c3,.tpl-course-module .term-grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tpl-course-module .card-grid.mt-m,.tpl-course-module .term-grid.mt-m{margin-top:14px}
+.tpl-course-module .tbl{width:100%;border-collapse:collapse;font-size:clamp(12px,1.1vw,15px);background:var(--surface);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.tpl-course-module .tbl th{background:var(--accent);color:#fff;text-align:left;padding:8px 12px}
+.tpl-course-module .tbl td{padding:7px 12px;border-bottom:1px solid var(--border);color:var(--text-2)}
+.tpl-course-module .tbl tr:nth-child(even) td{background:var(--surface-2)}
+.tpl-course-module .callout{margin-top:14px;padding:12px 18px;font-size:clamp(13px,1.15vw,16px)}
+.tpl-course-module .split{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.tpl-course-module .split ul{font-size:clamp(14px,1.3vw,18px);line-height:1.5;padding-left:20px;margin:0}
+.tpl-course-module .split li{margin-bottom:8px}
+.tpl-course-module .image-card.big img{height:auto;max-height:52vh;width:100%}
+.tpl-course-module .rule321{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tpl-course-module .rule321 span{background:var(--accent);color:#fff;text-align:center;font-weight:700;padding:14px;border-radius:var(--radius)}
+.tpl-course-module .exercise ol.q{margin:0;padding-left:22px;font-size:clamp(14px,1.3vw,18px);line-height:1.6}
+.tpl-course-module .summary-strip.s5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:860px){.tpl-course-module .split,.tpl-course-module .card-grid.c3,.tpl-course-module .term-grid.c3,.tpl-course-module .summary-strip.s5{grid-template-columns:1fr}.tpl-course-module .image-card.big img{max-height:34vh}}
+</style>
+</head>
+<body class="tpl-course-module" data-themes="engineering-whiteprint,academic-paper,blueprint,corporate-clean,aurora,swiss-grid" data-theme-base="../../slides/html-ppt-assets/themes/">
+<a class="logo-badge" href="../../../"><img src="../../../assets/logo.png" alt="Logo IES Rafael Alberti"><span>IES Rafael Alberti</span></a>
+<a class="return-button" href="../">Volver a la unidad</a>
+<div class="deck">
+
+  <section class="slide full" data-title="Portada">
+    <p class="kicker">MONTAJE Y MANTENIMIENTO · U07</p>
+    <h1 class="h1 mt-s">U07 · CMOS BIOS/UEFI</h1>
+    <p class="lede mt-l" style="max-width:64ch">Memoria CMOS, pila, BIOS y UEFI, Setup, actualización del firmware y mantenimiento.</p>
+    <div class="row mt-l" style="gap:16px;flex-wrap:wrap">
+      <span class="pill-academic">apoyo visual de aula</span>
+      <span class="pill-academic">modo presentador</span>
+      <span class="pill-academic">enfoque práctico</span>
+    </div>
+    <div class="deck-footer"><span>Sección 1 · Montaje y mantenimiento</span><span class="slide-number" data-current="1" data-total="34"></span></div>
+    <div class="notes">Abre la unidad con una situación real: «¿Por qué un ordenador pierde la fecha y la hora cada vez que se apaga?». La presentación resume los apuntes, no los sustituye.</div>
+  </section>
+
+  <section class="slide" data-title="Objetivos">
+    <aside class="sidebar"><div class="brand">U07</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="current">Conceptos</li><li class="">CMOS y pila</li><li class="">BIOS y UEFI</li><li class="">Setup</li><li class="">Actualización</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">OBJETIVOS</p>
+      <h2 class="h2 mt-s">Al terminar esta unidad podrás…</h2>
+      <div class="stack mt-m"><div class="concept-box compact"><h4>1. Explicar qué es la memoria CMOS, dónde se encuentra y por qué necesita una pila.</h4></div><div class="concept-box compact"><h4>2. Distinguir la memoria CMOS, el reloj de tiempo real (RTC) y el firmware (BIOS/UEFI).</h4></div><div class="concept-box compact"><h4>3. Diferenciar la BIOS clásica del UEFI y reconocer las ventajas del UEFI.</h4></div><div class="concept-box compact"><h4>4. Acceder al Setup y configurar fecha y hora, orden de arranque y seguridad.</h4></div><div class="concept-box compact"><h4>5. Actualizar el firmware aplicando las precauciones necesarias.</h4></div><div class="concept-box compact"><h4>6. Diagnosticar una pila agotada y resetear la CMOS por distintos métodos.</h4></div></div>
+    </div>
+    <div class="deck-footer"><span>Objetivos de aprendizaje</span><span class="slide-number" data-current="2" data-total="34"></span></div>
+    <div class="notes">Pide al alumnado que marque qué objetivos cree dominar ya y cuáles espera aclarar.</div>
+  </section>
+
+  <section class="slide" data-title="Dos piezas que ponen el equipo en marcha">
+    <aside class="sidebar"><div class="brand">U07</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="current">Conceptos</li><li class="">CMOS y pila</li><li class="">BIOS y UEFI</li><li class="">Setup</li><li class="">Actualización</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">CONCEPTOS</p>
+      <h2 class="h2 mt-s">Dos piezas que ponen el equipo en marcha</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>Firmware (BIOS o UEFI)</h4><div class="dim sm"><p>Programa grabado en un <b>chip de la placa</b>. Inicializa el hardware y da paso al sistema operativo.</p></div></div><div class="concept-box compact"><h4>Memoria CMOS</h4><div class="dim sm"><p>Memoria pequeña y de bajo consumo donde la placa guarda <b>parte de su configuración</b>.</p></div></div><div class="concept-box compact"><h4>Pila CR2032</h4><div class="dim sm"><p>Alimenta la CMOS y el reloj cuando el equipo está <b>apagado y desenchufado</b>.</p></div></div><div class="concept-box compact"><h4>Setup</h4><div class="dim sm"><p>Programa del firmware donde se <b>configuran</b> fecha, hora, arranque y seguridad.</p></div></div></div><div class="callout"><b>Pregunta de aula.</b> ¿Por qué un ordenador sin pila vuelve a una fecha antigua cada vez que se apaga?</div>
+    </div>
+    <div class="deck-footer"><span>Conceptos</span><span class="slide-number" data-current="3" data-total="34"></span></div>
+    <div class="notes">Introduce las piezas antes de entrar en detalle. El proceso POST y los pitidos se estudian en el Anexo 6.</div>
+  </section>
+
+  <section class="slide" data-title="Vocabulario esencial">
+    <aside class="sidebar"><div class="brand">U07</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="current">Conceptos</li><li class="">CMOS y pila</li><li class="">BIOS y UEFI</li><li class="">Setup</li><li class="">Actualización</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">CONCEPTOS</p>
+      <h2 class="h2 mt-s">Vocabulario esencial</h2>
+      <table class="tbl mt-m"><thead><tr><th>Término</th><th>Definición</th></tr></thead><tbody><tr><td><b>CMOS</b></td><td>Tecnología de bajo consumo y, por extensión, la memoria de la placa que guarda ajustes.</td></tr><tr><td><b>RTC</b></td><td>Reloj de tiempo real: cuenta fecha y hora aunque el equipo esté apagado.</td></tr><tr><td><b>Firmware</b></td><td>Programa grabado en un chip que controla el hardware a bajo nivel.</td></tr><tr><td><b>BIOS / UEFI</b></td><td>Firmware clásico del PC y su sucesor moderno.</td></tr><tr><td><b>Setup</b></td><td>Pantalla de configuración del firmware.</td></tr><tr><td><b>Secure Boot / TPM</b></td><td>Arranque de software firmado y módulo de claves de seguridad.</td></tr><tr><td><b>Reseteo de la CMOS</b></td><td>Volver a los valores de fábrica por menú, pila, jumper o botón.</td></tr></tbody></table>
+    </div>
+    <div class="deck-footer"><span>Conceptos</span><span class="slide-number" data-current="4" data-total="34"></span></div>
+    <div class="notes">Es un resumen del vocabulario de los apuntes. Se puede pedir que lo copien con sus palabras.</div>
+  </section>
+
+  <section class="slide" data-title="¿Qué es la memoria CMOS?">
+    <aside class="sidebar"><div class="brand">U07</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos</li><li class="current">CMOS y pila</li><li class="">BIOS y UEFI</li><li class="">Setup</li><li class="">Actualización</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">CMOS Y PILA</p>
+      <h2 class="h2 mt-s">¿Qué es la memoria CMOS?</h2>
+      <div class="split mt-m"><div><ul><li>Memoria <b>volátil</b> de muy bajo consumo.</li><li>Guarda <b>fecha, hora</b> y parte de la configuración de la placa.</li><li>Necesita <b>alimentación constante</b>: una pila.</li><li>En placas actuales (Z790), la CMOS y el RTC están integrados en el <b>chipset (PCH)</b>.</li></ul></div><div><figure class="image-card big"><img src="../teoria/assets/cmos/placa.webp" alt="Placa base Gigabyte Z790 AERO G con el disipador del chipset retirado"><figcaption>Gigabyte Z790 AERO G. La pila se ve abajo a la derecha.</figcaption></figure></div></div>
+    </div>
+    <div class="deck-footer"><span>CMOS y pila</span><span class="slide-number" data-current="5" data-total="34"></span></div>
+    <div class="notes">Historia breve: se hizo estándar con el IBM PC AT (1984) y el chip Motorola MC146818.</div>
+  </section>
+
+  <section class="slide" data-title="¿Dónde se guarda realmente la configuración?">
+    <aside class="sidebar"><div class="brand">U07</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos</li><li class="current">CMOS y pila</li><li class="">BIOS y UEFI</li><li class="">Setup</li><li class="">Actualización</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">CMOS Y PILA</p>
+      <h2 class="h2 mt-s">¿Dónde se guarda realmente la configuración?</h2>
+      <table class="tbl mt-m"><thead><tr><th></th><th>Equipos antiguos</th><th>Placas actuales con UEFI</th></tr></thead><tbody><tr><td><b>Configuración</b></td><td>Casi toda en la CMOS</td><td>Buena parte en la <b>flash SPI</b> del firmware</td></tr><tr><td><b>Qué mantiene la pila</b></td><td>Todos los ajustes y el reloj</td><td>Sobre todo el <b>reloj (RTC)</b> y pocos datos</td></tr><tr><td><b>Pila agotada</b></td><td>Se pierden ajustes y fecha</td><td>Se pierde siempre fecha y hora; el resto, según la placa</td></tr><tr><td><b>Resetear la CMOS</b></td><td>Restaura valores de fábrica</td><td>Restaura valores de fábrica</td></tr></tbody></table><div class="callout"><b>Importante.</b> Qué ajustes se pierden exactamente depende de cada placa. Fecha y hora se pierden <b>siempre</b>.</div>
+    </div>
+    <div class="deck-footer"><span>CMOS y pila</span><span class="slide-number" data-current="6" data-total="34"></span></div>
+    <div class="notes">Aclara la diferencia entre CMOS clásica y UEFI moderno para evitar la idea de que la CMOS lo guarda todo.</div>
+  </section>
+
+  <section class="slide" data-title="La pila CR2032">
+    <aside class="sidebar"><div class="brand">U07</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos</li><li class="current">CMOS y pila</li><li class="">BIOS y UEFI</li><li class="">Setup</li><li class="">Actualización</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">CMOS Y PILA</p>
+      <h2 class="h2 mt-s">La pila CR2032</h2>
+      <div class="split mt-m"><div><ul><li>Pila de botón de <b>litio</b> de 3 V.</li><li>Se sitúa en un <b>portapilas</b> de la placa.</li><li>Dura entre <b>3 y 10 años</b>.</li><li>Se cambia <b>cuando aparecen los síntomas</b>, no por calendario.</li><li>Cambio: equipo apagado y desenchufado, respetando la <b>polaridad</b>.</li></ul></div><div><figure class="image-card big"><img src="../teoria/assets/cmos/pila_cr2032_placa.jpg" alt="Pila CR2032 en el portapilas de una placa base"><figcaption>Pila CR2032 montada en su portapilas.</figcaption></figure></div></div>
+    </div>
+    <div class="deck-footer"><span>CMOS y pila</span><span class="slide-number" data-current="7" data-total="34"></span></div>
+    <div class="notes">Enseña una pila real. Pregunta cómo la identificarían en una placa que no han visto.</div>
+  </section>
+
+  <section class="slide" data-title="Qué información se guarda">
+    <aside class="sidebar"><div class="brand">U07</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos</li><li class="current">CMOS y pila</li><li class="">BIOS y UEFI</li><li class="">Setup</li><li class="">Actualización</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">CMOS Y PILA</p>
+      <h2 class="h2 mt-s">Qué información se guarda</h2>
+      <table class="tbl mt-m"><thead><tr><th>Parámetro</th><th>Descripción</th></tr></thead><tbody><tr><td>Fecha y hora</td><td>Reloj del sistema</td></tr><tr><td>Secuencia de arranque</td><td>Orden de los dispositivos de arranque</td></tr><tr><td>Memoria</td><td>Velocidad y perfiles XMP o EXPO</td></tr><tr><td>Seguridad</td><td>Contraseñas y bloqueo de arranque</td></tr><tr><td>Periféricos integrados</td><td>Audio, red, USB, SATA…</td></tr><tr><td>Virtualización y energía</td><td>Activar o desactivar funciones y modos de ahorro</td></tr></tbody></table>
+    </div>
+    <div class="deck-footer"><span>CMOS y pila</span><span class="slide-number" data-current="8" data-total="34"></span></div>
+    <div class="notes">Según la placa, estos datos están en la CMOS o en la flash del UEFI; para el usuario el resultado es el mismo.</div>
+  </section>
+
+  <section class="slide" data-title="El reloj de tiempo real (RTC)">
+    <aside class="sidebar"><div class="brand">U07</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos</li><li class="current">CMOS y pila</li><li class="">BIOS y UEFI</li><li class="">Setup</li><li class="">Actualización</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">CMOS Y PILA</p>
+      <h2 class="h2 mt-s">El reloj de tiempo real (RTC)</h2>
+      <div class="card-grid mt-m c3"><div class="concept-box compact"><h4>Qué hace</h4><div class="dim sm"><p><b>Cuenta el tiempo</b> con el equipo apagado, alimentado por la pila.</p></div></div><div class="concept-box compact"><h4>Si la pila falla</h4><div class="dim sm"><p>Arranca con una <b>fecha antigua</b>: certificados web no válidos, errores de actualización y archivos con fecha incorrecta.</p></div></div><div class="concept-box compact"><h4>Arranque dual</h4><div class="dim sm"><p>Windows guarda en el RTC la <b>hora local</b>; Linux suele guardar <b>UTC</b>. La hora puede salir desfasada sin que falle la pila.</p></div></div></div>
+    </div>
+    <div class="deck-footer"><span>CMOS y pila</span><span class="slide-number" data-current="9" data-total="34"></span></div>
+    <div class="notes">Distingue bien este desfase de un fallo real de la pila.</div>
+  </section>
+
+  <section class="slide" data-title="RAM, CMOS y ROM">
+    <aside class="sidebar"><div class="brand">U07</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos</li><li class="current">CMOS y pila</li><li class="">BIOS y UEFI</li><li class="">Setup</li><li class="">Actualización</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">CMOS Y PILA</p>
+      <h2 class="h2 mt-s">RAM, CMOS y ROM</h2>
+      <table class="tbl mt-m"><thead><tr><th>Memoria</th><th>¿Volátil?</th><th>Qué guarda</th></tr></thead><tbody><tr><td><b>RAM</b></td><td>Sí</td><td>Programas y datos en uso; se pierde al apagar</td></tr><tr><td><b>CMOS</b></td><td>Sí, alimentada por pila</td><td>Fecha, hora y parte de la configuración</td></tr><tr><td><b>ROM / flash</b></td><td>No</td><td>El firmware (BIOS/UEFI) de forma permanente</td></tr></tbody></table>
+    </div>
+    <div class="deck-footer"><span>CMOS y pila</span><span class="slide-number" data-current="10" data-total="34"></span></div>
+    <div class="notes">Conecta con la unidad de memorias.</div>
+  </section>
+
+  <section class="slide" data-title="El firmware: entre hardware y software">
+    <aside class="sidebar"><div class="brand">U07</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos</li><li class="done">CMOS y pila</li><li class="current">BIOS y UEFI</li><li class="">Setup</li><li class="">Actualización</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">BIOS Y UEFI</p>
+      <h2 class="h2 mt-s">El firmware: entre hardware y software</h2>
+      <div class="card-grid mt-m c3"><div class="concept-box compact"><h4>Hardware</h4><div class="dim sm"><p>Los componentes físicos de la placa y del equipo.</p></div></div><div class="concept-box compact"><h4>Firmware</h4><div class="dim sm"><p>Programa <b>permanente</b> en un chip que controla esos componentes a bajo nivel.</p></div></div><div class="concept-box compact"><h4>Software</h4><div class="dim sm"><p>Programas que se instalan y se ejecutan sobre el sistema operativo.</p></div></div></div><div class="callout"><b>Función.</b> El firmware inicializa el hardware y da paso al sistema operativo. Tiene dos formas: <b>BIOS</b> y <b>UEFI</b>.</div>
+    </div>
+    <div class="deck-footer"><span>BIOS y UEFI</span><span class="slide-number" data-current="11" data-total="34"></span></div>
+    <div class="notes">Se trata a nivel conceptual, sin detallar el proceso de encendido.</div>
+  </section>
+
+  <section class="slide" data-title="La BIOS clásica">
+    <aside class="sidebar"><div class="brand">U07</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos</li><li class="done">CMOS y pila</li><li class="current">BIOS y UEFI</li><li class="">Setup</li><li class="">Actualización</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">BIOS Y UEFI</p>
+      <h2 class="h2 mt-s">La BIOS clásica</h2>
+      <div class="split mt-m"><div><ul><li>Aparece con el IBM PC original (<b>1981</b>).</li><li>Funciona en <b>16 bits</b>.</li><li>Interfaz de <b>texto</b>, sobre todo con teclado.</li><li>Arranca desde discos <b>MBR</b>.</li><li>No admite discos de <b>más de 2 TB</b> como disco de arranque.</li></ul></div><div><figure class="image-card big"><img src="../teoria/assets/cmos/bios_award_setup.png" alt="Pantalla azul de una BIOS Award con el menú CMOS Setup Utility"><figcaption>Setup de una BIOS Award clásica.</figcaption></figure></div></div>
+    </div>
+    <div class="deck-footer"><span>BIOS y UEFI</span><span class="slide-number" data-current="12" data-total="34"></span></div>
+    <div class="notes">Compara visualmente con las pantallas UEFI de las diapositivas siguientes.</div>
+  </section>
+
+  <section class="slide" data-title="UEFI: la evolución de la BIOS">
+    <aside class="sidebar"><div class="brand">U07</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos</li><li class="done">CMOS y pila</li><li class="current">BIOS y UEFI</li><li class="">Setup</li><li class="">Actualización</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">BIOS Y UEFI</p>
+      <h2 class="h2 mt-s">UEFI: la evolución de la BIOS</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>Interfaz</h4><div class="dim sm"><p><b>Gráfica</b>, con ratón y, a menudo, varios idiomas.</p></div></div><div class="concept-box compact"><h4>Discos</h4><div class="dim sm"><p>Arranque desde <b>GPT</b> con discos de más de 2 TB.</p></div></div><div class="concept-box compact"><h4>Velocidad</h4><div class="dim sm"><p><b>Arranque más rápido</b> (Fast Boot).</p></div></div><div class="concept-box compact"><h4>Seguridad</h4><div class="dim sm"><p><b>Secure Boot</b>: solo arranca software firmado.</p></div></div></div><div class="callout"><b>Diseño modular.</b> Facilita añadir controladores y funciones. Hoy lo mantiene el UEFI Forum.</div>
+    </div>
+    <div class="deck-footer"><span>BIOS y UEFI</span><span class="slide-number" data-current="13" data-total="34"></span></div>
+    <div class="notes">El UEFI nace de la interfaz EFI que Intel desarrolló a finales de los años 90.</div>
+  </section>
+
+  <section class="slide" data-title="BIOS frente a UEFI">
+    <aside class="sidebar"><div class="brand">U07</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos</li><li class="done">CMOS y pila</li><li class="current">BIOS y UEFI</li><li class="">Setup</li><li class="">Actualización</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">BIOS Y UEFI</p>
+      <h2 class="h2 mt-s">BIOS frente a UEFI</h2>
+      <table class="tbl mt-m"><thead><tr><th>Característica</th><th>BIOS clásica</th><th>UEFI</th></tr></thead><tbody><tr><td>Interfaz</td><td>Texto</td><td>Gráfica, con ratón</td></tr><tr><td>Tabla de particiones</td><td>MBR</td><td>GPT (y MBR por compatibilidad)</td></tr><tr><td>Discos de arranque</td><td>Hasta 2 TB</td><td>Más de 2 TB</td></tr><tr><td>Seguridad</td><td>Contraseñas</td><td>Contraseñas y Secure Boot</td></tr><tr><td>Arranque</td><td>Más lento</td><td>Más rápido</td></tr></tbody></table>
+    </div>
+    <div class="deck-footer"><span>BIOS y UEFI</span><span class="slide-number" data-current="14" data-total="34"></span></div>
+    <div class="notes">Resume el bloque. Pide que expliquen cuál elegirían para un disco de 4 TB.</div>
+  </section>
+
+  <section class="slide" data-title="El chip del firmware">
+    <aside class="sidebar"><div class="brand">U07</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos</li><li class="done">CMOS y pila</li><li class="current">BIOS y UEFI</li><li class="">Setup</li><li class="">Actualización</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">BIOS Y UEFI</p>
+      <h2 class="h2 mt-s">El chip del firmware</h2>
+      <div class="split mt-m"><div><ul><li>Memoria <b>no volátil</b>: conserva el programa sin energía.</li><li>Antes: <b>ROM y EPROM</b>, difíciles de reprogramar.</li><li>Después: <b>EEPROM y flash</b>, que se escriben eléctricamente.</li><li>Hoy: chip de <b>flash SPI</b> soldado a la placa.</li><li>No necesita pila para conservar el programa.</li></ul></div><div><figure class="image-card big"><img src="../teoria/assets/cmos/placas_antiguas_bios_corrosion.jpg" alt="Placa antigua con el chip de BIOS en un zócalo y restos de corrosión de la pila"><figcaption>Chip «AMI 386 BIOS» y portapilas con restos de corrosión.</figcaption></figure></div></div>
+    </div>
+    <div class="deck-footer"><span>BIOS y UEFI</span><span class="slide-number" data-current="15" data-total="34"></span></div>
+    <div class="notes">La corrosión de la imagen sirve para hablar de las pilas con fugas en el mantenimiento.</div>
+  </section>
+
+  <section class="slide" data-title="Secure Boot, TPM y CSM">
+    <aside class="sidebar"><div class="brand">U07</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos</li><li class="done">CMOS y pila</li><li class="current">BIOS y UEFI</li><li class="">Setup</li><li class="">Actualización</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">BIOS Y UEFI</p>
+      <h2 class="h2 mt-s">Secure Boot, TPM y CSM</h2>
+      <div class="card-grid mt-m c3"><div class="concept-box compact"><h4>Secure Boot</h4><div class="dim sm"><p>Comprueba que el cargador del sistema está <b>firmado</b> y bloquea software no autorizado.</p></div></div><div class="concept-box compact"><h4>TPM</h4><div class="dim sm"><p>Módulo que guarda <b>claves de cifrado</b> (fTPM en AMD, PTT en Intel). Windows 11 exige TPM 2.0 y Secure Boot.</p></div></div><div class="concept-box compact"><h4>CSM</h4><div class="dim sm"><p>Módulo de <b>compatibilidad</b> para arrancar sistemas antiguos al estilo BIOS. Algunas placas recientes ya no lo incluyen.</p></div></div></div>
+    </div>
+    <div class="deck-footer"><span>BIOS y UEFI</span><span class="slide-number" data-current="16" data-total="34"></span></div>
+    <div class="notes">Menciona que algunas distribuciones de Linux o sistemas antiguos pueden exigir desactivar Secure Boot.</div>
+  </section>
+
+  <section class="slide" data-title="Cómo entrar en el Setup">
+    <aside class="sidebar"><div class="brand">U07</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos</li><li class="done">CMOS y pila</li><li class="done">BIOS y UEFI</li><li class="current">Setup</li><li class="">Actualización</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">SETUP</p>
+      <h2 class="h2 mt-s">Cómo entrar en el Setup</h2>
+      <table class="tbl mt-m"><thead><tr><th>Fabricante</th><th>Setup</th><th>Menú de arranque</th></tr></thead><tbody><tr><td>ASUS</td><td>Supr o F2</td><td>F8 (portátiles, Esc)</td></tr><tr><td>MSI</td><td>Supr</td><td>F11</td></tr><tr><td>Gigabyte</td><td>Supr</td><td>F12</td></tr><tr><td>ASRock</td><td>F2 o Supr</td><td>F11</td></tr><tr><td>Dell</td><td>F2</td><td>F12</td></tr><tr><td>HP</td><td>Esc y luego F10</td><td>Esc y luego F9</td></tr><tr><td>Lenovo</td><td>F1 o F2</td><td>F12</td></tr></tbody></table><div class="callout"><b>Ojo.</b> La tecla depende del modelo y de la versión: normalmente aparece en pantalla al encender. Si no da tiempo, entra desde Windows con <i>Inicio avanzado</i>.</div>
+    </div>
+    <div class="deck-footer"><span>Setup</span><span class="slide-number" data-current="17" data-total="34"></span></div>
+    <div class="notes">Pide que miren qué tecla usan los equipos del aula.</div>
+  </section>
+
+  <section class="slide" data-title="Pantallas y menús típicos">
+    <aside class="sidebar"><div class="brand">U07</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos</li><li class="done">CMOS y pila</li><li class="done">BIOS y UEFI</li><li class="current">Setup</li><li class="">Actualización</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">SETUP</p>
+      <h2 class="h2 mt-s">Pantallas y menús típicos</h2>
+      <div class="split mt-m"><div><ul><li><b>Main</b>: modelo, versión del firmware, fecha y hora.</li><li><b>Advanced</b>: CPU, memoria, almacenamiento y periféricos.</li><li><b>Boot / Startup</b>: orden de arranque.</li><li><b>Security</b>: contraseñas y Secure Boot.</li><li><b>Exit</b>: guardar, descartar y restaurar.</li></ul></div><div><figure class="image-card big"><img src="../teoria/assets/cmos/setup_thinkpad_main.webp" alt="Pantalla principal del Setup de un ThinkPad con la versión del firmware"><figcaption>Pantalla principal del Setup de un ThinkPad T430.</figcaption></figure></div></div>
+    </div>
+    <div class="deck-footer"><span>Setup</span><span class="slide-number" data-current="18" data-total="34"></span></div>
+    <div class="notes">Muchas placas ofrecen un modo sencillo (EZ Mode en ASUS) y otro avanzado.</div>
+  </section>
+
+  <section class="slide" data-title="Parámetros habituales">
+    <aside class="sidebar"><div class="brand">U07</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos</li><li class="done">CMOS y pila</li><li class="done">BIOS y UEFI</li><li class="current">Setup</li><li class="">Actualización</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">SETUP</p>
+      <h2 class="h2 mt-s">Parámetros habituales</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>Fecha y hora</h4><div class="dim sm"><p>Primer ajuste tras cambiar la pila.</p></div></div><div class="concept-box compact"><h4>Discos</h4><div class="dim sm"><p>Comprobar que se detectan los SATA y NVMe. Modo del controlador: <b>AHCI</b> o RAID.</p></div></div><div class="concept-box compact"><h4>Memoria</h4><div class="dim sm"><p>Activar el perfil <b>XMP o EXPO</b> para la velocidad anunciada.</p></div></div><div class="concept-box compact"><h4>Virtualización y periféricos</h4><div class="dim sm"><p>Activar la virtualización; activar o desactivar audio, red y USB; perfiles de ventiladores.</p></div></div></div>
+    </div>
+    <div class="deck-footer"><span>Setup</span><span class="slide-number" data-current="19" data-total="34"></span></div>
+    <div class="notes">Recuerda que cambiar AHCI/RAID con el sistema ya instalado puede impedir que Windows arranque.</div>
+  </section>
+
+  <section class="slide" data-title="Orden de búsqueda de dispositivos de arranque">
+    <aside class="sidebar"><div class="brand">U07</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos</li><li class="done">CMOS y pila</li><li class="done">BIOS y UEFI</li><li class="current">Setup</li><li class="">Actualización</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">SETUP</p>
+      <h2 class="h2 mt-s">Orden de búsqueda de dispositivos de arranque</h2>
+      <div class="split mt-m"><div><ul><li>El firmware busca el sistema operativo según un <b>orden de prioridad</b>.</li><li>Ideal: <b>disco del sistema primero</b> y USB para instalaciones.</li><li>El <b>menú de arranque</b> elige un dispositivo solo esa vez.</li><li>En UEFI, cada sistema es una entrada, por ejemplo «Windows Boot Manager».</li></ul></div><div><figure class="image-card big"><img src="../teoria/assets/cmos/setup_thinkpad_boot.webp" alt="Menú Startup del Setup de un ThinkPad con las opciones UEFI y Legacy y CSM"><figcaption>Menú Startup: UEFI/Legacy, CSM y menú de dispositivos con F12.</figcaption></figure></div></div>
+    </div>
+    <div class="deck-footer"><span>Setup</span><span class="slide-number" data-current="20" data-total="34"></span></div>
+    <div class="notes">Para instalar un sistema desde USB conviene usar el menú de arranque de un solo uso.</div>
+  </section>
+
+  <section class="slide" data-title="Seguridad del firmware">
+    <aside class="sidebar"><div class="brand">U07</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos</li><li class="done">CMOS y pila</li><li class="done">BIOS y UEFI</li><li class="current">Setup</li><li class="">Actualización</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">SETUP</p>
+      <h2 class="h2 mt-s">Seguridad del firmware</h2>
+      <div class="split mt-m"><div><ul><li>Contraseña de <b>administrador</b>: protege el acceso al Setup.</li><li>Contraseña de <b>usuario o de arranque</b>: se pide al encender.</li><li><b>Secure Boot</b> y <b>TPM</b>.</li><li>Bloqueo de puertos USB o de arranque externo.</li><li><b>Aviso:</b> si se olvida la contraseña, se resetea la CMOS (en algunos portátiles no funciona).</li></ul></div><div><figure class="image-card big"><img src="../teoria/assets/cmos/setup_thinkpad_secureboot.webp" alt="Menú Secure Boot del Setup de un ThinkPad con la opción desactivada"><figcaption>Menú Secure Boot, con la opción desactivada.</figcaption></figure></div></div>
+    </div>
+    <div class="deck-footer"><span>Setup</span><span class="slide-number" data-current="21" data-total="34"></span></div>
+    <div class="notes">Aprovecha el texto de ayuda de la derecha de la imagen para explicar el Secure Boot.</div>
+  </section>
+
+  <section class="slide" data-title="Guardar, salir y valores por defecto">
+    <aside class="sidebar"><div class="brand">U07</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos</li><li class="done">CMOS y pila</li><li class="done">BIOS y UEFI</li><li class="current">Setup</li><li class="">Actualización</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">SETUP</p>
+      <h2 class="h2 mt-s">Guardar, salir y valores por defecto</h2>
+      <div class="card-grid mt-m c3"><div class="concept-box compact"><h4>Save Changes and Exit</h4><div class="dim sm"><p>Guarda los cambios y reinicia. Normalmente, <b>F10</b>.</p></div></div><div class="concept-box compact"><h4>Discard Changes and Exit</h4><div class="dim sm"><p>Sale <b>sin guardar</b> lo modificado.</p></div></div><div class="concept-box compact"><h4>Load Optimized Defaults</h4><div class="dim sm"><p>Restaura los <b>valores de fábrica</b>. Después hay que reconfigurar fecha, arranque y XMP.</p></div></div></div><div class="callout"><b>Cuándo cargar los valores por defecto.</b> Si el equipo se comporta de forma extraña tras tocar ajustes o tras actualizar el firmware.</div>
+    </div>
+    <div class="deck-footer"><span>Setup</span><span class="slide-number" data-current="22" data-total="34"></span></div>
+    <div class="notes">Es la primera solución segura cuando no se sabe qué ajuste se ha cambiado.</div>
+  </section>
+
+  <section class="slide" data-title="¿Por qué y cuándo actualizar?">
+    <aside class="sidebar"><div class="brand">U07</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos</li><li class="done">CMOS y pila</li><li class="done">BIOS y UEFI</li><li class="done">Setup</li><li class="current">Actualización</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">ACTUALIZACIÓN</p>
+      <h2 class="h2 mt-s">¿Por qué y cuándo actualizar?</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>Compatibilidad</h4><div class="dim sm"><p>Con <b>hardware nuevo</b>, por ejemplo un procesador más reciente.</p></div></div><div class="concept-box compact"><h4>Errores y estabilidad</h4><div class="dim sm"><p>Corrección de <b>fallos</b> de funcionamiento.</p></div></div><div class="concept-box compact"><h4>Seguridad</h4><div class="dim sm"><p>Cierra <b>vulnerabilidades</b> del firmware.</p></div></div><div class="concept-box compact"><h4>Memorias y dispositivos</h4><div class="dim sm"><p>Mejora la <b>compatibilidad</b> con más modelos.</p></div></div></div><div class="callout"><b>Regla práctica.</b> Si el equipo funciona bien y la actualización no corrige nada que necesites, <b>no se actualiza</b>.</div>
+    </div>
+    <div class="deck-footer"><span>Actualización</span><span class="slide-number" data-current="23" data-total="34"></span></div>
+    <div class="notes">Insiste en que actualizar sin motivo solo añade riesgo.</div>
+  </section>
+
+  <section class="slide" data-title="Métodos de actualización">
+    <aside class="sidebar"><div class="brand">U07</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos</li><li class="done">CMOS y pila</li><li class="done">BIOS y UEFI</li><li class="done">Setup</li><li class="current">Actualización</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">ACTUALIZACIÓN</p>
+      <h2 class="h2 mt-s">Métodos de actualización</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>Desde el firmware</h4><div class="dim sm"><p><b>EZ Flash</b> (ASUS), <b>M-Flash</b> (MSI), <b>Q-Flash</b> (Gigabyte), <b>Instant Flash</b> (ASRock). El más seguro.</p></div></div><div class="concept-box compact"><h4>Desde el sistema operativo</h4><div class="dim sm"><p>Utilidad del fabricante; habitual en portátiles de marca. Cómodo, pero menos recomendable en sobremesa.</p></div></div><div class="concept-box compact"><h4>Botón Flashback</h4><div class="dim sm"><p>Actualiza <b>sin CPU ni memoria</b>, con un USB (suele ser FAT32) y el archivo renombrado según el manual.</p></div></div><div class="concept-box compact"><h4>Doble chip</h4><div class="dim sm"><p><b>Dual BIOS</b>: un segundo chip actúa como copia de seguridad.</p></div></div></div>
+    </div>
+    <div class="deck-footer"><span>Actualización</span><span class="slide-number" data-current="24" data-total="34"></span></div>
+    <div class="notes">Relaciona los nombres de utilidad con las marcas de las placas del taller.</div>
+  </section>
+
+  <section class="slide" data-title="Precauciones antes de actualizar">
+    <aside class="sidebar"><div class="brand">U07</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos</li><li class="done">CMOS y pila</li><li class="done">BIOS y UEFI</li><li class="done">Setup</li><li class="current">Actualización</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">ACTUALIZACIÓN</p>
+      <h2 class="h2 mt-s">Precauciones antes de actualizar</h2>
+      <div class="split mt-m"><div><ol class="sm"><li>Identifica el <b>modelo exacto</b> y la versión actual.</li><li>Descarga el archivo de la <b>web oficial</b>.</li><li>Lee las <b>notas de la versión</b>.</li><li>Anota los ajustes importantes del Setup.</li><li>Si hay BitLocker: <b>clave y suspender protección</b>.</li><li>Corriente estable o <b>SAI</b>.</li><li><b>No apagues</b> durante el proceso.</li><li>Carga los valores por defecto y reconfigura.</li></ol></div><div><figure class="image-card big"><img src="../teoria/assets/cmos/setup_thinkpad_actualizacion.webp" alt="Menú de opciones de actualización del firmware del Setup de un ThinkPad"><figcaption>Opciones de actualización del firmware en el Setup.</figcaption></figure></div></div>
+    </div>
+    <div class="deck-footer"><span>Actualización</span><span class="slide-number" data-current="25" data-total="34"></span></div>
+    <div class="notes">Si se interrumpe la actualización, el firmware puede quedar corrupto y la placa no arrancar.</div>
+  </section>
+
+  <section class="slide" data-title="BitLocker y el firmware">
+    <aside class="sidebar"><div class="brand">U07</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos</li><li class="done">CMOS y pila</li><li class="done">BIOS y UEFI</li><li class="done">Setup</li><li class="current">Actualización</li><li class="">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">ACTUALIZACIÓN</p>
+      <h2 class="h2 mt-s">BitLocker y el firmware</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>Qué ocurre</h4><div class="dim sm"><p>Cambiar ajustes de arranque, Secure Boot o TPM, actualizar el firmware o resetear la CMOS puede hacer que Windows <b>pida la clave de recuperación</b>.</p></div></div><div class="concept-box compact"><h4>Qué hacer antes</h4><div class="dim sm"><ul><li><b>Localiza la clave</b> de recuperación.</li><li><b>Suspende la protección</b> en la unidad del sistema.</li><li>Reanúdala después.</li></ul></div></div></div><div class="callout"><b>Taller.</b> Sin la clave de recuperación, los datos del disco pueden quedar inaccesibles. Nunca la pierdas de vista.</div>
+    </div>
+    <div class="deck-footer"><span>Actualización</span><span class="slide-number" data-current="26" data-total="34"></span></div>
+    <div class="notes">Es una situación real y frecuente. Pide al alumnado que explique qué dirían a un cliente.</div>
+  </section>
+
+  <section class="slide" data-title="Síntomas de pila agotada">
+    <aside class="sidebar"><div class="brand">U07</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos</li><li class="done">CMOS y pila</li><li class="done">BIOS y UEFI</li><li class="done">Setup</li><li class="done">Actualización</li><li class="current">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">MANTENIMIENTO</p>
+      <h2 class="h2 mt-s">Síntomas de pila agotada</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>Reloj</h4><div class="dim sm"><p>La <b>fecha y la hora</b> se pierden cada vez que se apaga.</p></div></div><div class="concept-box compact"><h4>Mensajes</h4><div class="dim sm"><p>«CMOS Checksum Error», «CMOS Battery Failure», «CMOS Settings Wrong».</p></div></div><div class="concept-box compact"><h4>Configuración</h4><div class="dim sm"><p>El orden de arranque o el XMP <b>vuelven a los valores por defecto</b>.</p></div></div><div class="concept-box compact"><h4>Efectos secundarios</h4><div class="dim sm"><p>No se guardan cambios en el Setup; errores de certificado o de actualizaciones.</p></div></div></div><div class="callout"><b>Comprobación rápida.</b> Una CR2032 nueva marca en torno a 3 V. Como valor orientativo, por debajo de 2,8 V conviene cambiarla. Mídela fuera de la placa.</div>
+    </div>
+    <div class="deck-footer"><span>Mantenimiento</span><span class="slide-number" data-current="27" data-total="34"></span></div>
+    <div class="notes">El valor de 2,8 V es orientativo; los síntomas son más fiables que la medida.</div>
+  </section>
+
+  <section class="slide" data-title="Cuatro formas de resetear la CMOS">
+    <aside class="sidebar"><div class="brand">U07</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos</li><li class="done">CMOS y pila</li><li class="done">BIOS y UEFI</li><li class="done">Setup</li><li class="done">Actualización</li><li class="current">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">MANTENIMIENTO</p>
+      <h2 class="h2 mt-s">Cuatro formas de resetear la CMOS</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>1. Menú del firmware</h4><div class="dim sm"><p><b>Load Optimized Defaults</b>, guardar con F10 y reiniciar. Es el primero que hay que probar.</p></div></div><div class="concept-box compact"><h4>2. Retirar la pila</h4><div class="dim sm"><p>Equipo desenchufado; pila fuera <b>5 minutos o más</b>; pulsar el botón de encendido unos segundos para descargar la placa.</p></div></div><div class="concept-box compact"><h4>3. Jumper</h4><div class="dim sm"><p><b>2 pines</b>: unirlos unos segundos. <b>3 pines</b>: pasar de 1-2 a 2-3 y devolver. Siempre con el equipo apagado.</p></div></div><div class="concept-box compact"><h4>4. Botón Clear CMOS</h4><div class="dim sm"><p>En algunas placas; se pulsa con el equipo <b>apagado y desenchufado</b>.</p></div></div></div><div class="callout"><b>Antes de resetear.</b> Desconecta de la corriente y, con BitLocker, ten a mano la clave de recuperación.</div>
+    </div>
+    <div class="deck-footer"><span>Mantenimiento</span><span class="slide-number" data-current="28" data-total="34"></span></div>
+    <div class="notes">Cada método se aprecia mejor mirando el manual de la placa.</div>
+  </section>
+
+  <section class="slide" data-title="El jumper de reseteo">
+    <aside class="sidebar"><div class="brand">U07</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos</li><li class="done">CMOS y pila</li><li class="done">BIOS y UEFI</li><li class="done">Setup</li><li class="done">Actualización</li><li class="current">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">MANTENIMIENTO</p>
+      <h2 class="h2 mt-s">El jumper de reseteo</h2>
+      <div class="split mt-m"><div><ul><li>Los pines se llaman <b>CLR_CMOS</b>, <b>CLEAR_CMOS</b>, <b>JBAT1</b>…</li><li>Serigrafía típica: <b>SHORT</b> = borrar; <b>OPEN</b> = normal.</li><li>Usa un <b>jumper</b>, no un destornillador: es arriesgado para la placa.</li><li>Tras el reseteo, reconfigura fecha, arranque, XMP y contraseñas.</li></ul></div><div><figure class="image-card big"><img src="../teoria/assets/cmos/reset_cmos_jumper.jpg" alt="Jumper de reseteo de la CMOS en una placa base con la serigrafía CLR CMOS"><figcaption>Pines «CLR CMOS» de una placa base.</figcaption></figure></div></div>
+    </div>
+    <div class="deck-footer"><span>Mantenimiento</span><span class="slide-number" data-current="29" data-total="34"></span></div>
+    <div class="notes">Consulta siempre el manual de la placa para localizar los pines.</div>
+  </section>
+
+  <section class="slide" data-title="Errores frecuentes de configuración">
+    <aside class="sidebar"><div class="brand">U07</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos</li><li class="done">CMOS y pila</li><li class="done">BIOS y UEFI</li><li class="done">Setup</li><li class="done">Actualización</li><li class="current">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">MANTENIMIENTO</p>
+      <h2 class="h2 mt-s">Errores frecuentes de configuración</h2>
+      <table class="tbl mt-m"><thead><tr><th>Error</th><th>Consecuencia</th><th>Solución</th></tr></thead><tbody><tr><td>Disco del sistema en último lugar del orden</td><td>No encuentra el sistema</td><td>Corregir el orden de arranque</td></tr><tr><td>Perfil de memoria u overclock inestable</td><td>Reinicios o pantallas azules</td><td>Perfil estándar o valores por defecto</td></tr><tr><td>Cambiar AHCI/RAID tras instalar</td><td>Windows no arranca</td><td>Volver al modo anterior</td></tr><tr><td>Secure Boot con un sistema no compatible</td><td>No arranca</td><td>Desactivar Secure Boot</td></tr><tr><td>Olvidar la contraseña del firmware</td><td>Acceso bloqueado</td><td>Resetear la CMOS (según equipo)</td></tr></tbody></table>
+    </div>
+    <div class="deck-footer"><span>Mantenimiento</span><span class="slide-number" data-current="30" data-total="34"></span></div>
+    <div class="notes">Si no se sabe qué se ha cambiado, lo más seguro es cargar los valores por defecto.</div>
+  </section>
+
+  <section class="slide" data-title="Buenas prácticas">
+    <aside class="sidebar"><div class="brand">U07</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos</li><li class="done">CMOS y pila</li><li class="done">BIOS y UEFI</li><li class="done">Setup</li><li class="done">Actualización</li><li class="current">Mantenimiento</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">MANTENIMIENTO</p>
+      <h2 class="h2 mt-s">Buenas prácticas</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>Pila</h4><div class="dim sm"><p>Cámbiala <b>cuando haya síntomas</b>. Revisa la corrosión si es antigua.</p></div></div><div class="concept-box compact"><h4>Reloj y ajustes</h4><div class="dim sm"><p>Comprueba la fecha y la hora; anota o fotografía la configuración óptima.</p></div></div><div class="concept-box compact"><h4>Firmware</h4><div class="dim sm"><p>Actualiza solo con un motivo y siguiendo al fabricante.</p></div></div><div class="concept-box compact"><h4>Reseteos</h4><div class="dim sm"><p>Valóralo tras cambiar CPU o memoria, o si no arranca. <b>No es obligatorio</b> tras cualquier manipulación.</p></div></div></div>
+    </div>
+    <div class="deck-footer"><span>Mantenimiento</span><span class="slide-number" data-current="31" data-total="34"></span></div>
+    <div class="notes">Un reseteo innecesario hace perder ajustes (XMP) y puede pedir la clave de BitLocker.</div>
+  </section>
+
+  <section class="slide" data-title="Vídeos recomendados">
+    <aside class="sidebar"><div class="brand">U07</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos</li><li class="done">CMOS y pila</li><li class="done">BIOS y UEFI</li><li class="done">Setup</li><li class="done">Actualización</li><li class="done">Mantenimiento</li><li class="current">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">CIERRE</p>
+      <h2 class="h2 mt-s">Vídeos recomendados</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>BIOS y UEFI</h4><div class="dim sm"><p>LVLTECH: <i>BIOS y UEFI, ¿cómo funcionan y cuál es mejor?</i></p></div></div><div class="concept-box compact"><h4>Chipset, CMOS y BIOS/UEFI</h4><div class="dim sm"><p>Tortilla Squad: <i>¿Qué son el Chipset, el CMOS y el BIOS/UEFI en la PC?</i></p></div></div><div class="concept-box compact"><h4>Reset de la BIOS</h4><div class="dim sm"><p>HardwarEsfera y TecnoRed: reset físico y Clear CMOS.</p></div></div><div class="concept-box compact"><h4>Actualizar la BIOS</h4><div class="dim sm"><p>Mazthertutoriales: <i>Guía paso a paso para actualizar la BIOS</i>.</p></div></div></div><div class="callout"><b>Dónde verlos.</b> Están enlazados y embebidos al final de los apuntes de la unidad.</div>
+    </div>
+    <div class="deck-footer"><span>Cierre</span><span class="slide-number" data-current="32" data-total="34"></span></div>
+    <div class="notes">Los vídeos pertenecen a sus autores; las fuentes están al final de los apuntes.</div>
+  </section>
+
+  <section class="slide" data-title="Preguntas de repaso">
+    <aside class="sidebar"><div class="brand">U07</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos</li><li class="done">CMOS y pila</li><li class="done">BIOS y UEFI</li><li class="done">Setup</li><li class="done">Actualización</li><li class="done">Mantenimiento</li><li class="current">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">CIERRE</p>
+      <h2 class="h2 mt-s">Preguntas de repaso</h2>
+      <div class="exercise"><ol class="q"><li>¿Por qué la CMOS necesita una pila y el chip del firmware no?</li><li>¿Qué síntomas indican que la pila está agotada?</li><li>¿Qué diferencia hay entre CMOS, RTC y BIOS/UEFI?</li><li>Cita tres ventajas del UEFI frente a la BIOS.</li><li>¿Qué precauciones tomarías antes de actualizar el firmware?</li><li>¿Qué métodos conoces para resetear la CMOS y cuándo los usarías?</li><li>Un equipo tiene la fecha mal y errores de certificado: ¿qué haces?</li></ol></div>
+    </div>
+    <div class="deck-footer"><span>Cierre</span><span class="slide-number" data-current="33" data-total="34"></span></div>
+    <div class="notes">Pueden resolverse por parejas y ponerse en común. Las respuestas están en los apuntes.</div>
+  </section>
+
+  <section class="slide full" data-title="Qué debes llevarte">
+    
+    
+      <p class="kicker">CIERRE</p>
+      <h1 class="h1 mt-s">Qué debes llevarte.</h1>
+      <div class="summary-strip s5"><div class="concept-box"><h4>CMOS y RTC</h4><p class="dim sm">La pila CR2032 mantiene el reloj y parte de los ajustes. Sin ella, se pierde la fecha.</p></div><div class="concept-box"><h4>BIOS y UEFI</h4><p class="dim sm">El UEFI mejora a la BIOS con interfaz gráfica, discos GPT y Secure Boot.</p></div><div class="concept-box"><h4>Setup</h4><p class="dim sm">Fecha y hora, orden de arranque, XMP, virtualización y seguridad.</p></div><div class="concept-box"><h4>Actualización</h4><p class="dim sm">Solo con motivo, con archivo oficial, corriente estable y clave de BitLocker a mano.</p></div><div class="concept-box"><h4>Reseteo</h4><p class="dim sm">Menú, pila, jumper o botón, siempre con el equipo apagado y desenchufado.</p></div></div><div class="callout"><b>Antes de terminar.</b> Explica el tema en voz alta con tres frases: qué es, cómo funciona y cómo lo comprobarías en un equipo real.</div>
+    
+    <div class="deck-footer"><span>Cierre</span><span class="slide-number" data-current="34" data-total="34"></span></div>
+    <div class="notes">Cierra con una comprobación oral breve.</div>
+  </section>
+
+</div>
+<script src="../../slides/html-ppt-assets/runtime.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" font-family="Helvetica, Arial, sans-serif">
+  <rect width="900" height="460" fill="#ffffff"/>
+  <text x="450" y="34" text-anchor="middle" font-size="21" font-weight="bold" fill="#111">Estimación del nivel de riesgo</text>
+  <text x="450" y="58" text-anchor="middle" font-size="13" fill="#444">Nivel de riesgo = probabilidad de que ocurra × gravedad de las consecuencias</text>
+
+  <text x="560" y="98" text-anchor="middle" font-size="15" font-weight="bold" fill="#111">Consecuencias</text>
+  <g font-size="13" font-weight="bold" fill="#111" text-anchor="middle">
+    <text x="380" y="126">Ligeramente dañino</text>
+    <text x="560" y="126">Dañino</text>
+    <text x="740" y="126">Extremadamente dañino</text>
+  </g>
+
+  <text x="60" y="260" text-anchor="middle" font-size="15" font-weight="bold" fill="#111" transform="rotate(-90 60 260)">Probabilidad</text>
+  <g font-size="13" font-weight="bold" fill="#111" text-anchor="end">
+    <text x="280" y="180">Baja</text>
+    <text x="280" y="270">Media</text>
+    <text x="280" y="360">Alta</text>
+  </g>
+
+  <g stroke="#ffffff" stroke-width="4" font-size="15" font-weight="bold" text-anchor="middle">
+    <rect x="290" y="140" width="180" height="90" fill="#4caf50"/>
+    <rect x="470" y="140" width="180" height="90" fill="#9ccc65"/>
+    <rect x="650" y="140" width="180" height="90" fill="#ffca28"/>
+    <rect x="290" y="230" width="180" height="90" fill="#9ccc65"/>
+    <rect x="470" y="230" width="180" height="90" fill="#ffca28"/>
+    <rect x="650" y="230" width="180" height="90" fill="#fb8c00"/>
+    <rect x="290" y="320" width="180" height="90" fill="#ffca28"/>
+    <rect x="470" y="320" width="180" height="90" fill="#fb8c00"/>
+    <rect x="650" y="320" width="180" height="90" fill="#d32f2f"/>
+  </g>
+  <g font-size="15" font-weight="bold" text-anchor="middle" fill="#111">
+    <text x="380" y="190">Trivial</text>
+    <text x="560" y="190">Tolerable</text>
+    <text x="740" y="190">Moderado</text>
+    <text x="380" y="280">Tolerable</text>
+    <text x="560" y="280">Moderado</text>
+    <text x="740" y="280">Importante</text>
+    <text x="380" y="370">Moderado</text>
+    <text x="560" y="370">Importante</text>
+    <text x="740" y="370" fill="#ffffff">Intolerable</text>
+  </g>
+  <text x="450" y="444" text-anchor="middle" font-size="12" fill="#555">Esquema propio basado en el método general de evaluación de riesgos del INSST.</text>
+</svg>

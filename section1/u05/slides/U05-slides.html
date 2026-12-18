@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="engineering-whiteprint">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>U5 - Memorias</title>
+<link rel="stylesheet" href="../../slides/html-ppt-assets/fonts.css">
+<link rel="stylesheet" href="../../slides/html-ppt-assets/base.css">
+<link rel="stylesheet" href="../../slides/html-ppt-assets/animations/animations.css">
+<link rel="stylesheet" id="theme-link" href="../../slides/html-ppt-assets/themes/engineering-whiteprint.css">
+<link rel="stylesheet" href="../../slides/html-ppt-assets/course-module.css">
+<link rel="stylesheet" href="../../slides/html-ppt-assets/section1-educational.css">
+<style>
+.tpl-course-module .slide{padding:56px 64px 48px}
+.tpl-course-module .h2{font-size:clamp(26px,3.2vw,40px)}
+.tpl-course-module .sm,.tpl-course-module .sm li{font-size:clamp(13px,1.15vw,16px);line-height:1.45}
+.tpl-course-module .sm ul{margin:0;padding-left:18px}
+.tpl-course-module .sm p{margin:0}
+.tpl-course-module .concept-box.compact h4{margin:0 0 6px;font-size:clamp(14px,1.2vw,17px)}
+.tpl-course-module .card-grid.c3,.tpl-course-module .term-grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tpl-course-module .card-grid.mt-m,.tpl-course-module .term-grid.mt-m{margin-top:14px}
+.tpl-course-module .tbl{width:100%;border-collapse:collapse;font-size:clamp(12px,1.1vw,15px);background:var(--surface);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.tpl-course-module .tbl th{background:var(--accent);color:#fff;text-align:left;padding:8px 12px}
+.tpl-course-module .tbl td{padding:7px 12px;border-bottom:1px solid var(--border);color:var(--text-2)}
+.tpl-course-module .tbl tr:nth-child(even) td{background:var(--surface-2)}
+.tpl-course-module .callout{margin-top:14px;padding:12px 18px;font-size:clamp(13px,1.15vw,16px)}
+.tpl-course-module .split{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.tpl-course-module .split ul{font-size:clamp(14px,1.3vw,18px);line-height:1.5;padding-left:20px;margin:0}
+.tpl-course-module .split li{margin-bottom:8px}
+.tpl-course-module .image-card.big img{height:auto;max-height:52vh;width:100%}
+.tpl-course-module .rule321{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tpl-course-module .rule321 span{background:var(--accent);color:#fff;text-align:center;font-weight:700;padding:14px;border-radius:var(--radius)}
+.tpl-course-module .exercise ol.q{margin:0;padding-left:22px;font-size:clamp(14px,1.3vw,18px);line-height:1.6}
+.tpl-course-module .summary-strip.s5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:860px){.tpl-course-module .split,.tpl-course-module .card-grid.c3,.tpl-course-module .term-grid.c3,.tpl-course-module .summary-strip.s5{grid-template-columns:1fr}.tpl-course-module .image-card.big img{max-height:34vh}}
+.tpl-course-module .flow-row.f4{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}.tpl-course-module .flow-row.f4 .step-card{min-height:0;padding:16px}.tpl-course-module .timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tpl-course-module .tl{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent-2);border-radius:var(--radius);padding:12px 16px;box-shadow:var(--shadow)}.tpl-course-module .tl>b{display:block;color:var(--accent);margin-bottom:4px}@media (max-width:860px){.tpl-course-module .flow-row.f4,.tpl-course-module .timeline{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="tpl-course-module" data-themes="engineering-whiteprint,academic-paper,blueprint,corporate-clean,aurora,swiss-grid" data-theme-base="../../slides/html-ppt-assets/themes/">
+<a class="logo-badge" href="../../../"><img src="../../../assets/logo.png" alt="Logo IES Rafael Alberti"><span>IES Rafael Alberti</span></a>
+<a class="return-button" href="../">Volver a la unidad</a>
+<div class="deck">
+
+  <section class="slide full" data-title="Portada">
+    <p class="kicker">MONTAJE Y MANTENIMIENTO · U05</p>
+    <h1 class="h1 mt-s">U5 - Memorias</h1>
+    <p class="lede mt-l" style="max-width:64ch">Volatilidad, jerarquía de memoria, caché, RAM, ROM, flash y NVMe.</p>
+    <div class="row mt-l" style="gap:16px;flex-wrap:wrap">
+      <span class="pill-academic">apoyo visual de aula</span>
+      <span class="pill-academic">modo presentador</span>
+      <span class="pill-academic">enfoque práctico</span>
+    </div>
+    <div class="deck-footer"><span>Sección 1 · Montaje y mantenimiento</span><span class="slide-number" data-current="1" data-total="45"></span></div>
+    <div class="notes">Abre la unidad con una situación real: «¿Por qué un equipo con poca RAM se vuelve lento aunque tenga un procesador potente?». La presentación resume los apuntes, no los sustituye.</div>
+  </section>
+
+  <section class="slide" data-title="Objetivos">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="current">Conceptos previos</li><li class="">Jerarquía y caché</li><li class="">RAM</li><li class="">Módulos y rendimiento</li><li class="">ROM y flash</li><li class="">NVMe</li><li class="">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">OBJETIVOS</p>
+      <h2 class="h2 mt-s">Al terminar esta unidad podrás…</h2>
+      <div class="stack mt-m"><div class="concept-box compact"><h4>1. Distinguir memorias volátiles y no volátiles, estáticas y dinámicas, síncronas y asíncronas.</h4></div><div class="concept-box compact"><h4>2. Explicar la jerarquía de memoria y el papel de la caché L1, L2 y L3.</h4></div><div class="concept-box compact"><h4>3. Describir cómo trabaja la RAM y elegir módulos DDR compatibles.</h4></div><div class="concept-box compact"><h4>4. Configurar y comprobar la RAM: canales, SPD, XMP/EXPO y diagnóstico básico.</h4></div><div class="concept-box compact"><h4>5. Reconocer los tipos de ROM, la memoria flash y las celdas NAND.</h4></div><div class="concept-box compact"><h4>6. Explicar la evolución de la ROM hasta NVMe y diferenciar M.2, NVMe y PCIe.</h4></div></div>
+    </div>
+    <div class="deck-footer"><span>Objetivos de aprendizaje</span><span class="slide-number" data-current="2" data-total="45"></span></div>
+    <div class="notes">Pide al alumnado que marque qué objetivos cree dominar ya y cuáles espera aclarar.</div>
+  </section>
+
+  <section class="slide" data-title="Las memorias de un equipo">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="current">Conceptos previos</li><li class="">Jerarquía y caché</li><li class="">RAM</li><li class="">Módulos y rendimiento</li><li class="">ROM y flash</li><li class="">NVMe</li><li class="">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">CONCEPTOS PREVIOS</p>
+      <h2 class="h2 mt-s">Las memorias de un equipo</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>Caché</h4><div class="dim sm"><p>Memoria muy rápida <b>dentro de la CPU</b>. Evita esperar a la RAM.</p></div></div><div class="concept-box compact"><h4>RAM</h4><div class="dim sm"><p><b>Memoria principal</b>: espacio de trabajo de programas y datos en uso.</p></div></div><div class="concept-box compact"><h4>ROM y flash</h4><div class="dim sm"><p>Memorias <b>no volátiles</b>: firmware, memorias USB, tarjetas y SSD.</p></div></div><div class="concept-box compact"><h4>NVMe</h4><div class="dim sm"><p>Protocolo moderno de los SSD sobre PCIe. La memoria sigue siendo flash NAND.</p></div></div></div><div class="callout"><b>Pregunta de aula.</b> ¿Dónde está un programa mientras lo usas? ¿Y cuando el equipo está apagado?</div>
+    </div>
+    <div class="deck-footer"><span>Conceptos previos</span><span class="slide-number" data-current="3" data-total="45"></span></div>
+    <div class="notes">La RAM se desarrolla más porque es lo que un técnico instala y sustituye con más frecuencia.</div>
+  </section>
+
+  <section class="slide" data-title="Volatilidad">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="current">Conceptos previos</li><li class="">Jerarquía y caché</li><li class="">RAM</li><li class="">Módulos y rendimiento</li><li class="">ROM y flash</li><li class="">NVMe</li><li class="">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">CONCEPTOS PREVIOS</p>
+      <h2 class="h2 mt-s">Volatilidad</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>Memoria volátil</h4><div class="dim sm"><ul><li><b>Pierde</b> los datos al apagar.</li><li>RAM y cachés de la CPU.</li><li>Espacio de trabajo temporal.</li></ul></div></div><div class="concept-box compact"><h4>Memoria no volátil</h4><div class="dim sm"><ul><li><b>Conserva</b> los datos sin energía.</li><li>ROM, flash, SSD y discos duros.</li><li>Guarda programas y datos de forma permanente.</li></ul></div></div></div><div class="callout"><b>Idea clave.</b> La volatilidad indica si la memoria conserva su contenido cuando se le quita la alimentación.</div>
+    </div>
+    <div class="deck-footer"><span>Conceptos previos</span><span class="slide-number" data-current="4" data-total="45"></span></div>
+    <div class="notes">Pregunta: ¿por qué guardar el documento antes de que se vaya la luz?</div>
+  </section>
+
+  <section class="slide" data-title="Memoria estática y memoria dinámica">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="current">Conceptos previos</li><li class="">Jerarquía y caché</li><li class="">RAM</li><li class="">Módulos y rendimiento</li><li class="">ROM y flash</li><li class="">NVMe</li><li class="">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">CONCEPTOS PREVIOS</p>
+      <h2 class="h2 mt-s">Memoria estática y memoria dinámica</h2>
+      <table class="tbl mt-m"><thead><tr><th></th><th>Estática (SRAM)</th><th>Dinámica (DRAM)</th></tr></thead><tbody><tr><td><b>Cómo guarda un bit</b></td><td>Circuito de varios transistores</td><td>Carga en un condensador</td></tr><tr><td><b>Refresco</b></td><td>No lo necesita</td><td>Sí, cada pocos milisegundos</td></tr><tr><td><b>Velocidad</b></td><td>Muy alta</td><td>Menor</td></tr><tr><td><b>Celda y coste</b></td><td>Grande y cara</td><td>Pequeña y barata</td></tr><tr><td><b>Uso</b></td><td>Cachés de la CPU</td><td>Memoria principal (RAM)</td></tr></tbody></table><div class="callout"><b>Refresco.</b> Consiste en leer cada fila y volver a escribirla antes de que el condensador pierda la carga. Mientras se refresca, esa fila no se puede usar.</div>
+    </div>
+    <div class="deck-footer"><span>Conceptos previos</span><span class="slide-number" data-current="5" data-total="45"></span></div>
+    <div class="notes">Es la razón de que la RAM sea barata y grande, y la caché pequeña y cara.</div>
+  </section>
+
+  <section class="slide" data-title="Memoria asíncrona y síncrona">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="current">Conceptos previos</li><li class="">Jerarquía y caché</li><li class="">RAM</li><li class="">Módulos y rendimiento</li><li class="">ROM y flash</li><li class="">NVMe</li><li class="">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">CONCEPTOS PREVIOS</p>
+      <h2 class="h2 mt-s">Memoria asíncrona y síncrona</h2>
+      <div class="split mt-m"><div><ul><li><b>Asíncrona</b>: no usa el reloj del sistema. Responde cuando puede y la CPU espera sin saber cuándo llegará el dato (FPM, EDO).</li><li><b>Síncrona</b>: trabaja con la <b>señal de reloj</b>. Se sabe en qué ciclo llegan los datos y se pueden encadenar peticiones y enviar ráfagas.</li><li><b>SDRAM</b> y todas las generaciones <b>DDR</b> son síncronas.</li></ul></div><div><figure class="image-card big"><img src="../teoria/assets/memoria/sincrona_asincrona.svg" alt="Comparación entre memoria asíncrona y síncrona con la señal de reloj"><figcaption>Asíncrona frente a síncrona.</figcaption></figure></div></div>
+    </div>
+    <div class="deck-footer"><span>Conceptos previos</span><span class="slide-number" data-current="6" data-total="45"></span></div>
+    <div class="notes">Dibuja el reloj en la pizarra y marca los flancos en los que se capturan las órdenes.</div>
+  </section>
+
+  <section class="slide" data-title="Clasificación de las memorias">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="current">Conceptos previos</li><li class="">Jerarquía y caché</li><li class="">RAM</li><li class="">Módulos y rendimiento</li><li class="">ROM y flash</li><li class="">NVMe</li><li class="">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">CONCEPTOS PREVIOS</p>
+      <h2 class="h2 mt-s">Clasificación de las memorias</h2>
+      <figure class="image-card big"><img src="../teoria/assets/memoria/clasificacion_memorias.svg" alt="Árbol de clasificación de memorias en volátiles y no volátiles"><figcaption>Clasificación por volatilidad, tecnología y sincronización.</figcaption></figure><div class="callout"><b>La RAM</b> actual es volátil, dinámica y síncrona (DDR SDRAM). <b>La caché</b> es volátil y estática (SRAM). <b>ROM y flash</b> son no volátiles.</div>
+    </div>
+    <div class="deck-footer"><span>Conceptos previos</span><span class="slide-number" data-current="7" data-total="45"></span></div>
+    <div class="notes">Es el mapa de la unidad: vuelve a él al terminar cada bloque.</div>
+  </section>
+
+  <section class="slide" data-title="Jerarquía de memoria">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos previos</li><li class="current">Jerarquía y caché</li><li class="">RAM</li><li class="">Módulos y rendimiento</li><li class="">ROM y flash</li><li class="">NVMe</li><li class="">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">JERARQUÍA Y CACHÉ</p>
+      <h2 class="h2 mt-s">Jerarquía de memoria</h2>
+      <figure class="image-card big"><img src="../teoria/assets/memoria/jerarquia_memoria.svg" alt="Pirámide de la jerarquía de memoria de los registros a la nube"><figcaption>De los registros a la nube: arriba, rápido y pequeño; abajo, lento y grande.</figcaption></figure>
+    </div>
+    <div class="deck-footer"><span>Jerarquía y caché</span><span class="slide-number" data-current="8" data-total="45"></span></div>
+    <div class="notes">Cuanto más arriba, más rápido, pequeño y caro por byte. Cuanto más abajo, más lento, grande y barato.</div>
+  </section>
+
+  <section class="slide" data-title="Niveles de la jerarquía">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos previos</li><li class="current">Jerarquía y caché</li><li class="">RAM</li><li class="">Módulos y rendimiento</li><li class="">ROM y flash</li><li class="">NVMe</li><li class="">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">JERARQUÍA Y CACHÉ</p>
+      <h2 class="h2 mt-s">Niveles de la jerarquía</h2>
+      <table class="tbl mt-m"><thead><tr><th>Nivel</th><th>Memoria</th><th>Ejemplos</th><th>Acceso (orden de magnitud)</th><th>Volátil</th></tr></thead><tbody><tr><td>1</td><td>Registros</td><td>Registros de la CPU</td><td>Menos de 1 ns</td><td>Sí</td></tr><tr><td>2</td><td>Caché L1, L2 y L3</td><td>SRAM del procesador</td><td>Nanosegundos</td><td>Sí</td></tr><tr><td>3</td><td>Memoria principal</td><td>RAM (DDR, LPDDR)</td><td>Decenas de ns</td><td>Sí</td></tr><tr><td>4</td><td>Almacenamiento local</td><td>SSD NVMe, SSD SATA, HDD</td><td>µs (SSD) a ms (HDD)</td><td>No</td></tr><tr><td>5</td><td>Cachés de red</td><td>Navegador, OneDrive, CDN</td><td>Milisegundos</td><td>No</td></tr><tr><td>6</td><td>Nube</td><td>Archivos y objetos</td><td>Decenas de ms o más</td><td>No</td></tr></tbody></table>
+    </div>
+    <div class="deck-footer"><span>Jerarquía y caché</span><span class="slide-number" data-current="9" data-total="45"></span></div>
+    <div class="notes">Las cifras son órdenes de magnitud y dependen del modelo y de la red.</div>
+  </section>
+
+  <section class="slide" data-title="Cachés de red y nube">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos previos</li><li class="current">Jerarquía y caché</li><li class="">RAM</li><li class="">Módulos y rendimiento</li><li class="">ROM y flash</li><li class="">NVMe</li><li class="">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">JERARQUÍA Y CACHÉ</p>
+      <h2 class="h2 mt-s">Cachés de red y nube</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>Caché del navegador</h4><div class="dim sm"><p>Guarda en el disco imágenes y ficheros de páginas visitadas para no descargarlos otra vez.</p></div></div><div class="concept-box compact"><h4>CDN</h4><div class="dim sm"><p>Red de servidores que guardan <b>copias de contenido cerca del usuario</b>.</p></div></div><div class="concept-box compact"><h4>Clientes de sincronización</h4><div class="dim sm"><p>Mantienen una copia local de los archivos más usados y descargan el resto bajo demanda.</p></div></div><div class="concept-box compact"><h4>La misma idea en todos los niveles</h4><div class="dim sm"><p>Guardar <b>cerca</b> lo que se usa más, aprovechando la <b>localidad</b> de los accesos.</p></div></div></div>
+    </div>
+    <div class="deck-footer"><span>Jerarquía y caché</span><span class="slide-number" data-current="10" data-total="45"></span></div>
+    <div class="notes">La nube no es una memoria física del equipo, sino un servicio remoto: su acceso depende de la conexión.</div>
+  </section>
+
+  <section class="slide" data-title="Memoria caché: L1, L2 y L3">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos previos</li><li class="current">Jerarquía y caché</li><li class="">RAM</li><li class="">Módulos y rendimiento</li><li class="">ROM y flash</li><li class="">NVMe</li><li class="">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">JERARQUÍA Y CACHÉ</p>
+      <h2 class="h2 mt-s">Memoria caché: L1, L2 y L3</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>L1</h4><div class="dim sm"><p>La <b>más pequeña y rápida</b>. Dentro de cada núcleo; separada en instrucciones y datos.</p></div></div><div class="concept-box compact"><h4>L2</h4><div class="dim sm"><p>Algo mayor y más lenta. Suele ser <b>privada</b> de cada núcleo (o de un grupo).</p></div></div><div class="concept-box compact"><h4>L3</h4><div class="dim sm"><p>La <b>mayor y más lenta</b>. Normalmente <b>compartida</b> por varios núcleos.</p></div></div><div class="concept-box compact"><h4>Camino del dato</h4><div class="dim sm"><p>Núcleo → L1 → L2 → L3 → RAM → almacenamiento.</p></div></div></div><div class="callout"><b>Idea clave.</b> La caché guarda copias de lo que la CPU usa más, para no esperar a la RAM, mucho más lenta.</div>
+    </div>
+    <div class="deck-footer"><span>Jerarquía y caché</span><span class="slide-number" data-current="11" data-total="45"></span></div>
+    <div class="notes">Si hay un diagrama del procesador de la clase, localiza ahí las cachés.</div>
+  </section>
+
+  <section class="slide" data-title="Aciertos, fallos y localidad">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos previos</li><li class="current">Jerarquía y caché</li><li class="">RAM</li><li class="">Módulos y rendimiento</li><li class="">ROM y flash</li><li class="">NVMe</li><li class="">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">JERARQUÍA Y CACHÉ</p>
+      <h2 class="h2 mt-s">Aciertos, fallos y localidad</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>Acierto (hit)</h4><div class="dim sm"><p>El dato está en la caché y se entrega enseguida.</p></div></div><div class="concept-box compact"><h4>Fallo (miss)</h4><div class="dim sm"><p>No está: se busca en el nivel siguiente y se guarda una copia.</p></div></div><div class="concept-box compact"><h4>Localidad temporal</h4><div class="dim sm"><p>Se vuelven a usar datos que se acaban de usar.</p></div></div><div class="concept-box compact"><h4>Localidad espacial</h4><div class="dim sm"><p>Se usan datos <b>cercanos</b> en memoria a los anteriores.</p></div></div></div><div class="callout">Si la caché se llena se <b>expulsa</b> algún dato. En varios núcleos, el hardware mantiene la <b>coherencia</b> entre cachés.</div>
+    </div>
+    <div class="deck-footer"><span>Jerarquía y caché</span><span class="slide-number" data-current="12" data-total="45"></span></div>
+    <div class="notes">Ejemplo: recorrer un array en orden aprovecha la localidad espacial; saltar al azar la destruye.</div>
+  </section>
+
+  <section class="slide" data-title="Intel y AMD: organización histórica">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos previos</li><li class="current">Jerarquía y caché</li><li class="">RAM</li><li class="">Módulos y rendimiento</li><li class="">ROM y flash</li><li class="">NVMe</li><li class="">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">JERARQUÍA Y CACHÉ</p>
+      <h2 class="h2 mt-s">Intel y AMD: organización histórica</h2>
+      <table class="tbl mt-m"><thead><tr><th>Época</th><th>Intel</th><th>AMD</th></tr></thead><tbody><tr><td>2005-2007</td><td><b>Core 2 Duo</b>: L2 <b>compartida</b> (Smart Cache)</td><td><b>Athlon 64 X2</b>: L1 y L2 <b>privadas</b></td></tr><tr><td>2007-2010</td><td><b>Nehalem</b>: L1 y L2 privadas, <b>L3 compartida inclusiva</b></td><td><b>Phenom</b>: L1 y L2 privadas, <b>L3 compartida «víctima»</b></td></tr><tr><td>2011-2013</td><td>Esquema de Nehalem</td><td><b>Bulldozer</b>: módulos de dos núcleos que comparten L2 y L1 de instrucciones</td></tr><tr><td>Desde 2017</td><td>L1 y L2 privadas y L3 compartida</td><td><b>Zen</b>: L1 y L2 privadas, L3 compartida por grupos (CCX, luego CCD)</td></tr></tbody></table><div class="callout"><b>Aclaración.</b> AMD <b>no</b> compartió las tres cachés entre todos los núcleos. La <b>L2 compartida</b> es el caso de Intel Core 2 Duo.</div>
+    </div>
+    <div class="deck-footer"><span>Jerarquía y caché</span><span class="slide-number" data-current="13" data-total="45"></span></div>
+    <div class="notes">Corrige el mito habitual de que AMD compartía L1, L2 y L3 entre todos los núcleos.</div>
+  </section>
+
+  <section class="slide" data-title="¿Qué supone en rendimiento cada técnica?">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos previos</li><li class="current">Jerarquía y caché</li><li class="">RAM</li><li class="">Módulos y rendimiento</li><li class="">ROM y flash</li><li class="">NVMe</li><li class="">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">JERARQUÍA Y CACHÉ</p>
+      <h2 class="h2 mt-s">¿Qué supone en rendimiento cada técnica?</h2>
+      <div class="card-grid mt-m c3"><div class="concept-box compact"><h4>L2 compartida (Core 2)</h4><div class="dim sm"><p>Un núcleo puede usar más caché y se intercambian datos sin salir al bus. Más latencia y competencia.</p></div></div><div class="concept-box compact"><h4>L1 y L2 privadas (AMD)</h4><div class="dim sm"><p>Acceso rápido y predecible; la capacidad no se reparte.</p></div></div><div class="concept-box compact"><h4>L3 inclusiva (Nehalem)</h4><div class="dim sm"><p>Simplifica la coherencia, pero <b>duplica datos</b> de L1 y L2.</p></div></div><div class="concept-box compact"><h4>L3 víctima (AMD)</h4><div class="dim sm"><p>No duplica datos: <b>más capacidad útil</b>.</p></div></div><div class="concept-box compact"><h4>Bulldozer</h4><div class="dim sm"><p>Ahorraba tamaño y coste, pero los dos núcleos competían por la caché: penalizó el rendimiento por núcleo.</p></div></div></div>
+    </div>
+    <div class="deck-footer"><span>Jerarquía y caché</span><span class="slide-number" data-current="14" data-total="45"></span></div>
+    <div class="notes">Cada técnica es un compromiso entre latencia, capacidad útil, complejidad y coste del chip.</div>
+  </section>
+
+  <section class="slide" data-title="Intel y AMD: diferencias actuales">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos previos</li><li class="current">Jerarquía y caché</li><li class="">RAM</li><li class="">Módulos y rendimiento</li><li class="">ROM y flash</li><li class="">NVMe</li><li class="">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">JERARQUÍA Y CACHÉ</p>
+      <h2 class="h2 mt-s">Intel y AMD: diferencias actuales</h2>
+      <table class="tbl mt-m"><thead><tr><th>Aspecto</th><th>Intel (Core Ultra 200S)</th><th>AMD (Ryzen 9000, Zen 5)</th></tr></thead><tbody><tr><td>Núcleos</td><td>Híbridos: P (rendimiento) y E (eficiencia)</td><td>Iguales en escritorio</td></tr><tr><td>L2</td><td>Privada en núcleos P (3 MB); compartida por cuatro núcleos E (4 MB)</td><td>Privada por núcleo (1 MB)</td></tr><tr><td>L3</td><td>Una sola compartida por todo el chip</td><td>Una por CCD de ocho núcleos (32 MB)</td></tr><tr><td>Caché apilada</td><td>Sin equivalente directo en escritorio</td><td><b>3D V-Cache</b>: 64 MB de L3 extra (modelos X3D)</td></tr><tr><td>Consecuencia</td><td>Todos comparten la misma L3</td><td>Menor latencia a la L3 del propio CCD, no a la del otro</td></tr></tbody></table>
+    </div>
+    <div class="deck-footer"><span>Jerarquía y caché</span><span class="slide-number" data-current="15" data-total="45"></span></div>
+    <div class="notes">Las cifras corresponden a la generación indicada y cambian en cada modelo: consulta la ficha del procesador.</div>
+  </section>
+
+  <section class="slide" data-title="Intel y AMD: coincidencias actuales">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos previos</li><li class="current">Jerarquía y caché</li><li class="">RAM</li><li class="">Módulos y rendimiento</li><li class="">ROM y flash</li><li class="">NVMe</li><li class="">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">JERARQUÍA Y CACHÉ</p>
+      <h2 class="h2 mt-s">Intel y AMD: coincidencias actuales</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>Tecnología</h4><div class="dim sm"><p><b>SRAM</b> en las cachés y <b>DRAM</b> en la memoria principal.</p></div></div><div class="concept-box compact"><h4>Estructura</h4><div class="dim sm"><p>Tres niveles: <b>L1 y L2 pegadas al núcleo</b> y <b>L3 compartida</b>. La L1 se divide en instrucciones y datos.</p></div></div><div class="concept-box compact"><h4>Técnicas</h4><div class="dim sm"><p><b>Prebúsqueda</b> (prefetch) y protocolos de <b>coherencia</b> entre núcleos.</p></div></div><div class="concept-box compact"><h4>Tendencia</h4><div class="dim sm"><p>Aumentar la L3: juegos y bases de datos se benefician de una caché grande.</p></div></div></div>
+    </div>
+    <div class="deck-footer"><span>Jerarquía y caché</span><span class="slide-number" data-current="16" data-total="45"></span></div>
+    <div class="notes">Termina el bloque con la idea de que ambas arquitecturas han convergido.</div>
+  </section>
+
+  <section class="slide" data-title="La memoria RAM">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos previos</li><li class="done">Jerarquía y caché</li><li class="current">RAM</li><li class="">Módulos y rendimiento</li><li class="">ROM y flash</li><li class="">NVMe</li><li class="">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">RAM</p>
+      <h2 class="h2 mt-s">La memoria RAM</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>Qué es</h4><div class="dim sm"><p>La <b>memoria principal</b> del sistema: <b>rápida</b> y <b>volátil</b>.</p></div></div><div class="concept-box compact"><h4>Para qué sirve</h4><div class="dim sm"><p>Da a la CPU un <b>espacio de trabajo inmediato</b>, para no depender del almacenamiento, mucho más lento.</p></div></div><div class="concept-box compact"><h4>Dónde se sitúa</h4><div class="dim sm"><p>Entre la caché de la CPU y el almacenamiento: equilibrio entre <b>velocidad y capacidad</b>.</p></div></div><div class="concept-box compact"><h4>Tipo actual</h4><div class="dim sm"><p>Volátil, dinámica y síncrona: <b>DDR SDRAM</b>.</p></div></div></div>
+    </div>
+    <div class="deck-footer"><span>RAM</span><span class="slide-number" data-current="17" data-total="45"></span></div>
+    <div class="notes">Es el componente que más se sustituye y amplía en un equipo.</div>
+  </section>
+
+  <section class="slide" data-title="Vocabulario esencial de la RAM">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos previos</li><li class="done">Jerarquía y caché</li><li class="current">RAM</li><li class="">Módulos y rendimiento</li><li class="">ROM y flash</li><li class="">NVMe</li><li class="">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">RAM</p>
+      <h2 class="h2 mt-s">Vocabulario esencial de la RAM</h2>
+      <div class="term-grid c3 mt-m"><div class="term"><b>DDR</b><span class="dim sm">SDRAM que transfiere datos en ambos flancos del reloj.</span></div><div class="term"><b>MT/s</b><span class="dim sm">Mega transferencias por segundo.</span></div><div class="term"><b>Timings</b><span class="dim sm">Latencias (CL, tRCD, tRP, tRAS) que afectan al rendimiento.</span></div><div class="term"><b>Prefetch</b><span class="dim sm">Datos que se preparan internamente por acceso.</span></div><div class="term"><b>SPD</b><span class="dim sm">Chip EEPROM con los parámetros del módulo.</span></div><div class="term"><b>XMP / EXPO</b><span class="dim sm">Perfiles preconfigurados para ajustar la memoria en la BIOS.</span></div><div class="term"><b>Canal</b><span class="dim sm">Camino de datos entre la CPU y la RAM.</span></div><div class="term"><b>Rank</b><span class="dim sm">Conjunto de chips que se accede como una unidad.</span></div><div class="term"><b>Bank / Bank Group</b><span class="dim sm">Subdivisiones internas que permiten paralelismo.</span></div></div>
+    </div>
+    <div class="deck-footer"><span>RAM</span><span class="slide-number" data-current="18" data-total="45"></span></div>
+    <div class="notes">No hace falta memorizarlo ahora: cada término se desarrolla en su apartado.</div>
+  </section>
+
+  <section class="slide" data-title="Cómo trabaja la RAM: bancos, filas y columnas">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos previos</li><li class="done">Jerarquía y caché</li><li class="current">RAM</li><li class="">Módulos y rendimiento</li><li class="">ROM y flash</li><li class="">NVMe</li><li class="">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">RAM</p>
+      <h2 class="h2 mt-s">Cómo trabaja la RAM: bancos, filas y columnas</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>Organización</h4><div class="dim sm"><p>Matriz de <b>bancos</b>, <b>filas</b> y <b>columnas</b>. Cada banco es un bloque independiente.</p></div></div><div class="concept-box compact"><h4>Paso 1: activar la fila</h4><div class="dim sm"><p>Se carga una <b>fila completa</b> en un buffer interno.</p></div></div><div class="concept-box compact"><h4>Paso 2: acceder a la columna</h4><div class="dim sm"><p>Con la fila activa, se lee o escribe la <b>columna</b> concreta.</p></div></div><div class="concept-box compact"><h4>Consecuencia</h4><div class="dim sm"><p>Repetir accesos en la <b>misma fila</b> es más rápido que saltar entre filas (latencias tRCD y tRP).</p></div></div></div>
+    </div>
+    <div class="deck-footer"><span>RAM</span><span class="slide-number" data-current="19" data-total="45"></span></div>
+    <div class="notes">Usa la analogía de la estantería: banco = estantería, fila = cajón, columna = carpeta.</div>
+  </section>
+
+  <section class="slide" data-title="Esquema: cómo se lee un dato">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos previos</li><li class="done">Jerarquía y caché</li><li class="current">RAM</li><li class="">Módulos y rendimiento</li><li class="">ROM y flash</li><li class="">NVMe</li><li class="">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">RAM</p>
+      <h2 class="h2 mt-s">Esquema: cómo se lee un dato</h2>
+      <div class="flow-row f4"><div class="step-card"><span class="num">1</span><h4>La CPU pide un dato</h4><p class="dim sm">El controlador localiza banco, fila y columna.</p></div><div class="step-card"><span class="num">2</span><h4>¿Fila abierta?</h4><p class="dim sm">Si lo está, rápido. Si hay otra abierta, hay que cerrarla (tRP).</p></div><div class="step-card"><span class="num">3</span><h4>Activar la fila</h4><p class="dim sm">Se copia al buffer de fila (tRCD).</p></div><div class="step-card"><span class="num">4</span><h4>Ráfaga de datos</h4><p class="dim sm">Se leen datos consecutivos tras la latencia CL.</p></div></div><table class="tbl mt-m"><thead><tr><th>En la estantería</th><th>En la RAM</th></tr></thead><tbody><tr><td>Elegir una estantería</td><td>Seleccionar el <b>banco</b></td></tr><tr><td>Sacar un cajón y ponerlo en la mesa</td><td><b>Activar la fila</b></td></tr><tr><td>Coger una carpeta del cajón abierto</td><td><b>Leer la columna</b></td></tr><tr><td>Coger varias carpetas seguidas</td><td><b>Ráfaga</b> (burst)</td></tr><tr><td>Guardar el cajón para sacar otro</td><td><b>Precarga</b> (cerrar la fila)</td></tr></tbody></table>
+    </div>
+    <div class="deck-footer"><span>RAM</span><span class="slide-number" data-current="20" data-total="45"></span></div>
+    <div class="notes">Es el diagrama de flujo de los apuntes. Recorre los tres caminos: fila abierta, banco libre y otra fila abierta.</div>
+  </section>
+
+  <section class="slide" data-title="Prefetch, ráfagas y paralelismo">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos previos</li><li class="done">Jerarquía y caché</li><li class="current">RAM</li><li class="">Módulos y rendimiento</li><li class="">ROM y flash</li><li class="">NVMe</li><li class="">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">RAM</p>
+      <h2 class="h2 mt-s">Prefetch, ráfagas y paralelismo</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>Prefetch</h4><div class="dim sm"><p>Trae más datos de los que se piden en un solo acceso para facilitar lecturas continuas.</p></div></div><div class="concept-box compact"><h4>Ráfagas (burst)</h4><div class="dim sm"><p>Con la fila abierta, se envían varios datos consecutivos sin reabrirla.</p></div></div><div class="concept-box compact"><h4>Paralelismo entre bancos</h4><div class="dim sm"><p>Mientras un banco se prepara, otro puede estar leyendo.</p></div></div><div class="concept-box compact"><h4>Resumen</h4><div class="dim sm"><p>La RAM es <b>rápida con datos cercanos</b> y más lenta con muchos saltos entre filas.</p></div></div></div>
+    </div>
+    <div class="deck-footer"><span>RAM</span><span class="slide-number" data-current="21" data-total="45"></span></div>
+    <div class="notes">El rendimiento real también depende de cómo organizan los datos el sistema operativo y los programas.</div>
+  </section>
+
+  <section class="slide" data-title="Módulos de memoria: DIMM y SO-DIMM">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos previos</li><li class="done">Jerarquía y caché</li><li class="done">RAM</li><li class="current">Módulos y rendimiento</li><li class="">ROM y flash</li><li class="">NVMe</li><li class="">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">MÓDULOS Y RENDIMIENTO</p>
+      <h2 class="h2 mt-s">Módulos de memoria: DIMM y SO-DIMM</h2>
+      <div class="split mt-m"><div><ul><li><b>DIMM</b>: sobremesa.</li><li><b>SO-DIMM</b>: portátiles, de tamaño reducido.</li><li>Cada generación tiene <b>muescas y pines distintos</b> para evitar incompatibilidades.</li><li>En DDR5 el circuito de alimentación (<b>PMIC</b>) va en el propio módulo.</li></ul></div><div><figure class="image-card big"><img src="../teoria/assets/ram/ddr5_udimm_escala.jpg" alt="Módulo DDR5 UDIMM por sus dos caras junto a una regla"><figcaption>DDR5 UDIMM con regla de 10 cm. Fuente: Wikimedia Commons.</figcaption></figure></div></div>
+    </div>
+    <div class="deck-footer"><span>Módulos y rendimiento</span><span class="slide-number" data-current="22" data-total="45"></span></div>
+    <div class="notes">Enseña módulos reales si es posible: que localicen la muesca y los chips.</div>
+  </section>
+
+  <section class="slide" data-title="SO-DIMM y partes de un módulo">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos previos</li><li class="done">Jerarquía y caché</li><li class="done">RAM</li><li class="current">Módulos y rendimiento</li><li class="">ROM y flash</li><li class="">NVMe</li><li class="">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">MÓDULOS Y RENDIMIENTO</p>
+      <h2 class="h2 mt-s">SO-DIMM y partes de un módulo</h2>
+      <div class="split mt-m"><div><figure class="image-card big"><img src="../teoria/assets/ram/ddr5_sodimm_kingston.jpg" alt="Módulo DDR5 en formato SO-DIMM para portátil"><figcaption>DDR5 SO-DIMM. Fuente: Wikimedia Commons.</figcaption></figure></div><div><table class="tbl mt-m"><thead><tr><th>Parte</th><th>Función</th></tr></thead><tbody><tr><td><b>DRAM</b></td><td>Chips que guardan los datos</td></tr><tr><td><b>PMIC</b></td><td>Regula los voltajes del módulo</td></tr><tr><td><b>RCD</b></td><td>Reparte órdenes, direcciones y reloj</td></tr><tr><td><b>Buffers de datos</b></td><td>Permiten módulos de más capacidad</td></tr><tr><td><b>Subcanales</b></td><td>En DDR5, dos por módulo</td></tr><tr><td><b>Contactos</b></td><td>Conectan con la ranura</td></tr></tbody></table></div></div>
+    </div>
+    <div class="deck-footer"><span>Módulos y rendimiento</span><span class="slide-number" data-current="23" data-total="45"></span></div>
+    <div class="notes">RCD y buffers solo aparecen en módulos de servidor (RDIMM/LRDIMM). El controlador de memoria va en la CPU, no en el módulo.</div>
+  </section>
+
+  <section class="slide" data-title="Generaciones DDR">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos previos</li><li class="done">Jerarquía y caché</li><li class="done">RAM</li><li class="current">Módulos y rendimiento</li><li class="">ROM y flash</li><li class="">NVMe</li><li class="">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">MÓDULOS Y RENDIMIENTO</p>
+      <h2 class="h2 mt-s">Generaciones DDR</h2>
+      <table class="tbl mt-m"><thead><tr><th>Generación</th><th>Pines DIMM</th><th>Voltaje</th><th>Tasa JEDEC (MT/s)</th><th>Capacidad habitual</th></tr></thead><tbody><tr><td>DDR (DDR1)</td><td>184</td><td>2,5 V</td><td>200-400</td><td>Hasta 1 GB</td></tr><tr><td>DDR2</td><td>240</td><td>1,8 V</td><td>400-1066</td><td>512 MB-4 GB</td></tr><tr><td>DDR3</td><td>240</td><td>1,5 V / 1,35 V</td><td>800-2133</td><td>Hasta 16 GB</td></tr><tr><td>DDR4</td><td>288</td><td>1,2 V</td><td>1600-3200</td><td>2-32 GB (UDIMM)</td></tr><tr><td>DDR5</td><td>288</td><td>1,1 V</td><td>4800-6400</td><td>8-48 GB (UDIMM)</td></tr></tbody></table>
+    </div>
+    <div class="deck-footer"><span>Módulos y rendimiento</span><span class="slide-number" data-current="24" data-total="45"></span></div>
+    <div class="notes">Son estándares o rangos habituales: pueden variar según fabricante y plataforma.</div>
+  </section>
+
+  <section class="slide" data-title="Compatibilidad entre generaciones">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos previos</li><li class="done">Jerarquía y caché</li><li class="done">RAM</li><li class="current">Módulos y rendimiento</li><li class="">ROM y flash</li><li class="">NVMe</li><li class="">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">MÓDULOS Y RENDIMIENTO</p>
+      <h2 class="h2 mt-s">Compatibilidad entre generaciones</h2>
+      <div class="split mt-m"><div><ul><li>Cada generación mejora rendimiento y eficiencia, pero <b>no es compatible físicamente</b> con la anterior.</li><li><b>DDR3</b>: menor consumo que DDR2.</li><li><b>DDR4</b>: mejor eficiencia y densidad.</li><li><b>DDR5</b>: mejoras internas y subcanales.</li><li>Elige el tipo según la <b>placa base</b>.</li></ul></div><div><figure class="image-card big"><img src="../teoria/assets/ram/ddr_generaciones.jpg" alt="Comparación de la posición de las muescas de módulos RIMM, SDRAM, DDR, DDR2, DDR3 y DDR4"><figcaption>La posición de la muesca cambia con cada generación. Fuente: Wikimedia Commons.</figcaption></figure></div></div>
+    </div>
+    <div class="deck-footer"><span>Módulos y rendimiento</span><span class="slide-number" data-current="25" data-total="45"></span></div>
+    <div class="notes">La muesca es la protección física: no fuerces un módulo que no encaja.</div>
+  </section>
+
+  <section class="slide" data-title="Rendimiento: MT/s, capacidad, canales y perfiles">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos previos</li><li class="done">Jerarquía y caché</li><li class="done">RAM</li><li class="current">Módulos y rendimiento</li><li class="">ROM y flash</li><li class="">NVMe</li><li class="">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">MÓDULOS Y RENDIMIENTO</p>
+      <h2 class="h2 mt-s">Rendimiento: MT/s, capacidad, canales y perfiles</h2>
+      <div class="callout"><b>MT/s no es MHz.</b> En DDR se transfieren dos datos por ciclo, así que el reloj es la mitad de la tasa. Ejemplo: <b>DDR4-3200</b> trabaja a 1600 MHz y alcanza 3200 MT/s.</div><div class="card-grid mt-m c3"><div class="concept-box compact"><h4>Capacidad</h4><div class="dim sm"><p>Cuanta más hay, menos depende el sistema del disco.</p></div></div><div class="concept-box compact"><h4>Canales</h4><div class="dim sm"><p>Dos módulos compatibles en <b>dual channel</b> mejoran el ancho de banda.</p></div></div><div class="concept-box compact"><h4>Perfiles XMP / EXPO</h4><div class="dim sm"><p>Ajustes validados por el fabricante desde la BIOS.</p></div></div></div>
+    </div>
+    <div class="deck-footer"><span>Módulos y rendimiento</span><span class="slide-number" data-current="26" data-total="45"></span></div>
+    <div class="notes">Primer paso para diagnosticar «el equipo va lento»: ¿hay RAM suficiente y trabaja en doble canal?</div>
+  </section>
+
+  <section class="slide" data-title="Single, dual, triple y quad channel">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos previos</li><li class="done">Jerarquía y caché</li><li class="done">RAM</li><li class="current">Módulos y rendimiento</li><li class="">ROM y flash</li><li class="">NVMe</li><li class="">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">MÓDULOS Y RENDIMIENTO</p>
+      <h2 class="h2 mt-s">Single, dual, triple y quad channel</h2>
+      <div class="split mt-m"><div><ul><li><b>Single</b>: un solo canal (un módulo). Ancho de banda mínimo.</li><li><b>Dual</b>: dos módulos iguales en las ranuras indicadas; dos canales simultáneos.</li><li><b>Triple</b>: plataformas antiguas de alto rendimiento (Intel X58, LGA 1366).</li><li><b>Quad</b>: estaciones de trabajo y servidores.</li><li>Módulos <b>idénticos</b> y orden de ranuras del manual.</li></ul></div><div><figure class="image-card big"><img src="../teoria/assets/ram/dual_channel_slots.jpg" alt="Ranuras de una placa base preparadas para doble canal"><figcaption>Ranuras para doble canal. Fuente: Wikimedia Commons.</figcaption></figure></div></div>
+    </div>
+    <div class="deck-footer"><span>Módulos y rendimiento</span><span class="slide-number" data-current="27" data-total="45"></span></div>
+    <div class="notes">Si se mezclan módulos distintos, la placa puede bajar la velocidad o desactivar el multicanal.</div>
+  </section>
+
+  <section class="slide" data-title="SPD, XMP y EXPO">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos previos</li><li class="done">Jerarquía y caché</li><li class="done">RAM</li><li class="current">Módulos y rendimiento</li><li class="">ROM y flash</li><li class="">NVMe</li><li class="">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">MÓDULOS Y RENDIMIENTO</p>
+      <h2 class="h2 mt-s">SPD, XMP y EXPO</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>SPD</h4><div class="dim sm"><p>Chip <b>EEPROM</b> del módulo con los parámetros JEDEC y, opcionalmente, perfiles XMP/EXPO. La BIOS lo lee y ajusta la memoria.</p></div></div><div class="concept-box compact"><h4>XMP (Intel) y EXPO (AMD)</h4><div class="dim sm"><p>Perfiles con frecuencias, latencias y voltajes probados por el fabricante.</p></div></div><div class="concept-box compact"><h4>Cómo activarlo</h4><div class="dim sm"><ul><li>Entrar en BIOS/UEFI (Supr, F2 o F10).</li><li>Buscar la sección de memoria (AI Tweaker, OC…).</li><li>Elegir XMP o EXPO y el <b>Perfil 1</b>.</li><li>Guardar y reiniciar.</li></ul></div></div><div class="concept-box compact"><h4>Si es inestable</h4><div class="dim sm"><p>Volver al perfil estándar <b>JEDEC</b> o bajar a uno intermedio.</p></div></div></div>
+    </div>
+    <div class="deck-footer"><span>Módulos y rendimiento</span><span class="slide-number" data-current="28" data-total="45"></span></div>
+    <div class="notes">Los nombres de los menús varían según el fabricante de la placa.</div>
+  </section>
+
+  <section class="slide" data-title="ECC y fiabilidad">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos previos</li><li class="done">Jerarquía y caché</li><li class="done">RAM</li><li class="current">Módulos y rendimiento</li><li class="">ROM y flash</li><li class="">NVMe</li><li class="">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">MÓDULOS Y RENDIMIENTO</p>
+      <h2 class="h2 mt-s">ECC y fiabilidad</h2>
+      <div class="split mt-m"><div><ul><li>La memoria <b>ECC</b> detecta y corrige errores de <b>un bit</b> y detecta los de dos.</li><li>Se usa en <b>servidores</b> y equipos críticos.</li><li>Exige que <b>CPU, placa y módulos</b> sean compatibles.</li><li>Muchas placas de consumo <b>no la soportan</b>: consulta el manual.</li></ul></div><div><figure class="image-card big"><img src="../teoria/assets/ram/rdimm_ecc.jpg" alt="Cuatro módulos de memoria DDR4 ECC registrada para servidor"><figcaption>Módulos DDR4 ECC registrados (RDIMM). Fuente: Wikimedia Commons.</figcaption></figure></div></div>
+    </div>
+    <div class="deck-footer"><span>Módulos y rendimiento</span><span class="slide-number" data-current="29" data-total="45"></span></div>
+    <div class="notes">Un RDIMM tiene un chip de registro que alivia la carga eléctrica del controlador.</div>
+  </section>
+
+  <section class="slide" data-title="Memorias ROM y derivadas">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos previos</li><li class="done">Jerarquía y caché</li><li class="done">RAM</li><li class="done">Módulos y rendimiento</li><li class="current">ROM y flash</li><li class="">NVMe</li><li class="">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">ROM Y FLASH</p>
+      <h2 class="h2 mt-s">Memorias ROM y derivadas</h2>
+      <table class="tbl mt-m"><thead><tr><th>Tipo</th><th>Cómo se programa</th><th>¿Se borra?</th><th>Uso típico</th></tr></thead><tbody><tr><td><b>ROM de máscara</b></td><td>En fábrica</td><td>No</td><td>Series grandes con programa fijo</td></tr><tr><td><b>PROM</b></td><td>Una vez, con programador</td><td>No</td><td>Pequeñas series y prototipos</td></tr><tr><td><b>EPROM</b></td><td>Con programador</td><td>Sí, con luz ultravioleta</td><td>BIOS antiguas y microcontroladores</td></tr><tr><td><b>EEPROM</b></td><td>Eléctricamente, en el equipo</td><td>Sí, por posiciones</td><td>Pequeños ajustes y configuración</td></tr><tr><td><b>Flash</b></td><td>Eléctricamente</td><td>Sí, por bloques</td><td>BIOS/UEFI, USB, tarjetas y SSD</td></tr></tbody></table>
+    </div>
+    <div class="deck-footer"><span>ROM y flash</span><span class="slide-number" data-current="30" data-total="45"></span></div>
+    <div class="notes">La ROM guarda programas que no cambian, como el firmware. Después aparecieron variantes que se pueden programar y borrar.</div>
+  </section>
+
+  <section class="slide" data-title="La EPROM, con ventana de borrado">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos previos</li><li class="done">Jerarquía y caché</li><li class="done">RAM</li><li class="done">Módulos y rendimiento</li><li class="current">ROM y flash</li><li class="">NVMe</li><li class="">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">ROM Y FLASH</p>
+      <h2 class="h2 mt-s">La EPROM, con ventana de borrado</h2>
+      <div class="split mt-m"><div><ul><li>Se borra exponiendo el chip a <b>luz ultravioleta</b> a través de una <b>ventana de cuarzo</b>.</li><li>Se reprograma con un programador.</li><li>Se usó en <b>BIOS antiguas</b> y microcontroladores.</li></ul></div><div><figure class="image-card big"><img src="../teoria/assets/memoria/microcontrolador_eprom.jpg" alt="Microcontrolador Intel C8751H sin tapa, con su circuito integrado y los hilos de conexión"><figcaption>Intel C8751H, un microcontrolador con EPROM. Fuente: Wikimedia Commons.</figcaption></figure></div></div>
+    </div>
+    <div class="deck-footer"><span>ROM y flash</span><span class="slide-number" data-current="31" data-total="45"></span></div>
+    <div class="notes">Si tienes una EPROM real en el aula, enséñala: se reconoce por la ventana.</div>
+  </section>
+
+  <section class="slide" data-title="Memoria flash: la celda de puerta flotante">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos previos</li><li class="done">Jerarquía y caché</li><li class="done">RAM</li><li class="done">Módulos y rendimiento</li><li class="current">ROM y flash</li><li class="">NVMe</li><li class="">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">ROM Y FLASH</p>
+      <h2 class="h2 mt-s">Memoria flash: la celda de puerta flotante</h2>
+      <div class="split mt-m"><div><ul><li>Es una evolución de la EEPROM: se borra por <b>bloques</b>, así que es más rápida y barata.</li><li>Cada celda guarda información como <b>carga eléctrica atrapada</b> en una puerta flotante.</li><li>Admite un <b>número limitado de ciclos de escritura</b>.</li></ul></div><div><figure class="image-card big"><img src="../teoria/assets/memoria/celda_puerta_flotante.svg" alt="Esquema de una celda flash con puerta de control, puerta flotante, fuente, drenador y sustrato"><figcaption>Celda de puerta flotante.</figcaption></figure></div></div>
+    </div>
+    <div class="deck-footer"><span>ROM y flash</span><span class="slide-number" data-current="32" data-total="45"></span></div>
+    <div class="notes">Es la base de pendrives, tarjetas y SSD.</div>
+  </section>
+
+  <section class="slide" data-title="Flash NOR frente a NAND">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos previos</li><li class="done">Jerarquía y caché</li><li class="done">RAM</li><li class="done">Módulos y rendimiento</li><li class="current">ROM y flash</li><li class="">NVMe</li><li class="">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">ROM Y FLASH</p>
+      <h2 class="h2 mt-s">Flash NOR frente a NAND</h2>
+      <div class="split mt-m"><div><table class="tbl mt-m"><thead><tr><th></th><th>NOR</th><th>NAND</th></tr></thead><tbody><tr><td><b>Acceso</b></td><td>Aleatorio; permite ejecutar código</td><td>Por páginas y bloques</td></tr><tr><td><b>Densidad y coste</b></td><td>Menor densidad, más cara</td><td>Mayor densidad, más barata</td></tr><tr><td><b>Uso</b></td><td>Firmware y BIOS/UEFI</td><td>USB, tarjetas y SSD</td></tr></tbody></table></div><div><figure class="image-card big"><img src="../teoria/assets/memoria/chip_flash_spi_bios.jpg" alt="Chip de memoria flash SPI de ocho patillas en una placa base de portátil"><figcaption>Flash SPI con el firmware de una placa. Fuente: Wikimedia Commons.</figcaption></figure></div></div>
+    </div>
+    <div class="deck-footer"><span>ROM y flash</span><span class="slide-number" data-current="33" data-total="45"></span></div>
+    <div class="notes">El chip de ocho patillas de la foto guarda la BIOS/UEFI de la placa.</div>
+  </section>
+
+  <section class="slide" data-title="Celdas SLC, MLC, TLC y QLC">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos previos</li><li class="done">Jerarquía y caché</li><li class="done">RAM</li><li class="done">Módulos y rendimiento</li><li class="current">ROM y flash</li><li class="">NVMe</li><li class="">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">ROM Y FLASH</p>
+      <h2 class="h2 mt-s">Celdas SLC, MLC, TLC y QLC</h2>
+      <table class="tbl mt-m"><thead><tr><th>Tipo</th><th>Bits por celda</th><th>Capacidad y precio</th><th>Resistencia y velocidad</th></tr></thead><tbody><tr><td><b>SLC</b></td><td>1</td><td>Menor capacidad y más caro</td><td>La mayor</td></tr><tr><td><b>MLC</b></td><td>2</td><td>Intermedio</td><td>Alta</td></tr><tr><td><b>TLC</b></td><td>3</td><td>Más capacidad y más barato</td><td>Media</td></tr><tr><td><b>QLC</b></td><td>4</td><td>La mayor capacidad y el menor precio</td><td>La menor</td></tr></tbody></table><div class="callout">Más bits por celda = más barato por dato, pero <b>se desgasta antes</b> y se escribe más despacio. Por eso los SSD usan <b>wear leveling</b> y <b>TRIM</b>.</div>
+    </div>
+    <div class="deck-footer"><span>ROM y flash</span><span class="slide-number" data-current="34" data-total="45"></span></div>
+    <div class="notes">En la unidad de almacenamiento se amplía con los niveles de carga y la caché SLC.</div>
+  </section>
+
+  <section class="slide" data-title="3D NAND">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos previos</li><li class="done">Jerarquía y caché</li><li class="done">RAM</li><li class="done">Módulos y rendimiento</li><li class="current">ROM y flash</li><li class="">NVMe</li><li class="">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">ROM Y FLASH</p>
+      <h2 class="h2 mt-s">3D NAND</h2>
+      <div class="split mt-m"><div><ul><li>Para ganar capacidad sin agrandar el chip, las celdas se <b>apilan en capas</b>.</li><li>Es la técnica de los <b>SSD actuales</b>.</li><li>Los canales verticales atraviesan las capas.</li></ul></div><div><figure class="image-card big"><img src="../teoria/assets/memoria/3DNAND2.webp" alt="Esquema de la arquitectura 3D NAND con capas apiladas y canales verticales"><figcaption>3D NAND. Los rótulos están en inglés.</figcaption></figure></div></div>
+    </div>
+    <div class="deck-footer"><span>ROM y flash</span><span class="slide-number" data-current="35" data-total="45"></span></div>
+    <div class="notes">Crecer en vertical en lugar de reducir el tamaño de la celda.</div>
+  </section>
+
+  <section class="slide" data-title="De la ROM a NVMe: línea de tiempo">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos previos</li><li class="done">Jerarquía y caché</li><li class="done">RAM</li><li class="done">Módulos y rendimiento</li><li class="current">ROM y flash</li><li class="">NVMe</li><li class="">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">ROM Y FLASH</p>
+      <h2 class="h2 mt-s">De la ROM a NVMe: línea de tiempo</h2>
+      <div class="timeline mt-m"><div class="tl"><b>1956</b><span class="dim sm"><b>PROM</b>: la concibe Wen Tsing Chow para el ordenador de un misil.</span></div><div class="tl"><b>1971</b><span class="dim sm"><b>EPROM</b>: Dov Frohman (Intel). Se borra con luz ultravioleta.</span></div><div class="tl"><b>Años 70</b><span class="dim sm"><b>EEPROM</b>: borrado eléctrico. Prototipos en 1972 y patente de Eli Harari en 1977.</span></div><div class="tl"><b>1984-1988</b><span class="dim sm"><b>Flash</b>: Fujio Masuoka (Toshiba) la presenta en 1984 (NOR); primer NOR comercial de Intel en 1988.</span></div><div class="tl"><b>SSD SATA</b><span class="dim sm">Chips NAND + controlador por la interfaz SATA, que limita la velocidad.</span></div><div class="tl"><b>2011</b><span class="dim sm"><b>NVMe 1.0</b>: 1 de marzo de 2011. Conexión directa por PCIe.</span></div></div><div class="callout">Las fechas de EEPROM y NAND varían según la fuente porque se distingue entre idea, presentación y producto comercial.</div>
+    </div>
+    <div class="deck-footer"><span>ROM y flash</span><span class="slide-number" data-current="36" data-total="45"></span></div>
+    <div class="notes">Verificado con Computer History Museum, Intel, IEEE y NVM Express (referencias en los apuntes).</div>
+  </section>
+
+  <section class="slide" data-title="¿Qué es NVMe?">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos previos</li><li class="done">Jerarquía y caché</li><li class="done">RAM</li><li class="done">Módulos y rendimiento</li><li class="done">ROM y flash</li><li class="current">NVMe</li><li class="">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">NVME</p>
+      <h2 class="h2 mt-s">¿Qué es NVMe?</h2>
+      <table class="tbl mt-m"><thead><tr><th>Concepto</th><th>Qué es</th></tr></thead><tbody><tr><td><b>M.2</b></td><td>El <b>formato y el conector</b> de la unidad</td></tr><tr><td><b>NVMe</b></td><td>El <b>protocolo</b> con el que el SSD recibe las órdenes</td></tr><tr><td><b>PCIe</b></td><td>El <b>bus</b> por el que viajan los datos</td></tr></tbody></table><div class="callout"><b>NVMe</b> no es un tipo de memoria ni un conector: la memoria sigue siendo flash NAND. Un SSD M.2 puede ser <b>SATA o NVMe</b>: comprueba el protocolo y no solo el formato.</div>
+    </div>
+    <div class="deck-footer"><span>NVMe</span><span class="slide-number" data-current="37" data-total="45"></span></div>
+    <div class="notes">Es la pregunta que más se repite: ¿NVMe es un protocolo o una tecnología de almacenamiento? Es un protocolo.</div>
+  </section>
+
+  <section class="slide" data-title="Ventajas frente a SATA y AHCI">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos previos</li><li class="done">Jerarquía y caché</li><li class="done">RAM</li><li class="done">Módulos y rendimiento</li><li class="done">ROM y flash</li><li class="current">NVMe</li><li class="">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">NVME</p>
+      <h2 class="h2 mt-s">Ventajas frente a SATA y AHCI</h2>
+      <div class="split mt-m"><div><ul><li><b>PCIe en lugar de SATA</b>: cuatro líneas, muy por encima de los 600 MB/s de SATA III. Con PCIe 4.0 x4, unos 7,9 GB/s teóricos.</li><li><b>Más órdenes en paralelo</b>: AHCI tiene una sola cola; NVMe admite muchas.</li><li><b>Menor latencia</b>.</li></ul></div><div><figure class="image-card big"><img src="../teoria/assets/memoria/ssd_nvme_m2.jpg" alt="SSD NVMe de formato M.2 2280 con muesca de clave M"><figcaption>SSD NVMe M.2 2280, clave M. Fuente: Wikimedia Commons.</figcaption></figure></div></div>
+    </div>
+    <div class="deck-footer"><span>NVMe</span><span class="slide-number" data-current="38" data-total="45"></span></div>
+    <div class="notes">AHCI se diseñó para discos mecánicos; NVMe, para aprovechar el paralelismo de la flash.</div>
+  </section>
+
+  <section class="slide" data-title="Claves del conector M.2">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos previos</li><li class="done">Jerarquía y caché</li><li class="done">RAM</li><li class="done">Módulos y rendimiento</li><li class="done">ROM y flash</li><li class="current">NVMe</li><li class="">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">NVME</p>
+      <h2 class="h2 mt-s">Claves del conector M.2</h2>
+      <figure class="image-card big"><img src="../teoria/assets/memoria/m2_claves.svg" alt="Claves del conector M.2 con la posición de las muescas y las interfaces de cada una"><figcaption>Las muescas indican qué interfaces lleva el conector.</figcaption></figure>
+    </div>
+    <div class="deck-footer"><span>NVMe</span><span class="slide-number" data-current="39" data-total="45"></span></div>
+    <div class="notes">La muesca evita conectar una unidad incompatible, pero conviene comprobar siempre el manual de la placa.</div>
+  </section>
+
+  <section class="slide" data-title="Instalación de una unidad NVMe">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos previos</li><li class="done">Jerarquía y caché</li><li class="done">RAM</li><li class="done">Módulos y rendimiento</li><li class="done">ROM y flash</li><li class="current">NVMe</li><li class="">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">NVME</p>
+      <h2 class="h2 mt-s">Instalación de una unidad NVMe</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>Comprueba la ranura</h4><div class="dim sm"><p>Que admita <b>NVMe</b> y no solo SATA, y qué <b>versión de PCIe</b> y cuántas líneas ofrece.</p></div></div><div class="concept-box compact"><h4>Líneas compartidas</h4><div class="dim sm"><p>Algunas ranuras M.2 comparten líneas con puertos SATA u otras ranuras: <b>consulta el manual</b>.</p></div></div><div class="concept-box compact"><h4>Temperatura</h4><div class="dim sm"><p>Las unidades rápidas pueden calentarse y <b>reducir su velocidad</b>: usa el disipador de la placa.</p></div></div><div class="concept-box compact"><h4>Fijación</h4><div class="dim sm"><p>Sujeta la unidad con su <b>tornillo</b> para que no quede suelta.</p></div></div></div>
+    </div>
+    <div class="deck-footer"><span>NVMe</span><span class="slide-number" data-current="40" data-total="45"></span></div>
+    <div class="notes">Se amplía en la unidad de almacenamiento (montaje físico y compatibilidad).</div>
+  </section>
+
+  <section class="slide" data-title="Comparativa de tecnologías de memoria">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos previos</li><li class="done">Jerarquía y caché</li><li class="done">RAM</li><li class="done">Módulos y rendimiento</li><li class="done">ROM y flash</li><li class="done">NVMe</li><li class="current">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">PRÁCTICA Y CIERRE</p>
+      <h2 class="h2 mt-s">Comparativa de tecnologías de memoria</h2>
+      <table class="tbl mt-m"><thead><tr><th>Tecnología</th><th>¿Volátil?</th><th>Velocidad</th><th>Capacidad típica</th><th>Uso</th></tr></thead><tbody><tr><td><b>SRAM</b></td><td>Sí</td><td>Muy alta</td><td>Pequeña</td><td>Cachés de la CPU</td></tr><tr><td><b>DRAM</b></td><td>Sí</td><td>Alta</td><td>Media</td><td>Memoria principal</td></tr><tr><td><b>ROM, PROM y EPROM</b></td><td>No</td><td>Media</td><td>Muy pequeña</td><td>Programas fijos antiguos</td></tr><tr><td><b>EEPROM</b></td><td>No</td><td>Baja</td><td>Muy pequeña</td><td>Pequeños ajustes</td></tr><tr><td><b>Flash NOR</b></td><td>No</td><td>Media (lectura rápida)</td><td>Pequeña</td><td>Firmware y BIOS/UEFI</td></tr><tr><td><b>Flash NAND (SSD SATA)</b></td><td>No</td><td>Media-alta</td><td>Alta</td><td>Almacenamiento</td></tr><tr><td><b>Flash NAND (SSD NVMe)</b></td><td>No</td><td>Muy alta</td><td>Alta</td><td>Almacenamiento rápido</td></tr></tbody></table>
+    </div>
+    <div class="deck-footer"><span>Práctica y cierre</span><span class="slide-number" data-current="41" data-total="45"></span></div>
+    <div class="notes">Es la tabla de repaso del tema.</div>
+  </section>
+
+  <section class="slide" data-title="Checklist: instalar RAM">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos previos</li><li class="done">Jerarquía y caché</li><li class="done">RAM</li><li class="done">Módulos y rendimiento</li><li class="done">ROM y flash</li><li class="done">NVMe</li><li class="current">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">PRÁCTICA Y CIERRE</p>
+      <h2 class="h2 mt-s">Checklist: instalar RAM</h2>
+      <div class="exercise"><ol class="q"><li>Verifica el <b>tipo DDR</b> compatible con la placa.</li><li>Comprueba el <b>formato físico</b>: DIMM o SO-DIMM.</li><li>Instala los módulos en las <b>ranuras recomendadas</b> para dual channel.</li><li>Activa <b>XMP o EXPO</b> si el sistema lo soporta.</li><li>Revisa la <b>QVL</b> del fabricante para evitar incompatibilidades.</li></ol></div>
+    </div>
+    <div class="deck-footer"><span>Práctica y cierre</span><span class="slide-number" data-current="42" data-total="45"></span></div>
+    <div class="notes">Plantéalo como práctica de taller: cada pareja monta y verifica en la BIOS.</div>
+  </section>
+
+  <section class="slide" data-title="Diagnóstico básico de la RAM">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos previos</li><li class="done">Jerarquía y caché</li><li class="done">RAM</li><li class="done">Módulos y rendimiento</li><li class="done">ROM y flash</li><li class="done">NVMe</li><li class="current">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">PRÁCTICA Y CIERRE</p>
+      <h2 class="h2 mt-s">Diagnóstico básico de la RAM</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>Síntomas frecuentes</h4><div class="dim sm"><ul><li>El equipo <b>no arranca</b>.</li><li>Se reconoce <b>menos memoria</b> de la instalada.</li><li>Reinicios o errores aleatorios.</li></ul></div></div><div class="concept-box compact"><h4>Pasos típicos</h4><div class="dim sm"><ul><li>Probar los módulos <b>por separado</b>.</li><li>Cambiar de ranura.</li><li>Revisar compatibilidad y ajustes en la BIOS.</li><li>Comprobar con <b>MemTest86</b>.</li><li>Equipo apagado y desenchufado: limpiar contactos con alcohol isopropílico y dejar secar.</li></ul></div></div></div>
+    </div>
+    <div class="deck-footer"><span>Práctica y cierre</span><span class="slide-number" data-current="43" data-total="45"></span></div>
+    <div class="notes">Insiste en apagar y desenchufar antes de manipular los módulos.</div>
+  </section>
+
+  <section class="slide" data-title="Preguntas de repaso">
+    <aside class="sidebar"><div class="brand">U05</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Conceptos previos</li><li class="done">Jerarquía y caché</li><li class="done">RAM</li><li class="done">Módulos y rendimiento</li><li class="done">ROM y flash</li><li class="done">NVMe</li><li class="current">Práctica y cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">PRÁCTICA Y CIERRE</p>
+      <h2 class="h2 mt-s">Preguntas de repaso</h2>
+      <div class="exercise"><ol class="q"><li>¿Qué diferencia hay entre memoria estática y dinámica y dónde se usa cada una?</li><li>¿Por qué la caché hace que el procesador espere menos a la RAM?</li><li>¿Por qué es más rápido leer datos de la misma fila que saltar entre filas?</li><li>¿Qué significa que DDR4-3200 alcance 3200 MT/s a 1600 MHz?</li><li>¿Para qué sirve el chip SPD y qué son XMP y EXPO?</li><li>¿En qué se diferencian la flash NOR y la NAND?</li><li>¿Qué son M.2, NVMe y PCIe? ¿Un SSD M.2 es siempre NVMe?</li></ol></div>
+    </div>
+    <div class="deck-footer"><span>Práctica y cierre</span><span class="slide-number" data-current="44" data-total="45"></span></div>
+    <div class="notes">Pueden resolverse por parejas y ponerse en común. Las respuestas están en los apuntes.</div>
+  </section>
+
+  <section class="slide full" data-title="Qué debes llevarte">
+    
+    
+      <p class="kicker">PRÁCTICA Y CIERRE</p>
+      <h1 class="h1 mt-s">Qué debes llevarte.</h1>
+      <div class="summary-strip s5"><div class="concept-box"><h4>Conceptos</h4><p class="dim sm">Volátil o no, estática o dinámica, síncrona o asíncrona.</p></div><div class="concept-box"><h4>Jerarquía</h4><p class="dim sm">La caché (SRAM) reduce la espera a la RAM. Localidad y niveles L1, L2 y L3.</p></div><div class="concept-box"><h4>RAM</h4><p class="dim sm">DDR compatible con la placa, dual channel y perfiles SPD, XMP y EXPO.</p></div><div class="concept-box"><h4>ROM y flash</h4><p class="dim sm">De la ROM a la flash NAND; más bits por celda, más desgaste.</p></div><div class="concept-box"><h4>NVMe</h4><p class="dim sm">Es el protocolo sobre PCIe; M.2 es solo el formato.</p></div></div><div class="callout"><b>Antes de terminar.</b> Explica en voz alta el camino de un dato desde el almacenamiento hasta el núcleo de la CPU.</div>
+    
+    <div class="deck-footer"><span>Práctica y cierre</span><span class="slide-number" data-current="45" data-total="45"></span></div>
+    <div class="notes">Cierra con una comprobación oral breve.</div>
+  </section>
+
+</div>
+<script src="../../slides/html-ppt-assets/runtime.js"></script>
+</body>
+</html>

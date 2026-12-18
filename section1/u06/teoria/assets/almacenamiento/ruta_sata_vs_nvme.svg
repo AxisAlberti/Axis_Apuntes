@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#444"/></marker></defs>
+<rect width="1000" height="560" fill="#fff"/>
+<text x="500" y="34" text-anchor="middle" font-size="24" font-weight="bold" fill="#222">Camino de los datos: SSD SATA frente a SSD NVMe</text>
+<rect x="20" y="60" width="470" height="470" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
+<text x="255" y="92" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">SSD SATA</text>
+<rect x="155" y="115" width="200" height="50" rx="8" fill="#37474f"/><text x="255.0" y="146.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">CPU</text>
+<line x1="255" y1="165" x2="255" y2="205" stroke="#444" stroke-width="3" marker-end="url(#a)"/>
+<rect x="155" y="205" width="200" height="60" rx="8" fill="#546e7a"/><text x="255.0" y="235.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">Chipset</text><text x="255.0" y="253.0" text-anchor="middle" font-size="12" fill="#fff">controlador SATA (AHCI)</text>
+<line x1="255" y1="265" x2="255" y2="305" stroke="#444" stroke-width="3" marker-end="url(#a)"/>
+<rect x="155" y="305" width="200" height="50" rx="8" fill="#f9a825"/><text x="255.0" y="336.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#222">Cable y puerto SATA</text>
+<line x1="255" y1="355" x2="255" y2="395" stroke="#444" stroke-width="3" marker-end="url(#a)"/>
+<rect x="155" y="395" width="200" height="50" rx="8" fill="#ef6c00"/><text x="255.0" y="426.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">SSD SATA</text>
+<text x="255" y="476" text-anchor="middle" font-size="14" fill="#333">Protocolo AHCI: 1 cola de 32 órdenes</text>
+<text x="255" y="498" text-anchor="middle" font-size="14" fill="#c62828" font-weight="bold">Máximo práctico: unos 550 MB/s</text>
+<rect x="510" y="60" width="470" height="470" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="745" y="92" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">SSD NVMe</text>
+<rect x="645" y="115" width="200" height="50" rx="8" fill="#37474f"/><text x="745.0" y="146.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">CPU</text>
+<line x1="745" y1="165" x2="745" y2="205" stroke="#444" stroke-width="3" marker-end="url(#a)"/>
+<rect x="645" y="205" width="200" height="60" rx="8" fill="#2e7d32"/><text x="745.0" y="235.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">Líneas PCIe (x4)</text><text x="745.0" y="253.0" text-anchor="middle" font-size="12" fill="#fff">directas a la CPU o al chipset</text>
+<line x1="745" y1="265" x2="745" y2="305" stroke="#444" stroke-width="3" marker-end="url(#a)"/>
+<rect x="645" y="305" width="200" height="50" rx="8" fill="#66bb6a"/><text x="745.0" y="336.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#1b1b1b">Ranura M.2 (clave M)</text>
+<line x1="745" y1="355" x2="745" y2="395" stroke="#444" stroke-width="3" marker-end="url(#a)"/>
+<rect x="645" y="395" width="200" height="50" rx="8" fill="#1b5e20"/><text x="745.0" y="426.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">SSD NVMe</text>
+<text x="745" y="476" text-anchor="middle" font-size="14" fill="#333">Protocolo NVMe: hasta 64 000 colas</text>
+<text x="745" y="498" text-anchor="middle" font-size="14" fill="#2e7d32" font-weight="bold">Varios GB/s y menor latencia</text>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 780" font-family="Helvetica, Arial, sans-serif">
+<rect width="1000" height="780" fill="#ffffff"/>
+<text x="500" y="38" text-anchor="middle" font-size="26" font-weight="bold" fill="#222">Jerarquía de memoria y almacenamiento</text>
+<text x="300" y="82" text-anchor="middle" font-size="15" fill="#444">▲ Más rápida, más cara por byte y de menor capacidad</text>
+<polygon points="195.0,100 405.0,100 423.4,162 176.6,162" fill="#b71c1c" stroke="#ffffff" stroke-width="1"/>
+<text x="300" y="137.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">Registros</text>
+<line x1="422.2" y1="131.0" x2="640" y2="131.0" stroke="#bbb" stroke-dasharray="4 4"/>
+<text x="650" y="128.0" font-size="15" font-weight="bold" fill="#222">Dentro del núcleo de la CPU</text>
+<text x="650" y="147.0" font-size="14" fill="#555">≈ un ciclo de reloj · Volátil</text>
+<polygon points="175.4,166 424.6,166 443.0,228 157.0,228" fill="#d84315" stroke="#ffffff" stroke-width="1"/>
+<text x="300" y="203.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">Caché L1</text>
+<line x1="441.8" y1="197.0" x2="640" y2="197.0" stroke="#bbb" stroke-dasharray="4 4"/>
+<text x="650" y="194.0" font-size="15" font-weight="bold" fill="#222">SRAM privada de cada núcleo</text>
+<text x="650" y="213.0" font-size="14" fill="#555">≈ 1 ns · Volátil</text>
+<polygon points="155.8,232 444.2,232 462.5,294 137.5,294" fill="#e65100" stroke="#ffffff" stroke-width="1"/>
+<text x="300" y="269.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">Caché L2</text>
+<line x1="461.3" y1="263.0" x2="640" y2="263.0" stroke="#bbb" stroke-dasharray="4 4"/>
+<text x="650" y="260.0" font-size="15" font-weight="bold" fill="#222">SRAM de cada núcleo o grupo</text>
+<text x="650" y="279.0" font-size="14" fill="#555">pocos ns · Volátil</text>
+<polygon points="136.3,298 463.7,298 482.1,360 117.9,360" fill="#f9a825" stroke="#ffffff" stroke-width="1"/>
+<text x="300" y="335.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#222">Caché L3</text>
+<line x1="480.9" y1="329.0" x2="640" y2="329.0" stroke="#bbb" stroke-dasharray="4 4"/>
+<text x="650" y="326.0" font-size="15" font-weight="bold" fill="#222">SRAM compartida entre núcleos</text>
+<text x="650" y="345.0" font-size="14" fill="#555">decenas de ns · Volátil</text>
+<polygon points="116.7,364 483.3,364 501.7,426 98.3,426" fill="#7cb342" stroke="#ffffff" stroke-width="1"/>
+<text x="300" y="401.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#1b1b1b">Memoria RAM</text>
+<line x1="500.5" y1="395.0" x2="640" y2="395.0" stroke="#bbb" stroke-dasharray="4 4"/>
+<text x="650" y="392.0" font-size="15" font-weight="bold" fill="#222">DRAM (DDR, LPDDR)</text>
+<text x="650" y="411.0" font-size="14" fill="#555">unos 100 ns · Volátil</text>
+<polygon points="97.1,430 502.9,430 521.3,492 78.7,492" fill="#00897b" stroke="#ffffff" stroke-width="1"/>
+<text x="300" y="467.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">SSD (NVMe y SATA)</text>
+<line x1="520.1" y1="461.0" x2="640" y2="461.0" stroke="#bbb" stroke-dasharray="4 4"/>
+<text x="650" y="458.0" font-size="15" font-weight="bold" fill="#222">Flash NAND</text>
+<text x="650" y="477.0" font-size="14" fill="#555">decenas de µs · No volátil</text>
+<polygon points="77.5,496 522.5,496 540.8,558 59.2,558" fill="#1e88e5" stroke="#ffffff" stroke-width="1"/>
+<text x="300" y="533.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">Disco duro (HDD)</text>
+<line x1="539.7" y1="527.0" x2="640" y2="527.0" stroke="#bbb" stroke-dasharray="4 4"/>
+<text x="650" y="524.0" font-size="15" font-weight="bold" fill="#222">Platos magnéticos</text>
+<text x="650" y="543.0" font-size="14" fill="#555">milisegundos · No volátil</text>
+<polygon points="58.0,562 542.0,562 560.4,624 39.6,624" fill="#3949ab" stroke="#ffffff" stroke-width="1"/>
+<text x="300" y="599.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">Cachés de red y sincronización</text>
+<line x1="559.2" y1="593.0" x2="640" y2="593.0" stroke="#bbb" stroke-dasharray="4 4"/>
+<text x="650" y="590.0" font-size="15" font-weight="bold" fill="#222">Navegador, CDN, copia local</text>
+<text x="650" y="609.0" font-size="14" fill="#555">milisegundos · No volátil</text>
+<polygon points="38.4,628 561.6,628 580.0,690 20.0,690" fill="#6a1b9a" stroke="#ffffff" stroke-width="1"/>
+<text x="300" y="665.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">Almacenamiento en la nube</text>
+<line x1="578.8" y1="659.0" x2="640" y2="659.0" stroke="#bbb" stroke-dasharray="4 4"/>
+<text x="650" y="656.0" font-size="15" font-weight="bold" fill="#222">Servicios remotos por Internet</text>
+<text x="650" y="675.0" font-size="14" fill="#555">decenas de ms o más · No volátil</text>
+<text x="300" y="720" text-anchor="middle" font-size="15" fill="#444">▼ Más lenta, más barata por byte y de mayor capacidad</text>
+<text x="500" y="752" text-anchor="middle" font-size="12" fill="#777">Los tiempos son órdenes de magnitud y dependen del modelo, de la generación y de la red.</text>
+</svg>

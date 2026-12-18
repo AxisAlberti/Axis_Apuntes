@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="engineering-whiteprint">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>U8 - Microprocesadores</title>
+<link rel="stylesheet" href="../../slides/html-ppt-assets/fonts.css">
+<link rel="stylesheet" href="../../slides/html-ppt-assets/base.css">
+<link rel="stylesheet" href="../../slides/html-ppt-assets/animations/animations.css">
+<link rel="stylesheet" id="theme-link" href="../../slides/html-ppt-assets/themes/engineering-whiteprint.css">
+<link rel="stylesheet" href="../../slides/html-ppt-assets/course-module.css">
+<link rel="stylesheet" href="../../slides/html-ppt-assets/section1-educational.css">
+<style>
+.tpl-course-module .slide{padding:56px 64px 48px}
+.tpl-course-module .h2{font-size:clamp(26px,3.2vw,40px)}
+.tpl-course-module .sm,.tpl-course-module .sm li{font-size:clamp(13px,1.15vw,16px);line-height:1.45}
+.tpl-course-module .sm ul{margin:0;padding-left:18px}
+.tpl-course-module .sm p{margin:0}
+.tpl-course-module .concept-box.compact h4{margin:0 0 6px;font-size:clamp(14px,1.2vw,17px)}
+.tpl-course-module .card-grid.c3,.tpl-course-module .term-grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tpl-course-module .card-grid.mt-m,.tpl-course-module .term-grid.mt-m{margin-top:14px}
+.tpl-course-module .tbl{width:100%;border-collapse:collapse;font-size:clamp(12px,1.1vw,15px);background:var(--surface);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.tpl-course-module .tbl th{background:var(--accent);color:#fff;text-align:left;padding:8px 12px}
+.tpl-course-module .tbl td{padding:7px 12px;border-bottom:1px solid var(--border);color:var(--text-2)}
+.tpl-course-module .tbl tr:nth-child(even) td{background:var(--surface-2)}
+.tpl-course-module .callout{margin-top:14px;padding:12px 18px;font-size:clamp(13px,1.15vw,16px)}
+.tpl-course-module .split{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.tpl-course-module .split ul{font-size:clamp(14px,1.3vw,18px);line-height:1.5;padding-left:20px;margin:0}
+.tpl-course-module .split li{margin-bottom:8px}
+.tpl-course-module .image-card.big img{height:auto;max-height:52vh;width:100%}
+.tpl-course-module .rule321{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tpl-course-module .rule321 span{background:var(--accent);color:#fff;text-align:center;font-weight:700;padding:14px;border-radius:var(--radius)}
+.tpl-course-module .exercise ol.q{margin:0;padding-left:22px;font-size:clamp(14px,1.3vw,18px);line-height:1.6}
+.tpl-course-module .summary-strip.s5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:860px){.tpl-course-module .split,.tpl-course-module .card-grid.c3,.tpl-course-module .term-grid.c3,.tpl-course-module .summary-strip.s5{grid-template-columns:1fr}.tpl-course-module .image-card.big img{max-height:34vh}}
+</style>
+</head>
+<body class="tpl-course-module" data-themes="engineering-whiteprint,academic-paper,blueprint,corporate-clean,aurora,swiss-grid" data-theme-base="../../slides/html-ppt-assets/themes/">
+<a class="logo-badge" href="../../../"><img src="../../../assets/logo.png" alt="Logo IES Rafael Alberti"><span>IES Rafael Alberti</span></a>
+<a class="return-button" href="../">Volver a la unidad</a>
+<div class="deck">
+
+  <section class="slide full" data-title="Portada">
+    <p class="kicker">MONTAJE Y MANTENIMIENTO · U08</p>
+    <h1 class="h1 mt-s">U08 · Microprocesadores</h1>
+    <p class="lede mt-l" style="max-width:64ch">Arquitectura interna, caché, núcleos e hilos, integración, instrucciones, seguridad, energía y montaje.</p>
+    <div class="row mt-l" style="gap:16px;flex-wrap:wrap">
+      <span class="pill-academic">apoyo visual de aula</span>
+      <span class="pill-academic">modo presentador</span>
+      <span class="pill-academic">enfoque práctico</span>
+    </div>
+    <div class="deck-footer"><span>Sección 1 · Montaje y mantenimiento</span><span class="slide-number" data-current="1" data-total="38"></span></div>
+    <div class="notes">Abre con una pregunta: «¿Qué hace que un procesador sea más rápido que otro?». La presentación resume los apuntes, no los sustituye.</div>
+  </section>
+
+  <section class="slide" data-title="Objetivos">
+    <aside class="sidebar"><div class="brand">U08</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="current">Introducción</li><li class="">Arquitectura</li><li class="">Caché</li><li class="">Núcleos e hilos</li><li class="">Integración</li><li class="">ISA y seguridad</li><li class="">Energía</li><li class="">Montaje</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">OBJETIVOS</p>
+      <h2 class="h2 mt-s">Al terminar esta unidad podrás…</h2>
+      <div class="stack mt-m"><div class="concept-box compact"><h4>1. Explicar qué es un microprocesador y su relación con RAM, chipset y periféricos.</h4></div><div class="concept-box compact"><h4>2. Describir los bloques internos, los registros y el ciclo de instrucción.</h4></div><div class="concept-box compact"><h4>3. Explicar la función de la caché y diferenciar núcleos, hilos y SMT.</h4></div><div class="concept-box compact"><h4>4. Distinguir x86-64, ARM y RISC-V y conocer las extensiones principales.</h4></div><div class="concept-box compact"><h4>5. Interpretar TDP, turbo y throttling para elegir refrigeración y fuente.</h4></div><div class="concept-box compact"><h4>6. Elegir, montar y diagnosticar un procesador.</h4></div></div>
+    </div>
+    <div class="deck-footer"><span>Introducción</span><span class="slide-number" data-current="2" data-total="38"></span></div>
+    <div class="notes">Pide que marquen qué objetivos creen dominar ya.</div>
+  </section>
+
+  <section class="slide" data-title="Qué es el microprocesador">
+    <aside class="sidebar"><div class="brand">U08</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="current">Introducción</li><li class="">Arquitectura</li><li class="">Caché</li><li class="">Núcleos e hilos</li><li class="">Integración</li><li class="">ISA y seguridad</li><li class="">Energía</li><li class="">Montaje</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">INTRODUCCIÓN</p>
+      <h2 class="h2 mt-s">Qué es el microprocesador</h2>
+      <div class="split mt-m"><div><ul><li>Circuito integrado que <b>interpreta y ejecuta</b> las instrucciones.</li><li>Fabricado sobre <b>silicio</b>, con miles de millones de <b>transistores</b>.</li><li>Partes: <b>die</b>, sustrato e <b>IHS</b> (tapa metálica).</li><li>Coordina RAM, chipset y periféricos.</li></ul></div><div><figure class="image-card big"><img src="../teoria/assets/cpu/oblea_486.jpg" alt="Oblea de silicio con procesadores Intel 486"><figcaption>Oblea con decenas de CPU (Bill Smith, CC BY 2.0).</figcaption></figure></div></div>
+    </div>
+    <div class="deck-footer"><span>Introducción</span><span class="slide-number" data-current="3" data-total="38"></span></div>
+    <div class="notes">Pregunta de entrada: ¿qué pasaría si el equipo no tuviera CPU?</div>
+  </section>
+
+  <section class="slide" data-title="Funciones principales">
+    <aside class="sidebar"><div class="brand">U08</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="current">Introducción</li><li class="">Arquitectura</li><li class="">Caché</li><li class="">Núcleos e hilos</li><li class="">Integración</li><li class="">ISA y seguridad</li><li class="">Energía</li><li class="">Montaje</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">INTRODUCCIÓN</p>
+      <h2 class="h2 mt-s">Funciones principales</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>Ejecutar</h4><div class="dim sm"><p>Instrucciones de programas y del sistema operativo.</p></div></div><div class="concept-box compact"><h4>Calcular</h4><div class="dim sm"><p>Operaciones aritméticas y lógicas.</p></div></div><div class="concept-box compact"><h4>Controlar el flujo</h4><div class="dim sm"><p>Decisiones, bucles y saltos.</p></div></div><div class="concept-box compact"><h4>Coordinar</h4><div class="dim sm"><p>Intercambio de datos con memoria y dispositivos.</p></div></div></div><div class="callout"><b>Pregunta de aula.</b> ¿Puede arrancar un ordenador sin microprocesador?</div>
+    </div>
+    <div class="deck-footer"><span>Introducción</span><span class="slide-number" data-current="4" data-total="38"></span></div>
+    <div class="notes">Resume las funciones antes de entrar en la arquitectura.</div>
+  </section>
+
+  <section class="slide" data-title="Vocabulario esencial">
+    <aside class="sidebar"><div class="brand">U08</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="current">Introducción</li><li class="">Arquitectura</li><li class="">Caché</li><li class="">Núcleos e hilos</li><li class="">Integración</li><li class="">ISA y seguridad</li><li class="">Energía</li><li class="">Montaje</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">INTRODUCCIÓN</p>
+      <h2 class="h2 mt-s">Vocabulario esencial</h2>
+      <table class="tbl mt-m"><thead><tr><th>Término</th><th>Definición</th></tr></thead><tbody><tr><td><b>CPU</b></td><td>Unidad central de proceso o microprocesador.</td></tr><tr><td><b>Núcleo</b></td><td>Unidad de procesamiento física e independiente.</td></tr><tr><td><b>Hilo</b></td><td>Línea de ejecución dentro de un proceso.</td></tr><tr><td><b>Caché</b></td><td>Memoria rápida entre la CPU y la RAM.</td></tr><tr><td><b>IPC</b></td><td>Instrucciones por ciclo de reloj.</td></tr><tr><td><b>TDP</b></td><td>Referencia térmica de diseño.</td></tr><tr><td><b>Socket</b></td><td>Zócalo de la placa donde se instala la CPU.</td></tr></tbody></table>
+    </div>
+    <div class="deck-footer"><span>Introducción</span><span class="slide-number" data-current="5" data-total="38"></span></div>
+    <div class="notes">Es un resumen: el glosario completo está en los apuntes.</div>
+  </section>
+
+  <section class="slide" data-title="La CPU en el sistema">
+    <aside class="sidebar"><div class="brand">U08</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="current">Introducción</li><li class="">Arquitectura</li><li class="">Caché</li><li class="">Núcleos e hilos</li><li class="">Integración</li><li class="">ISA y seguridad</li><li class="">Energía</li><li class="">Montaje</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">INTRODUCCIÓN</p>
+      <h2 class="h2 mt-s">La CPU en el sistema</h2>
+      <div class="split mt-m"><div><ul><li>La <b>RAM</b> guarda programas y datos en uso.</li><li>Gráfica y SSD NVMe usan líneas <b>PCIe</b> de la CPU.</li><li>El <b>chipset</b> amplía USB, SATA y red.</li></ul></div><div><figure class="image-card big"><img src="../teoria/assets/cpu/cpu_entorno.svg" alt="CPU conectada a RAM, gráfica, SSD NVMe y chipset"><figcaption>La CPU moderna y su entorno.</figcaption></figure></div></div>
+    </div>
+    <div class="deck-footer"><span>Introducción</span><span class="slide-number" data-current="6" data-total="38"></span></div>
+    <div class="notes">Señala cada conexión en el esquema.</div>
+  </section>
+
+  <section class="slide" data-title="CPU, GPU y NPU">
+    <aside class="sidebar"><div class="brand">U08</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="current">Introducción</li><li class="">Arquitectura</li><li class="">Caché</li><li class="">Núcleos e hilos</li><li class="">Integración</li><li class="">ISA y seguridad</li><li class="">Energía</li><li class="">Montaje</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">INTRODUCCIÓN</p>
+      <h2 class="h2 mt-s">CPU, GPU y NPU</h2>
+      <table class="tbl mt-m"><thead><tr><th></th><th>CPU</th><th>GPU</th><th>NPU</th></tr></thead><tbody><tr><td><b>Diseño</b></td><td>Pocos núcleos potentes</td><td>Muchísimos núcleos simples</td><td>Circuitos para redes neuronales</td></tr><tr><td><b>Fortaleza</b></td><td>Control y tareas variadas</td><td>Cálculo paralelo</td><td>IA con bajo consumo</td></tr><tr><td><b>Uso</b></td><td>Sistema operativo, ofimática</td><td>Juegos, vídeo, render</td><td>Voz, desenfoque de fondo</td></tr></tbody></table><div class="callout"><b>Idea clave.</b> Cooperan: la CPU coordina y la GPU o la NPU aceleran.</div>
+    </div>
+    <div class="deck-footer"><span>Introducción</span><span class="slide-number" data-current="7" data-total="38"></span></div>
+    <div class="notes">Apoya la explicación con los apuntes de la unidad.</div>
+  </section>
+
+  <section class="slide" data-title="Evolución histórica">
+    <aside class="sidebar"><div class="brand">U08</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="current">Introducción</li><li class="">Arquitectura</li><li class="">Caché</li><li class="">Núcleos e hilos</li><li class="">Integración</li><li class="">ISA y seguridad</li><li class="">Energía</li><li class="">Montaje</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">INTRODUCCIÓN</p>
+      <h2 class="h2 mt-s">Evolución histórica</h2>
+      <div class="split mt-m"><div><ul><li><b>1971</b>: Intel 4004, primer microprocesador.</li><li><b>1978</b>: 8086, origen de x86.</li><li><b>1993</b>: Pentium, superescalar.</li><li><b>2003</b>: x86-64 (64 bits).</li><li><b>2005</b>: multinúcleo.</li><li><b>2017-2021</b>: chiplets, ARM en PC y núcleos P/E.</li></ul></div><div><figure class="image-card big"><img src="../teoria/assets/cpu/cpu_4004_layout.jpg" alt="Plano del chip del Intel 4004"><figcaption>Plano del Intel 4004 (Wolfgang Stief, CC0).</figcaption></figure></div></div>
+    </div>
+    <div class="deck-footer"><span>Introducción</span><span class="slide-number" data-current="8" data-total="38"></span></div>
+    <div class="notes">Cada generación suele traer socket y chipset propios.</div>
+  </section>
+
+  <section class="slide" data-title="Bloques de un núcleo">
+    <aside class="sidebar"><div class="brand">U08</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="current">Arquitectura</li><li class="">Caché</li><li class="">Núcleos e hilos</li><li class="">Integración</li><li class="">ISA y seguridad</li><li class="">Energía</li><li class="">Montaje</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">ARQUITECTURA</p>
+      <h2 class="h2 mt-s">Bloques de un núcleo</h2>
+      <div class="split mt-m"><div><ul><li><b>Unidad de control</b>: interpreta y coordina.</li><li><b>ALU</b>: enteros y lógica.</li><li><b>FPU</b>: coma flotante.</li><li><b>Registros</b> y <b>caché</b> L1 y L2.</li></ul></div><div><figure class="image-card big"><img src="../teoria/assets/cpu/bloques_cpu.svg" alt="Bloques principales de un núcleo"><figcaption>Bloques principales de un núcleo.</figcaption></figure></div></div>
+    </div>
+    <div class="deck-footer"><span>Arquitectura</span><span class="slide-number" data-current="9" data-total="38"></span></div>
+    <div class="notes">Apoya la explicación con los apuntes de la unidad.</div>
+  </section>
+
+  <section class="slide" data-title="Registros y estado arquitectónico">
+    <aside class="sidebar"><div class="brand">U08</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="current">Arquitectura</li><li class="">Caché</li><li class="">Núcleos e hilos</li><li class="">Integración</li><li class="">ISA y seguridad</li><li class="">Energía</li><li class="">Montaje</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">ARQUITECTURA</p>
+      <h2 class="h2 mt-s">Registros y estado arquitectónico</h2>
+      <table class="tbl mt-m"><thead><tr><th>Registro</th><th>Función</th></tr></thead><tbody><tr><td><b>PC / IP</b></td><td>Dirección de la siguiente instrucción.</td></tr><tr><td><b>SP</b></td><td>Parte superior de la pila.</td></tr><tr><td><b>Flags</b></td><td>Resultado de la última operación.</td></tr><tr><td><b>Propósito general</b></td><td>Operandos, resultados y direcciones.</td></tr></tbody></table><div class="callout">El <b>estado arquitectónico</b> es lo que el sistema operativo guarda al cambiar de hilo.</div>
+    </div>
+    <div class="deck-footer"><span>Arquitectura</span><span class="slide-number" data-current="10" data-total="38"></span></div>
+    <div class="notes">Apoya la explicación con los apuntes de la unidad.</div>
+  </section>
+
+  <section class="slide" data-title="Ciclo de instrucción">
+    <aside class="sidebar"><div class="brand">U08</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="current">Arquitectura</li><li class="">Caché</li><li class="">Núcleos e hilos</li><li class="">Integración</li><li class="">ISA y seguridad</li><li class="">Energía</li><li class="">Montaje</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">ARQUITECTURA</p>
+      <h2 class="h2 mt-s">Ciclo de instrucción</h2>
+      <div class="card-grid mt-m c3"><div class="concept-box compact"><h4>1. Fetch</h4><div class="dim sm"><p>Se obtiene la instrucción, normalmente de la caché.</p></div></div><div class="concept-box compact"><h4>2. Decode</h4><div class="dim sm"><p>La unidad de control la interpreta.</p></div></div><div class="concept-box compact"><h4>3. Read</h4><div class="dim sm"><p>Se leen los operandos.</p></div></div><div class="concept-box compact"><h4>4. Execute</h4><div class="dim sm"><p>Las unidades de ejecución la realizan.</p></div></div><div class="concept-box compact"><h4>5. Writeback</h4><div class="dim sm"><p>Se guarda el resultado.</p></div></div></div><div class="callout"><b>Ojo.</b> El <i>prefetch</i> es una técnica de optimización, no una fase del ciclo.</div>
+    </div>
+    <div class="deck-footer"><span>Arquitectura</span><span class="slide-number" data-current="11" data-total="38"></span></div>
+    <div class="notes">Se repite millones de veces por segundo, al ritmo del reloj.</div>
+  </section>
+
+  <section class="slide" data-title="Pipeline">
+    <aside class="sidebar"><div class="brand">U08</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="current">Arquitectura</li><li class="">Caché</li><li class="">Núcleos e hilos</li><li class="">Integración</li><li class="">ISA y seguridad</li><li class="">Energía</li><li class="">Montaje</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">ARQUITECTURA</p>
+      <h2 class="h2 mt-s">Pipeline</h2>
+      <div class="split mt-m"><div><ul><li>Como una <b>cadena de montaje</b>: varias instrucciones en marcha a la vez.</li><li>Mientras una se ejecuta, otra se decodifica y otra se obtiene.</li><li>Aprovecha mejor los bloques de la CPU.</li></ul></div><div><figure class="image-card big"><img src="../teoria/assets/cpu/pipeline.svg" alt="Pipeline de cinco fases con cuatro instrucciones"><figcaption>Pipeline de cinco fases.</figcaption></figure></div></div>
+    </div>
+    <div class="deck-footer"><span>Arquitectura</span><span class="slide-number" data-current="12" data-total="38"></span></div>
+    <div class="notes">Apoya la explicación con los apuntes de la unidad.</div>
+  </section>
+
+  <section class="slide" data-title="Técnicas para ir más rápido">
+    <aside class="sidebar"><div class="brand">U08</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="current">Arquitectura</li><li class="">Caché</li><li class="">Núcleos e hilos</li><li class="">Integración</li><li class="">ISA y seguridad</li><li class="">Energía</li><li class="">Montaje</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">ARQUITECTURA</p>
+      <h2 class="h2 mt-s">Técnicas para ir más rápido</h2>
+      <table class="tbl mt-m"><thead><tr><th>Técnica</th><th>Idea básica</th></tr></thead><tbody><tr><td><b>Superescalar</b></td><td>Varias unidades; varias instrucciones a la vez.</td></tr><tr><td><b>Fuera de orden</b></td><td>Se ejecuta antes lo que ya tiene sus datos.</td></tr><tr><td><b>Predicción de saltos</b></td><td>Se adivina el camino de un <code>if</code>; si falla, se pierden ciclos.</td></tr><tr><td><b>Prefetching</b></td><td>Se cargan datos en la caché antes de pedirlos.</td></tr></tbody></table><div class="callout">El rendimiento depende <b>más del IPC que de los GHz</b>.</div>
+    </div>
+    <div class="deck-footer"><span>Arquitectura</span><span class="slide-number" data-current="13" data-total="38"></span></div>
+    <div class="notes">Apoya la explicación con los apuntes de la unidad.</div>
+  </section>
+
+  <section class="slide" data-title="Por qué existe la caché">
+    <aside class="sidebar"><div class="brand">U08</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">Arquitectura</li><li class="current">Caché</li><li class="">Núcleos e hilos</li><li class="">Integración</li><li class="">ISA y seguridad</li><li class="">Energía</li><li class="">Montaje</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">CACHÉ</p>
+      <h2 class="h2 mt-s">Por qué existe la caché</h2>
+      <div class="split mt-m"><div><ul><li>La RAM es mucho más <b>lenta</b> que la CPU.</li><li>La caché guarda datos e instrucciones de <b>uso frecuente</b>.</li><li>Se basa en el <b>principio de localidad</b>.</li></ul></div><div><figure class="image-card big"><img src="../teoria/assets/cpu/jerarquia_memoria.svg" alt="Jerarquía de memoria con latencias orientativas"><figcaption>Jerarquía de memoria (valores orientativos).</figcaption></figure></div></div>
+    </div>
+    <div class="deck-footer"><span>Caché</span><span class="slide-number" data-current="14" data-total="38"></span></div>
+    <div class="notes">Apoya la explicación con los apuntes de la unidad.</div>
+  </section>
+
+  <section class="slide" data-title="Niveles L1, L2, L3 y L4">
+    <aside class="sidebar"><div class="brand">U08</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">Arquitectura</li><li class="current">Caché</li><li class="">Núcleos e hilos</li><li class="">Integración</li><li class="">ISA y seguridad</li><li class="">Energía</li><li class="">Montaje</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">CACHÉ</p>
+      <h2 class="h2 mt-s">Niveles L1, L2, L3 y L4</h2>
+      <table class="tbl mt-m"><thead><tr><th>Nivel</th><th>Características</th><th>Ubicación</th></tr></thead><tbody><tr><td><b>L1</b></td><td>La más rápida y pequeña</td><td>Dentro de cada núcleo</td></tr><tr><td><b>L2</b></td><td>Más grande y algo más lenta</td><td>Normalmente por núcleo</td></tr><tr><td><b>L3</b></td><td>La mayor y más lenta de las tres</td><td>Compartida o por bloques</td></tr><tr><td><b>L4</b></td><td>Poco habitual</td><td>Fuera del die principal</td></tr></tbody></table>
+    </div>
+    <div class="deck-footer"><span>Caché</span><span class="slide-number" data-current="15" data-total="38"></span></div>
+    <div class="notes">Importa la proporción entre niveles, no los valores exactos.</div>
+  </section>
+
+  <section class="slide" data-title="Datos, instrucciones y coherencia">
+    <aside class="sidebar"><div class="brand">U08</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">Arquitectura</li><li class="current">Caché</li><li class="">Núcleos e hilos</li><li class="">Integración</li><li class="">ISA y seguridad</li><li class="">Energía</li><li class="">Montaje</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">CACHÉ</p>
+      <h2 class="h2 mt-s">Datos, instrucciones y coherencia</h2>
+      <div class="card-grid mt-m c3"><div class="concept-box compact"><h4>L1i y L1d</h4><div class="dim sm"><p>La L1 se divide en instrucciones y datos.</p></div></div><div class="concept-box compact"><h4>L2 y L3</h4><div class="dim sm"><p>Suelen ser unificadas.</p></div></div><div class="concept-box compact"><h4>Acierto (<i>hit</i>)</h4><div class="dim sm"><p>El dato está en la caché.</p></div></div><div class="concept-box compact"><h4>Fallo (<i>miss</i>)</h4><div class="dim sm"><p>Hay que buscarlo en un nivel inferior.</p></div></div><div class="concept-box compact"><h4>Coherencia</h4><div class="dim sm"><p>Las copias de cada núcleo deben mantenerse al día.</p></div></div></div>
+    </div>
+    <div class="deck-footer"><span>Caché</span><span class="slide-number" data-current="16" data-total="38"></span></div>
+    <div class="notes">Apoya la explicación con los apuntes de la unidad.</div>
+  </section>
+
+  <section class="slide" data-title="Núcleos físicos">
+    <aside class="sidebar"><div class="brand">U08</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">Arquitectura</li><li class="done">Caché</li><li class="current">Núcleos e hilos</li><li class="">Integración</li><li class="">ISA y seguridad</li><li class="">Energía</li><li class="">Montaje</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">NÚCLEOS E HILOS</p>
+      <h2 class="h2 mt-s">Núcleos físicos</h2>
+      <div class="card-grid mt-m c3"><div class="concept-box compact"><h4>Mononúcleo</h4><div class="dim sm"><p>Una tarea real a la vez.</p></div></div><div class="concept-box compact"><h4>Multinúcleo</h4><div class="dim sm"><p>Varias tareas realmente a la vez.</p></div></div><div class="concept-box compact"><h4>Núcleos P y E</h4><div class="dim sm"><p>Rendimiento y eficiencia en la misma CPU.</p></div></div></div><div class="callout"><b>Ventajas.</b> Más tareas a la vez, carga repartida y mejor eficiencia energética.</div>
+    </div>
+    <div class="deck-footer"><span>Núcleos e hilos</span><span class="slide-number" data-current="17" data-total="38"></span></div>
+    <div class="notes">Apoya la explicación con los apuntes de la unidad.</div>
+  </section>
+
+  <section class="slide" data-title="Hilos y procesos">
+    <aside class="sidebar"><div class="brand">U08</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">Arquitectura</li><li class="done">Caché</li><li class="current">Núcleos e hilos</li><li class="">Integración</li><li class="">ISA y seguridad</li><li class="">Energía</li><li class="">Montaje</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">NÚCLEOS E HILOS</p>
+      <h2 class="h2 mt-s">Hilos y procesos</h2>
+      <div class="split mt-m"><div><ul><li><b>Proceso</b>: programa en ejecución.</li><li><b>Hilo</b>: línea de ejecución dentro de un proceso.</li><li>El <b>planificador del sistema operativo</b> asigna cada hilo a un núcleo.</li><li>Con más hilos que núcleos hay <b>cambio de contexto</b>.</li></ul></div><div><figure class="image-card big"><img src="../teoria/assets/cpu/nucleos_hilos.svg" alt="Cuatro núcleos físicos con dos hilos cada uno"><figcaption>4 núcleos con SMT = hasta 8 hilos lógicos.</figcaption></figure></div></div>
+    </div>
+    <div class="deck-footer"><span>Núcleos e hilos</span><span class="slide-number" data-current="18" data-total="38"></span></div>
+    <div class="notes">Apoya la explicación con los apuntes de la unidad.</div>
+  </section>
+
+  <section class="slide" data-title="Hyper-Threading y SMT">
+    <aside class="sidebar"><div class="brand">U08</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">Arquitectura</li><li class="done">Caché</li><li class="current">Núcleos e hilos</li><li class="">Integración</li><li class="">ISA y seguridad</li><li class="">Energía</li><li class="">Montaje</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">NÚCLEOS E HILOS</p>
+      <h2 class="h2 mt-s">Hyper-Threading y SMT</h2>
+      <table class="tbl mt-m"><thead><tr><th></th><th>Hyper-Threading</th><th>SMT</th></tr></thead><tbody><tr><td><b>Qué es</b></td><td>Tecnología de Intel</td><td>Nombre genérico, usado por AMD</td></tr><tr><td><b>Se duplica</b></td><td>Estado arquitectónico</td><td>Igual</td></tr><tr><td><b>Se comparte</b></td><td>Unidades de ejecución y caché</td><td>Igual</td></tr></tbody></table><div class="callout">Un hilo lógico <b>no es un núcleo físico</b>: no se duplica la potencia.</div>
+    </div>
+    <div class="deck-footer"><span>Núcleos e hilos</span><span class="slide-number" data-current="19" data-total="38"></span></div>
+    <div class="notes">Apoya la explicación con los apuntes de la unidad.</div>
+  </section>
+
+  <section class="slide" data-title="Multiprocesador, NUMA y rendimiento">
+    <aside class="sidebar"><div class="brand">U08</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">Arquitectura</li><li class="done">Caché</li><li class="current">Núcleos e hilos</li><li class="">Integración</li><li class="">ISA y seguridad</li><li class="">Energía</li><li class="">Montaje</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">NÚCLEOS E HILOS</p>
+      <h2 class="h2 mt-s">Multiprocesador, NUMA y rendimiento</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>Multiprocesador</h4><div class="dim sm"><p>Varias CPU en la misma placa (servidores).</p></div></div><div class="concept-box compact"><h4>NUMA</h4><div class="dim sm"><p>Cada CPU tiene memoria local; la remota es más lenta.</p></div></div><div class="concept-box compact"><h4>Single-thread</h4><div class="dim sm"><p>Depende de frecuencia e IPC: juegos y programas poco paralelos.</p></div></div><div class="concept-box compact"><h4>Multi-thread</h4><div class="dim sm"><p>Depende también de núcleos e hilos: vídeo, render, virtualización.</p></div></div></div>
+    </div>
+    <div class="deck-footer"><span>Núcleos e hilos</span><span class="slide-number" data-current="20" data-total="38"></span></div>
+    <div class="notes">Apoya la explicación con los apuntes de la unidad.</div>
+  </section>
+
+  <section class="slide" data-title="Del northbridge al SoC">
+    <aside class="sidebar"><div class="brand">U08</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">Arquitectura</li><li class="done">Caché</li><li class="done">Núcleos e hilos</li><li class="current">Integración</li><li class="">ISA y seguridad</li><li class="">Energía</li><li class="">Montaje</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">INTEGRACIÓN</p>
+      <h2 class="h2 mt-s">Del northbridge al SoC</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>Antes</h4><div class="dim sm"><p>Controladora de memoria en el northbridge, E/S en el southbridge.</p></div></div><div class="concept-box compact"><h4>Ahora</h4><div class="dim sm"><p>Gran parte integrada en la CPU.</p></div></div><div class="concept-box compact"><h4>SoC y chiplets</h4><div class="dim sm"><p>Un solo chip o varios dies, con un die de E/S.</p></div></div><div class="concept-box compact"><h4>Chipset (PCH)</h4><div class="dim sm"><p>Sigue siendo un chip aparte en la placa.</p></div></div></div>
+    </div>
+    <div class="deck-footer"><span>Integración</span><span class="slide-number" data-current="21" data-total="38"></span></div>
+    <div class="notes">Apoya la explicación con los apuntes de la unidad.</div>
+  </section>
+
+  <section class="slide" data-title="IMC e interconexiones">
+    <aside class="sidebar"><div class="brand">U08</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">Arquitectura</li><li class="done">Caché</li><li class="done">Núcleos e hilos</li><li class="current">Integración</li><li class="">ISA y seguridad</li><li class="">Energía</li><li class="">Montaje</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">INTEGRACIÓN</p>
+      <h2 class="h2 mt-s">IMC e interconexiones</h2>
+      <table class="tbl mt-m"><thead><tr><th>Interconexión</th><th>Qué une</th><th>Fabricante</th></tr></thead><tbody><tr><td><b>IMC</b></td><td>CPU con la RAM</td><td>Integrada</td></tr><tr><td><b>PCIe</b></td><td>CPU con gráfica y SSD</td><td>Estándar</td></tr><tr><td><b>DMI</b></td><td>CPU con chipset</td><td>Intel</td></tr><tr><td><b>UPI</b></td><td>CPU con CPU (servidores)</td><td>Intel</td></tr><tr><td><b>Infinity Fabric</b></td><td>Partes internas y CPU con CPU</td><td>AMD</td></tr></tbody></table><div class="callout"><b>Ojo.</b> PCIe es un bus; NVMe es un <i>protocolo</i> sobre PCIe.</div>
+    </div>
+    <div class="deck-footer"><span>Integración</span><span class="slide-number" data-current="22" data-total="38"></span></div>
+    <div class="notes">Apoya la explicación con los apuntes de la unidad.</div>
+  </section>
+
+  <section class="slide" data-title="GPU integrada, NPU y chipset">
+    <aside class="sidebar"><div class="brand">U08</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">Arquitectura</li><li class="done">Caché</li><li class="done">Núcleos e hilos</li><li class="current">Integración</li><li class="">ISA y seguridad</li><li class="">Energía</li><li class="">Montaje</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">INTEGRACIÓN</p>
+      <h2 class="h2 mt-s">GPU integrada, NPU y chipset</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>GPU integrada</h4><div class="dim sm"><p>Suficiente para ofimática y vídeo; menos coste y consumo.</p></div></div><div class="concept-box compact"><h4>NPU</h4><div class="dim sm"><p>Acelera tareas de IA con bajo consumo.</p></div></div><div class="concept-box compact"><h4>Chipset (PCH)</h4><div class="dim sm"><p>Amplía USB, SATA, red y líneas PCIe.</p></div></div><div class="concept-box compact"><h4>Enlace al chipset</h4><div class="dim sm"><p>Todo lo conectado a él comparte ese enlace.</p></div></div></div>
+    </div>
+    <div class="deck-footer"><span>Integración</span><span class="slide-number" data-current="23" data-total="38"></span></div>
+    <div class="notes">Apoya la explicación con los apuntes de la unidad.</div>
+  </section>
+
+  <section class="slide" data-title="RISC, CISC y arquitecturas">
+    <aside class="sidebar"><div class="brand">U08</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">Arquitectura</li><li class="done">Caché</li><li class="done">Núcleos e hilos</li><li class="done">Integración</li><li class="current">ISA y seguridad</li><li class="">Energía</li><li class="">Montaje</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">ISA Y SEGURIDAD</p>
+      <h2 class="h2 mt-s">RISC, CISC y arquitecturas</h2>
+      <table class="tbl mt-m"><thead><tr><th></th><th>Características</th><th>Ejemplo</th></tr></thead><tbody><tr><td><b>CISC</b></td><td>Muchas instrucciones, a veces complejas</td><td>x86-64 (Intel, AMD)</td></tr><tr><td><b>RISC</b></td><td>Pocas instrucciones, simples</td><td>ARM</td></tr><tr><td><b>Abierta</b></td><td>Juego de instrucciones libre</td><td>RISC-V</td></tr></tbody></table><div class="callout">Un programa compilado para una arquitectura <b>no funciona en otra</b>.</div>
+    </div>
+    <div class="deck-footer"><span>ISA y seguridad</span><span class="slide-number" data-current="24" data-total="38"></span></div>
+    <div class="notes">Apoya la explicación con los apuntes de la unidad.</div>
+  </section>
+
+  <section class="slide" data-title="Extensiones del procesador">
+    <aside class="sidebar"><div class="brand">U08</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">Arquitectura</li><li class="done">Caché</li><li class="done">Núcleos e hilos</li><li class="done">Integración</li><li class="current">ISA y seguridad</li><li class="">Energía</li><li class="">Montaje</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">ISA Y SEGURIDAD</p>
+      <h2 class="h2 mt-s">Extensiones del procesador</h2>
+      <table class="tbl mt-m"><thead><tr><th>Extensión</th><th>Para qué sirve</th></tr></thead><tbody><tr><td><b>SSE y AVX</b></td><td>Cálculo vectorial.</td></tr><tr><td><b>AVX-512</b></td><td>Versión más ancha, solo en algunos modelos.</td></tr><tr><td><b>AES-NI</b></td><td>Acelera el cifrado AES.</td></tr><tr><td><b>VT-x / AMD-V</b></td><td>Virtualización por hardware.</td></tr></tbody></table>
+    </div>
+    <div class="deck-footer"><span>ISA y seguridad</span><span class="slide-number" data-current="25" data-total="38"></span></div>
+    <div class="notes">Apoya la explicación con los apuntes de la unidad.</div>
+  </section>
+
+  <section class="slide" data-title="Virtualización">
+    <aside class="sidebar"><div class="brand">U08</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">Arquitectura</li><li class="done">Caché</li><li class="done">Núcleos e hilos</li><li class="done">Integración</li><li class="current">ISA y seguridad</li><li class="">Energía</li><li class="">Montaje</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">ISA Y SEGURIDAD</p>
+      <h2 class="h2 mt-s">Virtualización</h2>
+      <div class="card-grid mt-m c3"><div class="concept-box compact"><h4>VT-x y AMD-V</h4><div class="dim sm"><p>Máquinas virtuales con menos sobrecarga.</p></div></div><div class="concept-box compact"><h4>VT-d / IOMMU</h4><div class="dim sm"><p>Asignar un dispositivo físico a una máquina virtual.</p></div></div><div class="concept-box compact"><h4>SR-IOV</h4><div class="dim sm"><p>Un dispositivo que se presenta como varios virtuales.</p></div></div></div><div class="callout"><b>Si la máquina virtual va lenta</b>, comprueba que la virtualización esté activada en el Setup.</div>
+    </div>
+    <div class="deck-footer"><span>ISA y seguridad</span><span class="slide-number" data-current="26" data-total="38"></span></div>
+    <div class="notes">Apoya la explicación con los apuntes de la unidad.</div>
+  </section>
+
+  <section class="slide" data-title="Seguridad y microcódigo">
+    <aside class="sidebar"><div class="brand">U08</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">Arquitectura</li><li class="done">Caché</li><li class="done">Núcleos e hilos</li><li class="done">Integración</li><li class="current">ISA y seguridad</li><li class="">Energía</li><li class="">Montaje</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">ISA Y SEGURIDAD</p>
+      <h2 class="h2 mt-s">Seguridad y microcódigo</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>NX / DEP</h4><div class="dim sm"><p>Impide ejecutar código desde zonas de datos.</p></div></div><div class="concept-box compact"><h4>Secure Boot y TPM</h4><div class="dim sm"><p>Arranque firmado y claves seguras.</p></div></div><div class="concept-box compact"><h4>Enclaves y cifrado</h4><div class="dim sm"><p>SGX y SEV protegen datos sensibles.</p></div></div><div class="concept-box compact"><h4>Spectre y Meltdown</h4><div class="dim sm"><p>Se mitigan con microcódigo, firmware y sistema operativo.</p></div></div></div><div class="callout">La seguridad depende de <b>CPU, firmware y sistema operativo</b>.</div>
+    </div>
+    <div class="deck-footer"><span>ISA y seguridad</span><span class="slide-number" data-current="27" data-total="38"></span></div>
+    <div class="notes">Apoya la explicación con los apuntes de la unidad.</div>
+  </section>
+
+  <section class="slide" data-title="Frecuencia, voltaje y estados">
+    <aside class="sidebar"><div class="brand">U08</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">Arquitectura</li><li class="done">Caché</li><li class="done">Núcleos e hilos</li><li class="done">Integración</li><li class="done">ISA y seguridad</li><li class="current">Energía</li><li class="">Montaje</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">ENERGÍA</p>
+      <h2 class="h2 mt-s">Frecuencia, voltaje y estados</h2>
+      <table class="tbl mt-m"><thead><tr><th>Estado</th><th>Significado</th></tr></thead><tbody><tr><td><b>P0</b></td><td>Máximo rendimiento.</td></tr><tr><td><b>P1, P2…</b></td><td>Rendimiento progresivamente menor.</td></tr><tr><td><b>C0</b></td><td>Núcleo activo.</td></tr><tr><td><b>C1</b></td><td>Reposo ligero.</td></tr><tr><td><b>C6, C7…</b></td><td>Reposo profundo, menor consumo y mayor latencia.</td></tr></tbody></table><div class="callout">Más voltaje implica más consumo y más calor.</div>
+    </div>
+    <div class="deck-footer"><span>Energía</span><span class="slide-number" data-current="28" data-total="38"></span></div>
+    <div class="notes">Apoya la explicación con los apuntes de la unidad.</div>
+  </section>
+
+  <section class="slide" data-title="Turbo y TDP">
+    <aside class="sidebar"><div class="brand">U08</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">Arquitectura</li><li class="done">Caché</li><li class="done">Núcleos e hilos</li><li class="done">Integración</li><li class="done">ISA y seguridad</li><li class="current">Energía</li><li class="">Montaje</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">ENERGÍA</p>
+      <h2 class="h2 mt-s">Turbo y TDP</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>Turbo Boost y Precision Boost</h4><div class="dim sm"><p>Superan la frecuencia base si hay margen térmico y de potencia.</p></div></div><div class="concept-box compact"><h4>TDP</h4><div class="dim sm"><p>Referencia térmica; <b>no es el consumo máximo</b>.</p></div></div><div class="concept-box compact"><h4>PL1 y PL2</h4><div class="dim sm"><p>Límites de potencia de Intel.</p></div></div><div class="concept-box compact"><h4>PPT y Tjmax</h4><div class="dim sm"><p>Límite de AMD y temperatura máxima del núcleo.</p></div></div></div>
+    </div>
+    <div class="deck-footer"><span>Energía</span><span class="slide-number" data-current="29" data-total="38"></span></div>
+    <div class="notes">Apoya la explicación con los apuntes de la unidad.</div>
+  </section>
+
+  <section class="slide" data-title="Sensores, throttling y fuente">
+    <aside class="sidebar"><div class="brand">U08</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">Arquitectura</li><li class="done">Caché</li><li class="done">Núcleos e hilos</li><li class="done">Integración</li><li class="done">ISA y seguridad</li><li class="current">Energía</li><li class="">Montaje</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">ENERGÍA</p>
+      <h2 class="h2 mt-s">Sensores, throttling y fuente</h2>
+      <div class="split mt-m"><div><ol class="sm"><li>Se reduce la frecuencia (<b>throttling</b>).</li><li>Se limita el voltaje.</li><li>En casos extremos, el equipo se apaga.</li></ol><div class="callout">Dimensiona la <b>fuente</b> para todo el equipo, no solo para el TDP de la CPU.</div></div><div><table class="tbl mt-m"><thead><tr><th>Si el equipo…</th><th>Sospecha</th></tr></thead><tbody><tr><td>Baja rendimiento bajo carga</td><td>Throttling térmico</td></tr><tr><td>Se apaga solo</td><td>Refrigeración insuficiente</td></tr></tbody></table></div></div>
+    </div>
+    <div class="deck-footer"><span>Energía</span><span class="slide-number" data-current="30" data-total="38"></span></div>
+    <div class="notes">Apoya la explicación con los apuntes de la unidad.</div>
+  </section>
+
+  <section class="slide" data-title="Sockets y compatibilidad">
+    <aside class="sidebar"><div class="brand">U08</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">Arquitectura</li><li class="done">Caché</li><li class="done">Núcleos e hilos</li><li class="done">Integración</li><li class="done">ISA y seguridad</li><li class="done">Energía</li><li class="current">Montaje</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">MONTAJE</p>
+      <h2 class="h2 mt-s">Sockets y compatibilidad</h2>
+      <div class="split mt-m"><div><ul><li>Comprueba: <b>socket, chipset, firmware y memoria</b>.</li><li><b>LGA</b>: pines en la placa.</li><li><b>PGA</b>: pines en la CPU.</li><li><b>BGA</b>: soldado, no se sustituye.</li></ul></div><div><figure class="image-card big"><img src="../teoria/assets/cpu/cpu_pga_pines.jpg" alt="Parte inferior de un AMD Phenom X4 con pines"><figcaption>CPU de tipo PGA (Liam McSherry, CC BY-SA 3.0).</figcaption></figure></div></div>
+    </div>
+    <div class="deck-footer"><span>Montaje</span><span class="slide-number" data-current="31" data-total="38"></span></div>
+    <div class="notes">Apoya la explicación con los apuntes de la unidad.</div>
+  </section>
+
+  <section class="slide" data-title="Criterios de elección">
+    <aside class="sidebar"><div class="brand">U08</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">Arquitectura</li><li class="done">Caché</li><li class="done">Núcleos e hilos</li><li class="done">Integración</li><li class="done">ISA y seguridad</li><li class="done">Energía</li><li class="current">Montaje</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">MONTAJE</p>
+      <h2 class="h2 mt-s">Criterios de elección</h2>
+      <table class="tbl mt-m"><thead><tr><th>Uso</th><th>Prioridades</th></tr></thead><tbody><tr><td><b>Ofimática</b></td><td>Gráfica integrada y bajo consumo</td></tr><tr><td><b>Juegos</b></td><td>Rendimiento por núcleo y gráfica dedicada</td></tr><tr><td><b>Vídeo y render</b></td><td>Muchos núcleos e hilos y buena refrigeración</td></tr><tr><td><b>Servidores y virtualización</b></td><td>Núcleos, ECC y capacidad de RAM</td></tr><tr><td><b>Compactos y portátiles</b></td><td>TDP bajo y eficiencia</td></tr></tbody></table>
+    </div>
+    <div class="deck-footer"><span>Montaje</span><span class="slide-number" data-current="32" data-total="38"></span></div>
+    <div class="notes">Ver Anexo 4: guía para elegir procesador.</div>
+  </section>
+
+  <section class="slide" data-title="Instalación y pasta térmica">
+    <aside class="sidebar"><div class="brand">U08</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">Arquitectura</li><li class="done">Caché</li><li class="done">Núcleos e hilos</li><li class="done">Integración</li><li class="done">ISA y seguridad</li><li class="done">Energía</li><li class="current">Montaje</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">MONTAJE</p>
+      <h2 class="h2 mt-s">Instalación y pasta térmica</h2>
+      <div class="split mt-m"><div><ul><li>Equipo <b>apagado y desenchufado</b>; pulsera antiestática.</li><li>Alinea las marcas del socket y <b>no fuerces</b>.</li><li>Capa <b>fina</b> de pasta térmica.</li><li>Monta el disipador y conecta el ventilador a <b>CPU_FAN</b>.</li></ul></div><div><figure class="image-card big"><img src="../teoria/assets/cpu/pasta_termica.jpg" alt="Procesador de portátil con pasta térmica y disipador"><figcaption>Pasta térmica aplicada (Jyothis, CC BY-SA 3.0).</figcaption></figure></div></div>
+    </div>
+    <div class="deck-footer"><span>Montaje</span><span class="slide-number" data-current="33" data-total="38"></span></div>
+    <div class="notes">Apoya la explicación con los apuntes de la unidad.</div>
+  </section>
+
+  <section class="slide" data-title="Monitorización y problemas comunes">
+    <aside class="sidebar"><div class="brand">U08</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">Arquitectura</li><li class="done">Caché</li><li class="done">Núcleos e hilos</li><li class="done">Integración</li><li class="done">ISA y seguridad</li><li class="done">Energía</li><li class="current">Montaje</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">MONTAJE</p>
+      <h2 class="h2 mt-s">Monitorización y problemas comunes</h2>
+      <table class="tbl mt-m"><thead><tr><th>Síntoma</th><th>Solución</th></tr></thead><tbody><tr><td>Se apaga o ralentiza bajo carga</td><td>Revisar disipador, pasta y flujo de aire</td></tr><tr><td>No arranca con CPU nueva</td><td>Actualizar el firmware</td></tr><tr><td>Temperaturas altas</td><td>Remontar disipador y renovar pasta</td></tr><tr><td>Ventilador parado</td><td>Revisar CPU_FAN y limpiar polvo</td></tr></tbody></table><div class="callout"><b>Herramientas.</b> CPU-Z, HWiNFO y el Administrador de tareas.</div>
+    </div>
+    <div class="deck-footer"><span>Montaje</span><span class="slide-number" data-current="34" data-total="38"></span></div>
+    <div class="notes">Apoya la explicación con los apuntes de la unidad.</div>
+  </section>
+
+  <section class="slide" data-title="Prácticas de laboratorio">
+    <aside class="sidebar"><div class="brand">U08</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">Arquitectura</li><li class="done">Caché</li><li class="done">Núcleos e hilos</li><li class="done">Integración</li><li class="done">ISA y seguridad</li><li class="done">Energía</li><li class="current">Montaje</li><li class="">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">MONTAJE</p>
+      <h2 class="h2 mt-s">Prácticas de laboratorio</h2>
+      <div class="card-grid mt-m c3"><div class="concept-box compact"><h4>Identificar la CPU</h4><div class="dim sm"><p>Con CPU-Z o HWiNFO.</p></div></div><div class="concept-box compact"><h4>Interpretar especificaciones</h4><div class="dim sm"><p>Ficha del fabricante.</p></div></div><div class="concept-box compact"><h4>Comparar rendimiento</h4><div class="dim sm"><p>Un hilo frente a todos.</p></div></div><div class="concept-box compact"><h4>Monitorizar</h4><div class="dim sm"><p>Temperatura y consumo.</p></div></div><div class="concept-box compact"><h4>Configurar el Setup</h4><div class="dim sm"><p>Virtualización y energía.</p></div></div></div>
+    </div>
+    <div class="deck-footer"><span>Montaje</span><span class="slide-number" data-current="35" data-total="38"></span></div>
+    <div class="notes">Apoya la explicación con los apuntes de la unidad.</div>
+  </section>
+
+  <section class="slide" data-title="Vídeos recomendados">
+    <aside class="sidebar"><div class="brand">U08</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">Arquitectura</li><li class="done">Caché</li><li class="done">Núcleos e hilos</li><li class="done">Integración</li><li class="done">ISA y seguridad</li><li class="done">Energía</li><li class="done">Montaje</li><li class="current">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">CIERRE</p>
+      <h2 class="h2 mt-s">Vídeos recomendados</h2>
+      <div class="card-grid mt-m"><div class="concept-box compact"><h4>Fabricación</h4><div class="dim sm"><p>Cómo Se Hace? y Fabricando: del silicio al microprocesador.</p></div></div><div class="concept-box compact"><h4>La CPU por dentro</h4><div class="dim sm"><p>Aprende conmigo Informática: UC, ALU y fases de ejecución.</p></div></div><div class="concept-box compact"><h4>Núcleos, hilos y caché</h4><div class="dim sm"><p>VILDO y Voltre (Hyper-Threading).</p></div></div><div class="concept-box compact"><h4>TDP y pasta térmica</h4><div class="dim sm"><p>DeepCool Peru y Edu Camps.</p></div></div></div><div class="callout"><b>Dónde verlos.</b> Están enlazados y embebidos en los apuntes de la unidad.</div>
+    </div>
+    <div class="deck-footer"><span>Cierre</span><span class="slide-number" data-current="36" data-total="38"></span></div>
+    <div class="notes">Los vídeos pertenecen a sus autores; las fuentes están al final de los apuntes.</div>
+  </section>
+
+  <section class="slide" data-title="Preguntas de repaso">
+    <aside class="sidebar"><div class="brand">U08</div><h5>Ruta de aprendizaje</h5><ul class="obj-list"><li class="done">Introducción</li><li class="done">Arquitectura</li><li class="done">Caché</li><li class="done">Núcleos e hilos</li><li class="done">Integración</li><li class="done">ISA y seguridad</li><li class="done">Energía</li><li class="done">Montaje</li><li class="current">Cierre</li></ul></aside>
+    <div class="main">
+      <p class="kicker">CIERRE</p>
+      <h2 class="h2 mt-s">Preguntas de repaso</h2>
+      <div class="exercise"><ol class="q"><li>¿Qué diferencia hay entre CPU, GPU y NPU?</li><li>Enumera las fases del ciclo de instrucción.</li><li>¿Por qué el <i>prefetch</i> no es una fase?</li><li>¿Para qué sirve la caché y qué diferencia hay entre L1 y L3?</li><li>¿Qué diferencia hay entre núcleo e hilo?</li><li>¿Qué es el TDP y por qué no es el consumo máximo?</li><li>Un equipo baja el rendimiento bajo carga: ¿qué revisas?</li></ol></div>
+    </div>
+    <div class="deck-footer"><span>Cierre</span><span class="slide-number" data-current="37" data-total="38"></span></div>
+    <div class="notes">Pueden resolverse por parejas y ponerse en común.</div>
+  </section>
+
+  <section class="slide full" data-title="Qué debes llevarte">
+      <p class="kicker">CIERRE</p>
+      <h1 class="h1 mt-s">Qué debes llevarte.</h1>
+      <div class="summary-strip s5"><div class="concept-box"><h4>CPU</h4><p class="dim sm">Control, ALU, FPU, registros y caché ejecutan el ciclo de instrucción.</p></div><div class="concept-box"><h4>Caché</h4><p class="dim sm">Reduce las esperas a la RAM: L1 rápida y pequeña, L3 grande y lenta.</p></div><div class="concept-box"><h4>Núcleos e hilos</h4><p class="dim sm">SMT ofrece dos hilos por núcleo sin duplicar la potencia.</p></div><div class="concept-box"><h4>TDP</h4><p class="dim sm">Es una referencia térmica, no el consumo máximo.</p></div><div class="concept-box"><h4>Montaje</h4><p class="dim sm">Socket, chipset, firmware y memoria; capa fina de pasta térmica.</p></div></div><div class="callout"><b>Antes de terminar.</b> Explica el tema en voz alta con tres frases: qué es, cómo funciona y cómo lo comprobarías en un equipo real.</div>
+    <div class="deck-footer"><span>Cierre</span><span class="slide-number" data-current="38" data-total="38"></span></div>
+    <div class="notes">Cierra con una comprobación oral breve.</div>
+  </section>
+
+</div>
+<script src="../../slides/html-ppt-assets/runtime.js"></script>
+</body>
+</html>
