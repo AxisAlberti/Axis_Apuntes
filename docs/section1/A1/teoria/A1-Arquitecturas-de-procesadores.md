@@ -143,28 +143,51 @@ La filosofía **RISC** es la contraria: **un conjunto reducido de instrucciones 
 
 ---
 
-## 5. Comparación entre CISC y RISC
+## 5. Comparación entre las arquitecturas
 
 <figure markdown="1">
   ![Comparación de una suma de dos valores en memoria con una instrucción CISC y con cuatro instrucciones RISC](assets/cisc_vs_risc.svg)
   <figcaption>La misma operación con CISC (una instrucción compleja) y con RISC (varias simples). Esquema propio.</figcaption>
 </figure>
 
-| Característica | CISC | RISC |
-|---|---|---|
-| Nº de instrucciones | Muy alto | Reducido |
-| Longitud de instrucciones | Variable | Normalmente fija |
-| Acceso a memoria | Directo en muchas instrucciones | Solo con *load/store* |
-| Complejidad de decodificación | Alta | Baja |
-| Tamaño de los programas | Más compactos | Más largos |
-| Ejemplos | x86-64 (Intel, AMD) | ARM, RISC-V |
-
-!!! tip "Una tabla de OISC no tiene sentido comparativo"
-    Como OISC no se usa en productos reales, no se incluye en la comparación práctica: sus valores serían puramente teóricos.
+| Característica | OISC | CISC | RISC |
+|---|---|---|---|
+| Nº de instrucciones | Una sola | Muy alto | Reducido |
+| Complejidad de cada instrucción | Mínima | Alta | Baja |
+| Longitud de instrucciones | Fija | Variable | Normalmente fija |
+| Acceso a memoria | Mediante la propia instrucción | Directo en muchas instrucciones | Solo con *load/store* |
+| Complejidad del hardware de decodificación | Muy baja | Alta | Baja |
+| Tamaño de los programas | Enorme | Más compactos | Más largos |
+| Facilidad para el *pipeline* | Baja | Menor | Mayor |
+| Eficiencia energética | No aplicable (teórica) | Menor, aunque depende del diseño | Mayor, aunque depende del diseño |
+| Ejemplos | Máquinas teóricas y educativas | x86-64 (Intel, AMD) | ARM, RISC-V, PowerPC |
+| Uso actual | Educativo | PC, portátiles y servidores | Móviles, tabletas, embebidos y servidores |
 
 ---
 
-## 6. Situación actual: la frontera es difusa
+## 6. Dispositivos en los que se usa cada arquitectura
+
+| Tipo de dispositivo | Arquitectura habitual | Ejemplos |
+|---|---|---|
+| **Móviles** | ARM | Samsung Galaxy, iPhone, Xiaomi |
+| **Tabletas** | ARM | iPad, tabletas Android |
+| **Portátiles y ordenadores de sobremesa** | x86-64 (Intel, AMD); ARM en algunos | La mayoría de PC con Windows; Mac con Apple Silicon (ARM) y Mac antiguos con Intel; portátiles Windows sobre ARM |
+| **Consolas de sobremesa** | x86-64 (AMD) | PlayStation 4 y 5, Xbox One y Xbox Series |
+| **Consolas portátiles** | ARM; x86-64 en las de tipo PC | Nintendo Switch (ARM); Steam Deck (x86-64) |
+| **Consolas antiguas** | PowerPC y MIPS | Xbox 360, Wii, PlayStation 2 |
+| **Servidores** | x86-64; ARM y Power en crecimiento | Intel Xeon, AMD EPYC, servidores ARM en la nube, IBM Power |
+| **Supercomputadores** | x86-64, ARM y aceleradores GPU | Muchos del TOP500; el Fugaku usa ARM |
+| **Placas de aprendizaje y ordenadores pequeños** | ARM | Raspberry Pi |
+| **Microcontroladores y electrónica embebida** | ARM Cortex-M, AVR y RISC-V | Arduino, ESP32, placas como la HiFive1 |
+| **Routers, televisores y electrodomésticos** | ARM y MIPS | Routers domésticos, televisores inteligentes |
+| **Automóviles** | ARM y PowerPC | Unidades de control y sistemas de información |
+
+!!! note "Las cifras y los modelos cambian"
+    Esta tabla muestra la tendencia general. Los fabricantes pueden cambiar de arquitectura entre generaciones (por ejemplo, Apple pasó de Intel a ARM en sus ordenadores).
+
+---
+
+## 7. Situación actual: la frontera es difusa
 
 En la práctica actual:
 
