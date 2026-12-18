@@ -169,21 +169,21 @@ La filosofía **RISC** es la contraria: **un conjunto reducido de instrucciones 
 
 | Tipo de dispositivo | Arquitectura habitual | Ejemplos |
 |---|---|---|
-| **Móviles** | ARM | Samsung Galaxy, iPhone, Xiaomi |
-| **Tabletas** | ARM | iPad, tabletas Android |
-| **Portátiles y ordenadores de sobremesa** | x86-64 (Intel, AMD); ARM en algunos | La mayoría de PC con Windows; Mac con Apple Silicon (ARM) y Mac antiguos con Intel; portátiles Windows sobre ARM |
+| **Móviles** | ARM | La gran mayoría de los teléfonos usan procesadores con tecnología Arm |
+| **Tabletas** | ARM, mayoritariamente | Tabletas Android |
+| **Portátiles y ordenadores de sobremesa** | x86-64 (Intel, AMD); ARM en algunos | La mayoría de PC con Windows; Mac con Apple Silicon (ARM); portátiles Windows con Snapdragon X (ARM) |
 | **Consolas de sobremesa** | x86-64 (AMD) | PlayStation 4 y 5, Xbox One y Xbox Series |
-| **Consolas portátiles** | ARM; x86-64 en las de tipo PC | Nintendo Switch (ARM); Steam Deck (x86-64) |
-| **Consolas antiguas** | PowerPC y MIPS | Xbox 360, Wii, PlayStation 2 |
-| **Servidores** | x86-64; ARM y Power en crecimiento | Intel Xeon, AMD EPYC, servidores ARM en la nube, IBM Power |
-| **Supercomputadores** | x86-64, ARM y aceleradores GPU | Muchos del TOP500; el Fugaku usa ARM |
-| **Placas de aprendizaje y ordenadores pequeños** | ARM | Raspberry Pi |
-| **Microcontroladores y electrónica embebida** | ARM Cortex-M, AVR y RISC-V | Arduino, ESP32, placas como la HiFive1 |
-| **Routers, televisores y electrodomésticos** | ARM y MIPS | Routers domésticos, televisores inteligentes |
-| **Automóviles** | ARM y PowerPC | Unidades de control y sistemas de información |
+| **Consolas portátiles** | ARM; x86-64 en las de tipo PC | Nintendo Switch y Switch 2 (ARM); Steam Deck (x86-64) |
+| **Consolas antiguas** | PowerPC, MIPS y mezclas | Xbox 360 y Wii (PowerPC), PlayStation 2 (MIPS), PlayStation 3 (Cell, con un núcleo PowerPC) |
+| **Servidores** | x86-64; ARM en crecimiento | Intel Xeon, AMD EPYC; AWS Graviton (ARM) en la nube |
+| **Supercomputadores** | Mayoría x86-64; también ARM | La mayoría de los sistemas del TOP500 usan Intel o AMD; el Fugaku (ARM) fue el n.º 1 en 2020 |
+| **Ordenadores de placa reducida** | ARM | Raspberry Pi |
+| **Microcontroladores y electrónica embebida** | AVR, ARM Cortex-M, Xtensa y RISC-V | Arduino Uno (AVR), ESP32 (Xtensa), ESP32-C3 y HiFive1 (RISC-V) |
+| **Routers domésticos** | MIPS y ARM | Equipos compatibles con OpenWrt |
+| **Automóviles** | ARM Cortex y TriCore | Unidades de control con ARM Cortex-R y Cortex-M, e Infineon AURIX (TriCore) |
 
 !!! note "Las cifras y los modelos cambian"
-    Esta tabla muestra la tendencia general. Los fabricantes pueden cambiar de arquitectura entre generaciones (por ejemplo, Apple pasó de Intel a ARM en sus ordenadores).
+    Esta tabla muestra la tendencia general. Los fabricantes pueden cambiar de arquitectura entre generaciones (por ejemplo, Apple pasó de Intel a ARM en sus ordenadores entre 2020 y 2023).
 
 ---
 
@@ -205,6 +205,27 @@ En la práctica actual:
 
 ---
 
+## 8. Arquitectura de las videoconsolas actuales
+
+Las consolas actuales no usan un procesador "de catálogo": emplean un **SoC personalizado** (*System on a Chip*), que integra en un solo chip la CPU, la GPU y otros bloques. Se diseña a medida para cada consola con un fabricante como AMD o NVIDIA.
+
+| Consola | CPU y arquitectura | GPU | Observaciones |
+|---|---|---|---|
+| **PlayStation 5** | AMD Zen 2 de 8 núcleos, **x86-64** | AMD RDNA 2 personalizada | SoC diseñado por Sony y AMD |
+| **PlayStation 5 Pro** | AMD Zen 2 de 8 núcleos, **x86-64** | AMD con más unidades de cálculo que la PS5 | Mantiene la misma CPU que la PS5 |
+| **Xbox Series X y Series S** | AMD Zen 2 personalizado de 8 núcleos, **x86-64** | AMD RDNA 2 personalizada | La Series S tiene una GPU menos potente |
+| **Nintendo Switch** | Variante del NVIDIA Tegra X1, con 4 núcleos **ARM** Cortex-A57 | NVIDIA (arquitectura Maxwell) | Consola híbrida |
+| **Nintendo Switch 2** | Procesador personalizado de NVIDIA; según los análisis, 8 núcleos **ARM** Cortex-A78C | NVIDIA (arquitectura Ampere, según los análisis) | Nintendo solo indica "procesador personalizado de NVIDIA" |
+| **Steam Deck** | AMD Zen 2 de 4 núcleos y 8 hilos, **x86-64** | AMD RDNA 2 de 8 unidades de cálculo | Consola portátil tipo PC |
+
+!!! note "Del PowerPC al x86-64"
+    Las consolas de la generación anterior usaban otras arquitecturas (como PowerPC en la Xbox 360 o Cell en la PlayStation 3). Con **PlayStation 4 y Xbox One**, Sony y Microsoft pasaron a procesadores **x86-64 de AMD** (arquitectura Jaguar). Ese cambio rompió la compatibilidad con los juegos de la generación anterior.
+
+!!! warning "Los juegos dependen de la arquitectura"
+    Un juego compilado para x86-64 no se ejecuta en una consola ARM sin una versión adaptada. Por eso la arquitectura condiciona qué juegos pueden llegar a cada plataforma.
+
+---
+
 ## Resumen final
 
 - Una **arquitectura** (ISA) es el idioma que entiende la CPU; un programa solo funciona en la arquitectura para la que se compiló.
@@ -212,6 +233,7 @@ En la práctica actual:
 - **x86-64** (Intel y AMD) se considera CISC; **ARM** y **RISC-V** son RISC.
 - **OISC** es una arquitectura teórica de una sola instrucción, de valor educativo.
 - Hoy la frontera entre RISC y CISC es difusa: los x86 traducen a microoperaciones.
+- Las consolas actuales usan un **SoC a medida**: x86-64 de AMD en PlayStation 5, Xbox Series y Steam Deck, y ARM en las consolas de Nintendo.
 
 ---
 
@@ -224,5 +246,13 @@ Los esquemas SVG son de elaboración propia. Las fotografías pertenecen a sus a
 | Chip del Intel 8086 | Pdesousa359, CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Intel_8086_CPU_Die.JPG) |
 | Raspberry Pi 3 B+ | Gareth Halfacree, CC BY-SA 2.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Raspberry_Pi_3_B%2B_(40759292832).png) |
 | Placa SiFive HiFive1 | Brucehoult, CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:HiFive1.jpg) |
+
+**Datos consultados en fuentes**
+
+Los datos de dispositivos y consolas se han contrastado con las siguientes fuentes:
+
+- Consolas: [PlayStation 5 (Wikipedia)](https://en.wikipedia.org/wiki/PlayStation_5), [especificaciones de la PS5 (Tom's Hardware)](https://www.tomshardware.com/news/ps5-specs-revealed-cpu-gpu), [PS5 Pro (VGC)](https://www.videogameschronicle.com/news/the-official-playstation-5-pro-specifications-have-been-revealed), [Xbox Series X (Xbox Wire)](https://news.xbox.com/en-us/2020/03/16/xbox-series-x-tech/), [Xbox Series S (Tom's Hardware)](https://www.tomshardware.com/news/xbox-series-s-specs-reveal), [Steam Deck (Valve)](https://www.steamdeck.com/en/tech/deck), [Switch 2 (Tom's Hardware)](https://www.tomshardware.com/pc-components/cpus/nintendo-switch-2s-soc-die-shot-reveals-8x-a78c-cores-1-536-ampere-shaders-and-samsungs-8n-process), [Switch (Chips and Cheese)](https://chipsandcheese.com/p/cortex-a57-nintendo-switchs-cpu), [PS4 y Xbox One (AnandTech)](https://www.anandtech.com/show/6972/xbox-one-hardware-compared-to-playstation-4/2).
+- Consolas antiguas: [Emotion Engine](https://en.wikipedia.org/wiki/Emotion_Engine), [Broadway](https://en.wikipedia.org/wiki/Broadway_(processor)) y [consolas con PowerPC](https://en.wikipedia.org/wiki/List_of_PowerPC-based_game_consoles).
+- Otros dispositivos: [Fujitsu A64FX y Fugaku](https://www.fujitsu.com/global/products/computing/servers/supercomputer/a64fx), [TOP500 junio 2026](https://www.top500.org/lists/top500/2026/06/highs), [AWS Graviton](https://en.wikipedia.org/wiki/AWS_Graviton), [transición de los Mac a Apple Silicon](https://en.wikipedia.org/wiki/Mac_transition_to_Apple_silicon), [Raspberry Pi 5](https://www.raspberrypi.com/news/introducing-raspberry-pi-5/), [procesadores de OpenWrt](https://openwrt.org/docs/techref/targets/start), [Infineon AURIX](https://www.infineon.com/product-information/generations-of-aurix-microcontroller).
 
 **Fecha de actualización:** 18/12/2026
